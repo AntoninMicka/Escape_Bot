@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir, stat } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import test from "node:test";
+import { Script } from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const cloudflareDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -199,4 +200,20 @@ test("local engine is a generic optional addon and Podhura is scenario data", as
   let bytes = (await stat(join(outputDir, "checkpoint-engine.mjs"))).size;
   for (const name of ["index.html", "player.mjs", "style.css", "manifest.json", "sw.js"]) bytes += (await stat(join(outputDir, "offline", name))).size;
   assert.ok(bytes < 50 * 1024, `Local engine exceeds budget: ${bytes}`);
+});
+
+
+test("browser inline scripts parse completely and PWA installer is included once", async () => {
+  for (const path of [resolve(cloudflareDir, "../client/index.html"), join(outputDir, "index.html")]) {
+    const html = await readFile(path, "utf8");
+    let checked = 0;
+    // HTML closes script elements at the first closing tag, even inside JS strings.
+    for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+      if (/\bsrc\s*=|\btype\s*=\s*["']module["']/i.test(match[1])) continue;
+      assert.doesNotThrow(() => new Script(match[2], { filename: path }), `Invalid browser script in ${path}`);
+      checked++;
+    }
+    assert.ok(checked > 0);
+    assert.equal((html.match(/<script\b[^>]*src=["'][^"']*pwa-install[^"']*["'][^>]*>/g) || []).length, 1);
+  }
 });

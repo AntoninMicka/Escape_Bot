@@ -1,5 +1,6 @@
 import { offlinePolicy, validateCheckpointScenario } from "../../client/checkpoint-engine.mjs";
 import { createHash } from "node:crypto";
+import { Script } from "node:vm";
 import {
   cp,
   mkdir,
@@ -153,6 +154,11 @@ for (const path of ["display.html", "icon.svg", "icon-180.png", "icon-192.png", 
 }
 
 let indexHtml = await readFile(join(clientDir, "index.html"), "utf8");
+for (const match of indexHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+  if (/\bsrc\s*=|\btype\s*=\s*["']module["']/i.test(match[1])) continue;
+  new Script(match[2], { filename: "client/index.html" });
+}
+
 const applicationScripts = ["operation-queue.js", "chronos3d.js", "pwa-install.js"];
 for (const sourceName of applicationScripts) {
   const contents = await readFile(join(clientDir, sourceName));
