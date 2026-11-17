@@ -43,7 +43,7 @@ svůj dosavadní engine.
   všech šesti checkpointů. Není to další místo k návštěvě.
 - Uzel `puzzles.final.completes_game` určuje dokončení hry správnou odpovědí.
 
-Výchozí nastavení Podhůry je `required`. Hra je nyní publikovaná jako **Podhůra — TEST GPS**, verze `0.2.1`. Obsahuje
+Výchozí nastavení Podhůry je `required`. Hra je nyní publikovaná jako **Podhůra — TEST GPS**, verze `0.2.2`. Obsahuje
 výslovně testovací zadání a simulované body; nejde o skutečná stanoviště Podhůry.
 Polohovou simulaci povoluje datové nastavení `settings.allow_position_simulation`.
 Společný lokální přehrávač při tomto nastavení nabídne panel TEST; produkční
@@ -117,3 +117,7 @@ Simulované body mají délku `15.000000` a šířky `50.000000`, `50.001000`,
 `50.002000`, `50.003000`, `50.004000`, `50.005000`. Nejde o návrh trasy v Podhůře.
 Pro další pokus lze použít **Začít znovu**. Po doplnění skutečných zadání vypněte
 simulaci a zvyšte verzi, aby testovací postup neovlivnil ostrou hru.
+
+Úvod Podhůry je v datech `game.introduction`: „koukni do mapy a hledej“.
+Mapa stanovišť je v lokálním přehrávači přístupná ihned při otevření hry; zvolený
+bod lze zvýraznit přepínačem stanoviště. OSM podklad vyžaduje síť.

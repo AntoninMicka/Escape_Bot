@@ -55,6 +55,9 @@
     },
     "settings.allow_position_simulation": {
       "type": "boolean"
+    },
+    "game.introduction": {
+      "type": "string"
     }
   },
   "node_contracts": {},
@@ -77,7 +80,7 @@
     "phases": {
       "exploring": {
         "enter_message": {
-          "text": "Navštivte stanoviště v libovolném pořadí. Každá vyřešená hádanka přidá díl společného řešení.",
+          "text": "${game.introduction}",
           "channel": "general"
         }
       },

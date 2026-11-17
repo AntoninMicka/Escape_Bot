@@ -41,10 +41,28 @@ function render() {
     }
     $('tasks').replaceChildren(...cards); $('fragments').replaceChildren(...fragments);
 }
+function showMap() {
+    const world = scenario.world || {};
+    const points = (world.checkpoints || []).filter(point => Number.isFinite(point.lat) && Number.isFinite(point.lon));
+    $('map').hidden = !points.length;
+    if (!points.length) return;
+    const bounds = world.bounds || {west:Math.min(...points.map(point=>point.lon))-.002,east:Math.max(...points.map(point=>point.lon))+.002,south:Math.min(...points.map(point=>point.lat))-.002,north:Math.max(...points.map(point=>point.lat))+.002};
+    $('map-point').replaceChildren(...points.map(point => { const option = node('option', point.name || point.node_id); option.value = point.node_id; return option; }));
+    const selectPoint = () => {
+        const point = points.find(point => point.node_id === $('map-point').value) || points[0];
+        const bbox = [bounds.west, bounds.south, bounds.east, bounds.north].join(',');
+        $('map-frame').src = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik&marker=${encodeURIComponent(`${point.lat},${point.lon}`)}`;
+        $('map-link').href = `https://www.openstreetmap.org/?mlat=${point.lat}&mlon=${point.lon}#map=16/${point.lat}/${point.lon}`;
+    };
+    $('map-point').onchange = selectPoint;
+    selectPoint();
+}
 async function openScenario(document, savedState) {
     validateCheckpointScenario(document, { playable: true });
     if (offlinePolicy(document) === 'disabled') throw Error('Tato hra lokální engine nepovoluje.');
     stop(); scenario = document;
+    $('introduction').textContent = scenario.phases?.[scenario.phase_engine?.initial_phase]?.enter_message?.text || '';
+    showMap();
     let saved = savedState;
     if (!saved) { try { saved = JSON.parse(localStorage.getItem(key())); } catch {} }
     state = restoreCheckpointState(scenario, saved);
