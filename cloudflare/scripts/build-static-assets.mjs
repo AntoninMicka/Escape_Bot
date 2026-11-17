@@ -147,12 +147,12 @@ const clientAssets = declaredAssets
   .filter((path) => path.startsWith("./assets/"))
   .map((path) => path.slice(2));
 
-for (const path of ["display.html", "icon.svg", "manifest.json", ...clientAssets]) {
+for (const path of ["display.html", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.json", ...clientAssets]) {
   await copyFile(join(clientDir, path), join(outputDir, path));
 }
 
 let indexHtml = await readFile(join(clientDir, "index.html"), "utf8");
-const applicationScripts = ["operation-queue.js", "chronos3d.js"];
+const applicationScripts = ["operation-queue.js", "chronos3d.js", "pwa-install.js"];
 for (const sourceName of applicationScripts) {
   const contents = await readFile(join(clientDir, sourceName));
   const extensionIndex = sourceName.lastIndexOf(".");

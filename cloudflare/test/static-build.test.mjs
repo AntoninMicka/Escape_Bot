@@ -163,3 +163,22 @@ test("Static Assets build is minimal, fingerprinted and internally complete", as
 
   for (const path of files) assert.ok((await stat(path)).size <= 25 * 1024 * 1024);
 });
+
+
+test("PWA manifest and mobile icons are shipped in the offline shell", async () => {
+  const manifest = JSON.parse(await readFile(join(outputDir, "manifest.json"), "utf8"));
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.scope, "./");
+  const worker = await readFile(join(outputDir, "sw.js"), "utf8");
+  for (const size of [192, 512]) {
+    const icon = manifest.icons.find(icon => icon.sizes === `${size}x${size}`);
+    assert.ok(icon);
+    const png = await readFile(join(outputDir, icon.src));
+    assert.equal(png.readUInt32BE(16), size);
+    assert.equal(png.readUInt32BE(20), size);
+    assert.ok(worker.includes(`./${icon.src}`));
+  }
+  const index = await readFile(join(outputDir, "index.html"), "utf8");
+  assert.match(index, /apple-touch-icon" href="icon-180.png"/);
+  assert.match(index, /assets\/app\/pwa-install-[a-f0-9]{12}\.js/);
+});

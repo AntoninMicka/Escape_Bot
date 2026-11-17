@@ -7,7 +7,9 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#002200">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="apple-touch-icon" href="icon-180.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="EscapeBot">
     <title>Escape Bot · Chronoterminál</title>
     <style>
         * { box-sizing: border-box; }
@@ -2811,7 +2813,8 @@
             if (!popup) { showNotification('Prohlížeč zablokoval okno pro tisk diplomu.', 'error'); return; }
             popup.document.write(`<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Diplom – ${safe(player)}</title><style>
                 @page{size:A4 landscape;margin:0}*{box-sizing:border-box}body{margin:0;background:#e8ebed;font-family:Montserrat,Arial,sans-serif;color:#393f44}.sheet{width:297mm;height:210mm;margin:auto;padding:12mm;background:#fff}.frame{height:100%;border:3px solid #0d4476;outline:1px solid #faaa01;outline-offset:-8px;padding:11mm 20mm;text-align:center;position:relative;overflow:hidden}.frame:before,.frame:after{content:'';position:absolute;width:85mm;height:85mm;border:18px solid #0d4476;border-radius:50%;opacity:.045}.frame:before{left:-42mm;top:-42mm}.frame:after{right:-42mm;bottom:-42mm}.logo{width:68mm;height:auto}.kicker{margin:4mm 0 1mm;color:#0d4476;font-size:10pt;letter-spacing:.22em;text-transform:uppercase}.title{margin:0;color:#0d4476;font-size:32pt;letter-spacing:.12em}.intro{margin:4mm 0 1mm;font-size:13pt}.game{margin:0 0 3mm;color:#0d4476;font-size:18pt;font-weight:600;letter-spacing:.08em}.placement{margin:1mm 0;color:#f0a000;font-size:27pt;font-weight:700;letter-spacing:.08em}.category{margin:0;color:#0d4476;font-size:14pt;font-weight:600}.event{margin:1mm 0 3mm;font-size:11pt;line-height:1.35}.label{margin:2mm 0 1mm;color:#697076;font-size:8pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase}.name{margin:0;color:#0d4476;font-size:26pt;font-weight:600}.team-label{margin-top:2mm}.team{margin:0;font-size:15pt;font-weight:600}.achievement{margin:4mm auto 2mm;max-width:190mm;font-size:11pt;line-height:1.4}.footer{position:absolute;left:22mm;right:22mm;bottom:12mm;display:flex;justify-content:space-between;align-items:end;font-size:9pt}.line{display:inline-block;width:54mm;border-top:1px solid #393f44;padding-top:2mm;text-align:center}@media print{body{background:#fff}.sheet{margin:0}}
-            </style></head><body onload="setTimeout(()=>window.print(),300)"><main class="sheet"><section class="frame"><img class="logo" src="${new URL('assets/branding/mensa-cesko-logo.png',location.href).href}" alt="Mensa Česko"><p class="kicker">Výzkumný ústav Chronos</p><h1 class="title">DIPLOM</h1><p class="intro">${intro}</p><p class="game">${safe(entry.game_title || 'Úniková hra')}</p>${placementBlock}<p class="label">Úspěšný řešitel</p><p class="name">${safe(player)}</p>${teamLine}<p class="achievement">${placement?'Ocenění za vynikající výsledek v celkovém pořadí.':'Ocenění za bystrý úsudek, vytrvalost a úspěšné splnění mise.'}</p><footer class="footer"><span>Datum: ${safe(completed)} · Čas řešení: ${safe(duration)}</span><span class="line">podpis pořadatele</span></footer></section></main></body></html>`);
+            </style></head><body onload="setTimeout(()=>window.print(),300)"><main class="sheet"><section class="frame"><img class="logo" src="${new URL('assets/branding/mensa-cesko-logo.png',location.href).href}" alt="Mensa Česko"><p class="kicker">Výzkumný ústav Chronos</p><h1 class="title">DIPLOM</h1><p class="intro">${intro}</p><p class="game">${safe(entry.game_title || 'Úniková hra')}</p>${placementBlock}<p class="label">Úspěšný řešitel</p><p class="name">${safe(player)}</p>${teamLine}<p class="achievement">${placement?'Ocenění za vynikající výsledek v celkovém pořadí.':'Ocenění za bystrý úsudek, vytrvalost a úspěšné splnění mise.'}</p><footer class="footer"><span>Datum: ${safe(completed)} · Čas řešení: ${safe(duration)}</span><span class="line">podpis pořadatele</span></footer></section></main>    <script src="pwa-install.js" defer></script>
+</body></html>`);
             popup.document.close();
         }
 
@@ -6310,5 +6313,6 @@
         });
     </script>
     <script src="chronos3d.js"></script>
+    <script src="pwa-install.js" defer></script>
 </body>
 </html>

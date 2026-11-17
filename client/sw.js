@@ -1,4 +1,4 @@
-const CACHE_NAME = 'escape-bot-v131';
+const CACHE_NAME = 'escape-bot-v132';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
@@ -12,6 +12,10 @@ const ASSETS_TO_CACHE = [
     './chronos-webgl/dist/assets/textures/chronos-plaster-v1.webp',
     './chronos-webgl/dist/assets/textures/chronos-clouds-v1.png',
     './manifest.json',
+    './pwa-install.js',
+    './icon-180.png',
+    './icon-192.png',
+    './icon-512.png',
     './icon.svg',
     './assets/branding/mensa-cesko-logo.png',
     './assets/characters/elara-outro.png',
@@ -48,7 +52,7 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((cacheNames) => {
             return Promise.all(
                 cacheNames.map((cache) => {
-                    if (cache !== CACHE_NAME) return caches.delete(cache);
+                    if (cache.startsWith('escape-bot-') && cache !== CACHE_NAME) return caches.delete(cache);
                 })
             );
         })
