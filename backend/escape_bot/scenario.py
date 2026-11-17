@@ -274,6 +274,7 @@ def build_scenario_progress(scenario: Scenario, state: dict[str, Any]) -> dict[s
         "completed_nodes": completed,
         "total_nodes": len(nodes),
         "world": scenario.data.get("world", {}),
+        "testing": scenario.data.get("testing", {}),
     }
 
 

@@ -43,7 +43,7 @@ svůj dosavadní engine.
   všech šesti checkpointů. Není to další místo k návštěvě.
 - Uzel `puzzles.final.completes_game` určuje dokončení hry správnou odpovědí.
 
-Výchozí nastavení Podhůry je `required`. Hra je nyní publikovaná jako **Podhůra — TEST GPS**, verze `0.2.2`. Obsahuje
+Pro aktuální online ladění má Podhůra `offline_engine: disabled`. Hra je nyní publikovaná jako **Podhůra — TEST GPS**, verze `0.2.3`. Obsahuje
 výslovně testovací zadání a simulované body; nejde o skutečná stanoviště Podhůry.
 Polohovou simulaci povoluje datové nastavení `settings.allow_position_simulation`.
 Společný lokální přehrávač při tomto nastavení nabídne panel TEST; produkční
@@ -121,3 +121,7 @@ simulaci a zvyšte verzi, aby testovací postup neovlivnil ostrou hru.
 Úvod Podhůry je v datech `game.introduction`: „koukni do mapy a hledej“.
 Mapa stanovišť je v lokálním přehrávači přístupná ihned při otevření hry; zvolený
 bod lze zvýraznit přepínačem stanoviště. OSM podklad vyžaduje síť.
+
+Aktuální ladění probíhá v hlavním klientu na `/?game=podhura`, v režimu GEO.
+Lokální engine je vypnutý. Mapa nabízí u stanovišť tlačítko **TEST: ODESLAT POLOHU**;
+pro odemčení odešlete polohu dvakrát s odstupem 3 až 15 sekund.

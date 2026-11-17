@@ -2756,5 +2756,79 @@
       "schema_version": 1,
       "operation_receipts": {}
     }
+  },
+  "3a30de70830a4ab89cad963768e804ea": {
+    "phase": "boot",
+    "unlocked_discoveries": [],
+    "inventory": [],
+    "flags": {
+      "administratively_ended": true,
+      "administratively_ended_at": "2026-11-17T08:50:59.553123+00:00",
+      "administratively_ended_reason": "abandoned",
+      "deadline_choice_pending": false,
+      "outcome_score_applied_abandoned": true,
+      "admin_score_adjustments": [
+        {
+          "delta": -100,
+          "amount": 100,
+          "reason": "Postih za opuštění hry",
+          "at": "2026-11-17T08:50:59.553151+00:00",
+          "score_before": 1020,
+          "score_after": 920,
+          "automatic": true
+        }
+      ],
+      "admin_penalties": [
+        {
+          "delta": -100,
+          "amount": 100,
+          "reason": "Postih za opuštění hry",
+          "at": "2026-11-17T08:50:59.553151+00:00",
+          "score_before": 1020,
+          "score_after": 920,
+          "automatic": true
+        }
+      ],
+      "admin_actions": [
+        {
+          "action": "session_end",
+          "label": "Poslední aktivní hráč opustil hru; relace byla ukončena jako opuštěná.",
+          "reason": "abandoned",
+          "at": "2026-11-17T08:50:59.553123+00:00"
+        }
+      ]
+    },
+    "chat_history": [],
+    "score": 920,
+    "hints_used": {},
+    "checkpoint_states": {},
+    "unlocked_cipher_tools": [
+      "a1z26",
+      "morse"
+    ],
+    "paid_cipher_tools": [],
+    "puzzle_attempts": {},
+    "interactive_games": {},
+    "sokoban_games": {},
+    "karel_games": {},
+    "last_activity_at": "",
+    "triad_games": {},
+    "archive_games": {},
+    "event_history": [
+      {
+        "at": "2026-11-17T08:50:59.553123+00:00",
+        "type": "lobby.leave",
+        "details": {
+          "player_id": "46c4b312-8a98-4aea-abca-527300ba58e5",
+          "remaining_players": "0"
+        }
+      }
+    ],
+    "game_exclusions": {},
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   }
 }

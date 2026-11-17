@@ -2460,5 +2460,6 @@ export function buildScenarioProgress(
     completed_nodes: nodes.filter((node: Record<string, unknown>) => node.status === "complete").length,
     total_nodes: nodes.length,
     world: record(scenario.world),
+    testing: record(scenario.testing),
   };
 }

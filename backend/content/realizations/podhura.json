@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "realization",
   "id": "podhura",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "title": "Podhůra — TEST GPS",
   "template": {
     "id": "geo_riddles",
@@ -15,11 +15,11 @@
     "game": {
       "id": "podhura",
       "title": "Podhůra — TEST GPS",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "introduction": "koukni do mapy a hledej"
     },
     "settings": {
-      "offline_engine": "required",
+      "offline_engine": "disabled",
       "publication_status": "published",
       "allow_position_simulation": true
     },

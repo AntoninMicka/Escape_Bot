@@ -13,7 +13,7 @@ def scenario():
 class CheckpointDefinitionTests(unittest.TestCase):
     def test_published_test_game_retains_draft_validation(self):
         game = scenario()
-        self.assertEqual(game.data['execution']['offline_engine'], 'required')
+        self.assertEqual(game.data['execution']['offline_engine'], 'disabled')
         self.assertEqual(len(game.data['world']['checkpoints']), 6)
         self.assertTrue(all(not point['requires'] for id, point in game.data['checkpoints'].items() if id != 'final'))
         self.assertEqual(len(game.data['checkpoints']['final']['requires']), 6)

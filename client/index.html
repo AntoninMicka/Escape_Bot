@@ -5424,7 +5424,7 @@
                 const bounds = world.bounds || (coordinates.length ? {west:Math.min(...coordinates.map(point=>point.lon))-.002,east:Math.max(...coordinates.map(point=>point.lon))+.002,south:Math.min(...coordinates.map(point=>point.lat))-.002,north:Math.max(...coordinates.map(point=>point.lat))+.002} : null);
                 if (!bounds) { panel.textContent = 'Polohy stanovišť zatím nejsou doplněné.'; return; }
                 const bbox = `${bounds.west},${bounds.south},${bounds.east},${bounds.north}`;
-                const rows = (world.checkpoints || []).map(point => `<li>${point.order}. ${escapeHtml(point.name)} · rádius ${Number(point.radius_m)} m</li>`).join('');
+                const rows = (world.checkpoints || []).map((point,index) => `<li>${point.order || index+1}. ${escapeHtml(point.name)} · rádius ${Number(point.radius_m)} m${progress.testing?.allow_position_simulation ? ` <button onclick="simulateGeoPosition(${index})">TEST: ODESLAT POLOHU</button>` : ''}</li>`).join('');
                 panel.innerHTML = `<h3>[ GEO / GNSS TRASA ]</h3><iframe title="OSM mapa trasy" src="https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik"></iframe><p><button onclick="startGeoTracking()">AKTIVOVAT GNSS</button> <span id="geo-tracking-status">Poloha není aktivní.</span></p><ol>${rows}</ol><p><a href="${escapeHtml(world.map_source?.url || 'https://www.openstreetmap.org/copyright')}" target="_blank" rel="noopener">${escapeHtml(world.map_source?.attribution || '© OpenStreetMap contributors')}</a></p>`;
                 return;
             }
@@ -5680,6 +5680,13 @@
                 if(buildingHit)hits.push(buildingHit);
             }
             return hits.sort((a,b)=>b.distance-a.distance);
+        }
+
+        function simulateGeoPosition(index) {
+            if (!latestScenarioProgress?.testing?.allow_position_simulation) return;
+            const point = latestScenarioProgress.world?.checkpoints?.[index];
+            if (!point) return;
+            sendGameCommand('geo.position', {lat:point.lat,lon:point.lon,accuracy:5,timestamp:Date.now()});
         }
 
         function startGeoTracking() {
