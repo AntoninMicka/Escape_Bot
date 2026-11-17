@@ -1,3 +1,4 @@
+import { offlinePolicy, validateCheckpointScenario } from "../../client/checkpoint-engine.mjs";
 import { createHash } from "node:crypto";
 import {
   cp,
@@ -165,6 +166,12 @@ for (const sourceName of applicationScripts) {
 }
 await writeFile(join(outputDir, "index.html"), indexHtml);
 
+await cp(join(clientDir, "offline"), join(outputDir, "offline"), { recursive: true });
+await copyFile(join(clientDir, "checkpoint-engine.mjs"), join(outputDir, "checkpoint-engine.mjs"));
+const offlineVersion = createHash("sha256");
+for (const name of ["offline/index.html", "offline/player.mjs", "offline/style.css", "offline/manifest.json", "checkpoint-engine.mjs"]) offlineVersion.update(await readFile(join(outputDir, name)));
+await writeFile(join(outputDir, "offline/sw.js"), (await readFile(join(clientDir, "offline/sw.js"), "utf8")).replace("SOURCE_VERSION", offlineVersion.digest("hex").slice(0, 12)));
+
 const webglSource = join(clientDir, "chronos-webgl", "dist");
 const webglOutput = join(outputDir, "chronos-webgl", "dist");
 await mkdir(dirname(webglOutput), { recursive: true });
@@ -185,7 +192,10 @@ for (const filename of (await readdir(realizationDir)).filter((name) => name.end
   if (!template) throw new Error(`Pro realizaci ${realization.id} chybí šablona.`);
   const compiled = compileScenario(template, realization);
   const modes = Array.isArray(realization.modes) ? realization.modes.map(String) : [];
-  runtimeGames.push({
+  const offlineEngine = offlinePolicy(compiled);
+  if (offlineEngine !== "disabled" && compiled.execution?.ruleset !== "checkpoints-v1") throw new Error(`Scénář ${realization.id} nepodporuje lokální engine.`);
+  if (compiled.execution?.ruleset === "checkpoints-v1") validateCheckpointScenario(compiled, { playable: compiled.publication_status !== "draft" });
+  if (compiled.publication_status !== "draft") runtimeGames.push({
     id: String(realization.id || ""),
     title: String(realization.title || realization.id || ""),
     template_id: String(realization.template?.id || ""),
@@ -193,6 +203,7 @@ for (const filename of (await readdir(realizationDir)).filter((name) => name.end
     realization_version: String(realization.version || ""),
     modes,
     lobby_types: supportedLobbyTypes(modes),
+    offline_engine: offlineEngine,
   });
   const scenarioOutput = join(outputDir, "scenarios", `${realization.id}.json`);
   await mkdir(dirname(scenarioOutput), { recursive: true });

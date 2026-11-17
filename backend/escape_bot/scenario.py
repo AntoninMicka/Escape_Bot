@@ -23,6 +23,7 @@ class ScenarioLoader:
             data = json.load(f)
         scenario = Scenario(data)
         validate_checkpoint_navigation(scenario)
+        validate_execution_settings(scenario)
         validate_phase_engine(scenario)
         validate_puzzle_components(scenario)
         return scenario
@@ -35,6 +36,7 @@ class ScenarioLoader:
         compiled = compose_files(template_path, realization_path)
         scenario = Scenario(compiled.data, compiled.provenance)
         validate_checkpoint_navigation(scenario)
+        validate_execution_settings(scenario)
         validate_phase_engine(scenario)
         validate_puzzle_components(scenario)
         return scenario
@@ -90,6 +92,27 @@ def validate_checkpoint_navigation(scenario: Scenario) -> None:
     if set(ordered) != set(checkpoints):
         missing = sorted(set(ordered) ^ set(checkpoints))
         raise ValueError(f"Checkpointy a scenario_flow se liší: {', '.join(missing)}")
+    if scenario.data.get("checkpoint_order") == "any":
+        if len(ordered) != len(set(ordered)):
+            raise ValueError("Duplicitní uzly scenario_flow.")
+        visited, pending = set(), set()
+        def visit(node):
+            if node not in checkpoints:
+                raise ValueError(f"Neznámý checkpoint {node}.")
+            if node in pending:
+                raise ValueError("Cyklické závislosti checkpointů.")
+            if node in visited:
+                return
+            pending.add(node)
+            if checkpoints[node].get("next_checkpoint"):
+                raise ValueError("Volné pořadí nepoužívá next_checkpoint.")
+            for required in checkpoints[node].get("requires", []):
+                visit(required)
+            pending.remove(node)
+            visited.add(node)
+        for node in checkpoints:
+            visit(node)
+        return
     for index, checkpoint_id in enumerate(ordered):
         checkpoint = checkpoints[checkpoint_id]
         expected_next = ordered[index + 1] if index + 1 < len(ordered) else None
@@ -252,3 +275,36 @@ def build_scenario_progress(scenario: Scenario, state: dict[str, Any]) -> dict[s
         "total_nodes": len(nodes),
         "world": scenario.data.get("world", {}),
     }
+
+
+def validate_execution_settings(scenario: Scenario) -> None:
+    execution = scenario.data.get("execution", {})
+    policy = execution.get("offline_engine", "disabled")
+    if policy not in {"disabled", "optional", "required"}:
+        raise ValueError("Neplatné nastavení offline enginu.")
+    if policy != "disabled" and execution.get("ruleset") != "checkpoints-v1":
+        raise ValueError("Offline engine nepodporuje pravidla tohoto scénáře.")
+    if execution.get("ruleset") != "checkpoints-v1":
+        return
+    import math
+    draft = scenario.data.get("publication_status") == "draft"
+    for checkpoint_id, checkpoint in scenario.data.get("checkpoints", {}).items():
+        puzzle = scenario.data.get("puzzles", {}).get(checkpoint.get("puzzle_id"), {})
+        if puzzle.get("type") != "answer" or puzzle.get("checkpoint_id") != checkpoint_id:
+            raise ValueError("Neplatná vazba úlohy na checkpoint.")
+        if checkpoint.get("activation") not in {"position", "automatic"}:
+            raise ValueError("Neplatná aktivace checkpointu.")
+        if draft:
+            continue
+        if puzzle.get("content_pending") or not str(puzzle.get("instructions", "")).strip() or not puzzle.get("answers") or any(not str(answer).strip() for answer in puzzle["answers"]):
+            raise ValueError("Publikované hře chybí zadání nebo odpověď.")
+        if puzzle.get("fragment_required") and not str(puzzle.get("fragment", "")).strip():
+            raise ValueError("Publikované hře chybí díl společného řešení.")
+        if checkpoint.get("activation") == "position":
+            point = next((point for point in scenario.data.get("world", {}).get("checkpoints", []) if point.get("node_id") == checkpoint_id), {})
+            for key, limit in (("lat", 90), ("lon", 180)):
+                value = point.get(key)
+                if not isinstance(value, (int, float)) or not math.isfinite(value) or abs(value) > limit:
+                    raise ValueError("Publikované hře chybí platné souřadnice.")
+            if not isinstance(point.get("radius_m"), (int, float)) or not math.isfinite(point["radius_m"]) or point["radius_m"] <= 0:
+                raise ValueError("Neplatný rádius stanoviště.")

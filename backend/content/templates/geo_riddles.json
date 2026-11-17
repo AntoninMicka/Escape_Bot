@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "kind": "story_template",
+  "id": "geo_riddles",
+  "version": "1.0.0",
+  "title": "Nezávislá GEO stanoviště a společné finále",
+  "variable_schema": {
+    "game.id": {
+      "type": "string"
+    },
+    "game.title": {
+      "type": "string"
+    },
+    "game.version": {
+      "type": "string"
+    },
+    "settings.offline_engine": {
+      "type": "string",
+      "enum": [
+        "disabled",
+        "optional",
+        "required"
+      ]
+    },
+    "settings.publication_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ]
+    },
+    "world": {
+      "type": "object"
+    },
+    "tasks.riddle_1": {
+      "type": "object"
+    },
+    "tasks.riddle_2": {
+      "type": "object"
+    },
+    "tasks.riddle_3": {
+      "type": "object"
+    },
+    "tasks.riddle_4": {
+      "type": "object"
+    },
+    "tasks.riddle_5": {
+      "type": "object"
+    },
+    "tasks.riddle_6": {
+      "type": "object"
+    },
+    "final": {
+      "type": "object"
+    }
+  },
+  "node_contracts": {},
+  "node_bindings": {},
+  "runtime": {
+    "id": "${game.id}",
+    "title": "${game.title}",
+    "version": "${game.version}",
+    "publication_status": "${settings.publication_status}",
+    "execution": {
+      "ruleset": "checkpoints-v1",
+      "offline_engine": "${settings.offline_engine}"
+    },
+    "checkpoint_order": "any",
+    "phase_engine": {
+      "initial_phase": "exploring",
+      "completion_phase": "complete",
+      "transitions": {}
+    },
+    "phases": {
+      "exploring": {
+        "enter_message": {
+          "text": "Navštivte stanoviště v libovolném pořadí. Každá vyřešená hádanka přidá díl společného řešení.",
+          "channel": "general"
+        }
+      },
+      "complete": {}
+    },
+    "puzzle_components": {
+      "answer": {
+        "adapter": "answer"
+      }
+    },
+    "world": {
+      "$var": "world"
+    },
+    "scenario_flow": [
+      {
+        "id": "riddle_1",
+        "label": "${tasks.riddle_1.title}",
+        "kind": "checkpoint",
+        "requires": []
+      },
+      {
+        "id": "riddle_2",
+        "label": "${tasks.riddle_2.title}",
+        "kind": "checkpoint",
+        "requires": []
+      },
+      {
+        "id": "riddle_3",
+        "label": "${tasks.riddle_3.title}",
+        "kind": "checkpoint",
+        "requires": []
+      },
+      {
+        "id": "riddle_4",
+        "label": "${tasks.riddle_4.title}",
+        "kind": "checkpoint",
+        "requires": []
+      },
+      {
+        "id": "riddle_5",
+        "label": "${tasks.riddle_5.title}",
+        "kind": "checkpoint",
+        "requires": []
+      },
+      {
+        "id": "riddle_6",
+        "label": "${tasks.riddle_6.title}",
+        "kind": "checkpoint",
+        "requires": []
+      },
+      {
+        "id": "final",
+        "label": "${final.title}",
+        "kind": "checkpoint",
+        "requires": [
+          "riddle_1",
+          "riddle_2",
+          "riddle_3",
+          "riddle_4",
+          "riddle_5",
+          "riddle_6"
+        ]
+      }
+    ],
+    "checkpoints": {
+      "riddle_1": {
+        "label": "${tasks.riddle_1.title}",
+        "puzzle_id": "riddle_1",
+        "activation": "position",
+        "requires": []
+      },
+      "riddle_2": {
+        "label": "${tasks.riddle_2.title}",
+        "puzzle_id": "riddle_2",
+        "activation": "position",
+        "requires": []
+      },
+      "riddle_3": {
+        "label": "${tasks.riddle_3.title}",
+        "puzzle_id": "riddle_3",
+        "activation": "position",
+        "requires": []
+      },
+      "riddle_4": {
+        "label": "${tasks.riddle_4.title}",
+        "puzzle_id": "riddle_4",
+        "activation": "position",
+        "requires": []
+      },
+      "riddle_5": {
+        "label": "${tasks.riddle_5.title}",
+        "puzzle_id": "riddle_5",
+        "activation": "position",
+        "requires": []
+      },
+      "riddle_6": {
+        "label": "${tasks.riddle_6.title}",
+        "puzzle_id": "riddle_6",
+        "activation": "position",
+        "requires": []
+      },
+      "final": {
+        "label": "${final.title}",
+        "puzzle_id": "final",
+        "activation": "automatic",
+        "requires": [
+          "riddle_1",
+          "riddle_2",
+          "riddle_3",
+          "riddle_4",
+          "riddle_5",
+          "riddle_6"
+        ]
+      }
+    },
+    "puzzles": {
+      "riddle_1": {
+        "type": "answer",
+        "checkpoint_id": "riddle_1",
+        "title": {
+          "$var": "tasks.riddle_1.title"
+        },
+        "instructions": {
+          "$var": "tasks.riddle_1.instructions"
+        },
+        "answers": {
+          "$var": "tasks.riddle_1.answers"
+        },
+        "fragment": {
+          "$var": "tasks.riddle_1.fragment"
+        },
+        "content_pending": {
+          "$var": "tasks.riddle_1.content_pending"
+        },
+        "fragment_required": true
+      },
+      "riddle_2": {
+        "type": "answer",
+        "checkpoint_id": "riddle_2",
+        "title": {
+          "$var": "tasks.riddle_2.title"
+        },
+        "instructions": {
+          "$var": "tasks.riddle_2.instructions"
+        },
+        "answers": {
+          "$var": "tasks.riddle_2.answers"
+        },
+        "fragment": {
+          "$var": "tasks.riddle_2.fragment"
+        },
+        "content_pending": {
+          "$var": "tasks.riddle_2.content_pending"
+        },
+        "fragment_required": true
+      },
+      "riddle_3": {
+        "type": "answer",
+        "checkpoint_id": "riddle_3",
+        "title": {
+          "$var": "tasks.riddle_3.title"
+        },
+        "instructions": {
+          "$var": "tasks.riddle_3.instructions"
+        },
+        "answers": {
+          "$var": "tasks.riddle_3.answers"
+        },
+        "fragment": {
+          "$var": "tasks.riddle_3.fragment"
+        },
+        "content_pending": {
+          "$var": "tasks.riddle_3.content_pending"
+        },
+        "fragment_required": true
+      },
+      "riddle_4": {
+        "type": "answer",
+        "checkpoint_id": "riddle_4",
+        "title": {
+          "$var": "tasks.riddle_4.title"
+        },
+        "instructions": {
+          "$var": "tasks.riddle_4.instructions"
+        },
+        "answers": {
+          "$var": "tasks.riddle_4.answers"
+        },
+        "fragment": {
+          "$var": "tasks.riddle_4.fragment"
+        },
+        "content_pending": {
+          "$var": "tasks.riddle_4.content_pending"
+        },
+        "fragment_required": true
+      },
+      "riddle_5": {
+        "type": "answer",
+        "checkpoint_id": "riddle_5",
+        "title": {
+          "$var": "tasks.riddle_5.title"
+        },
+        "instructions": {
+          "$var": "tasks.riddle_5.instructions"
+        },
+        "answers": {
+          "$var": "tasks.riddle_5.answers"
+        },
+        "fragment": {
+          "$var": "tasks.riddle_5.fragment"
+        },
+        "content_pending": {
+          "$var": "tasks.riddle_5.content_pending"
+        },
+        "fragment_required": true
+      },
+      "riddle_6": {
+        "type": "answer",
+        "checkpoint_id": "riddle_6",
+        "title": {
+          "$var": "tasks.riddle_6.title"
+        },
+        "instructions": {
+          "$var": "tasks.riddle_6.instructions"
+        },
+        "answers": {
+          "$var": "tasks.riddle_6.answers"
+        },
+        "fragment": {
+          "$var": "tasks.riddle_6.fragment"
+        },
+        "content_pending": {
+          "$var": "tasks.riddle_6.content_pending"
+        },
+        "fragment_required": true
+      },
+      "final": {
+        "type": "answer",
+        "checkpoint_id": "final",
+        "completes_game": true,
+        "title": {
+          "$var": "final.title"
+        },
+        "instructions": {
+          "$var": "final.instructions"
+        },
+        "answers": {
+          "$var": "final.answers"
+        },
+        "content_pending": {
+          "$var": "final.content_pending"
+        },
+        "success_message": {
+          "$var": "final.success_message"
+        }
+      }
+    }
+  }
+}

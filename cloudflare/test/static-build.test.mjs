@@ -182,3 +182,21 @@ test("PWA manifest and mobile icons are shipped in the offline shell", async () 
   assert.match(index, /apple-touch-icon" href="icon-180.png"/);
   assert.match(index, /assets\/app\/pwa-install-[a-f0-9]{12}\.js/);
 });
+
+
+test("local engine is a generic optional addon and Podhura is scenario data", async () => {
+  const files = (await listFiles(outputDir)).map(path => relative(outputDir, path).split(sep).join("/"));
+  assert.ok(!files.some(path => path.startsWith("podhura/")));
+  assert.ok(files.includes("checkpoint-engine.mjs"));
+  const worker = await readFile(join(outputDir, "offline/sw.js"), "utf8");
+  assert.match(worker, /escape-local-shell-[a-f0-9]{12}/);
+  assert.doesNotMatch(worker, /chronos|podhura|SOURCE_VERSION/);
+  const engine = await readFile(join(outputDir, "checkpoint-engine.mjs"), "utf8");
+  assert.doesNotMatch(engine, /podhura|riddle_1|length === 6/);
+  const catalog = JSON.parse(await readFile(join(outputDir, "runtime-catalog.json"), "utf8"));
+  assert.ok(!catalog.some(game => game.id === "podhura"));
+  assert.ok(catalog.every(game => ["disabled", "optional", "required"].includes(game.offline_engine)));
+  let bytes = (await stat(join(outputDir, "checkpoint-engine.mjs"))).size;
+  for (const name of ["index.html", "player.mjs", "style.css", "manifest.json", "sw.js"]) bytes += (await stat(join(outputDir, "offline", name))).size;
+  assert.ok(bytes < 50 * 1024, `Local engine exceeds budget: ${bytes}`);
+});

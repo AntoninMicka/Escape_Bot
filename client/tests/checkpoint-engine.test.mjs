@@ -1,0 +1,77 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { offlinePolicy, validateCheckpointScenario, newCheckpointState, checkpointCommand, restoreCheckpointState } from '../checkpoint-engine.mjs';
+const draft = JSON.parse(await readFile(new URL('../../cloudflare/dist/scenarios/podhura.json', import.meta.url)));
+function fixture(count = 6, policy = 'required') {
+    const game = structuredClone(draft);
+    game.publication_status = 'published'; game.execution.offline_engine = policy;
+    const ids = Object.keys(game.checkpoints).filter(id => id !== 'final').slice(0, count);
+    for (const id of Object.keys(game.checkpoints)) if (id !== 'final' && !ids.includes(id)) { delete game.checkpoints[id]; delete game.puzzles[id]; }
+    game.scenario_flow = game.scenario_flow.filter(node => node.id === 'final' || ids.includes(node.id));
+    game.world.checkpoints = game.world.checkpoints.filter(point => ids.includes(point.node_id));
+    game.checkpoints.final.requires = ids;
+    for (const [index, point] of game.world.checkpoints.entries()) { point.lat = 50 + index / 100; point.lon = 15; }
+    for (const [id, puzzle] of Object.entries(game.puzzles)) Object.assign(puzzle, { content_pending: false, instructions: `Test ${id}`, answers: [`řešení ${id}`], fragment: id === 'final' ? '' : `díl ${id}` });
+    return validateCheckpointScenario(game, { playable: true });
+}
+function* permutations(values) {
+    if (!values.length) { yield []; return; }
+    for (const item of values) for (const tail of permutations(values.filter(value => value !== item))) yield [item, ...tail];
+}
+let now = 100000;
+function run(game, state, type, payload) { now += 5000; return checkpointCommand(game, state, type, payload, now); }
+function visit(game, state, id) {
+    const point = game.world.checkpoints.find(point => point.node_id === id);
+    let result = run(game, state, 'geo.position', { ...point, accuracy: 5 });
+    return run(game, result.state, 'geo.position', { ...point, accuracy: 5 });
+}
+test('draft loads for authoring but cannot run; missing setting defaults to disabled', () => {
+    validateCheckpointScenario(draft);
+    assert.throws(() => newCheckpointState(draft));
+    assert.equal(offlinePolicy({}), 'disabled');
+    assert.throws(() => offlinePolicy({ execution: { offline_engine: 'typo' } }));
+});
+test('six data-defined tasks accept every one of 720 orders and gate the final', () => {
+    const game = fixture();
+    for (const order of permutations(game.world.checkpoints.map(point => point.node_id))) {
+        let state = newCheckpointState(game);
+        assert.equal(run(game, state, 'puzzle.submit', { puzzle_id: 'final', answer: 'řešení final' }).messages[0].payload.correct, false);
+        for (const id of order) {
+            assert.equal(run(game, state, 'puzzle.submit', { puzzle_id: id, answer: `řešení ${id}` }).messages[0].payload.correct, false);
+            state = visit(game, state, id).state;
+            const wrong = run(game, state, 'puzzle.submit', { puzzle_id: id, answer: 'wrong' }); assert.equal(wrong.messages[0].payload.correct, false);
+            const solved = run(game, wrong.state, 'puzzle.submit', { puzzle_id: id, answer: ` RESENI  ${id} ` }); assert.equal(solved.messages[0].payload.correct, true); state = solved.state;
+        }
+        assert.equal(state.checkpoint_states.final.status, 'found');
+        const final = run(game, state, 'puzzle.submit', { puzzle_id: 'final', answer: 'reseni final' });
+        assert.equal(final.state.flags.game_completed, true);
+        assert.equal(final.state.inventory.length, 6);
+        assert.equal(restoreCheckpointState(game, JSON.parse(JSON.stringify(final.state))).flags.game_completed, true);
+    }
+});
+test('the same engine runs another game with two tasks and each execution setting', () => {
+    for (const policy of ['disabled', 'optional', 'required']) {
+        const game = fixture(2, policy); game.id = 'another-game';
+        let state = newCheckpointState(game);
+        for (const point of game.world.checkpoints) state = visit(game, state, point.node_id).state;
+        state = restoreCheckpointState(game, state);
+        for (const point of [...game.world.checkpoints].reverse()) state = run(game, state, 'puzzle.submit', { puzzle_id: point.node_id, answer: `reseni ${point.node_id}` }).state;
+        assert.equal(run(game, state, 'puzzle.submit', { puzzle_id: 'final', answer: 'reseni final' }).state.flags.game_completed, true);
+    }
+});
+test('GNSS dwell resets after inaccurate, stale, outside and interrupted samples', () => {
+    const game = fixture(1); let state = newCheckpointState(game);
+    const point = game.world.checkpoints[0]; let time = 100000;
+    const fix = (accuracy = 5, lat = point.lat, timestamp = time) => { const result = checkpointCommand(game, state, 'geo.position', { lat, lon: point.lon, accuracy, timestamp }, time); state = result.state; time += 3000; return result; };
+    fix(); fix(100); fix(); assert.equal(state.checkpoint_states.riddle_1, undefined);
+    fix(5, 0); fix(); fix(5, point.lat, time - 20000); fix();
+    assert.equal(state.checkpoint_states.riddle_1, undefined);
+    time += 20000; fix(); assert.equal(state.checkpoint_states.riddle_1, undefined);
+    assert.equal(fix().state.checkpoint_states.riddle_1.status, 'found');
+});
+test('cycles, incomplete published games and incompatible restore fail explicitly', () => {
+    const cyclic = fixture(); cyclic.checkpoints.riddle_1.requires = ['final']; assert.throws(() => validateCheckpointScenario(cyclic));
+    const missing = fixture(); missing.world.checkpoints[0].lat = null; assert.throws(() => newCheckpointState(missing));
+    const game = fixture(); assert.throws(() => restoreCheckpointState(game, { scenario_id: 'other', scenario_version: '1' }));
+});

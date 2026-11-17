@@ -154,7 +154,8 @@ COMMAND_VALIDATORS: dict[str, Validator] = {
             "lat": _number(minimum=-90, maximum=90),
             "lon": _number(minimum=-180, maximum=180),
             "accuracy": _number(minimum=0, maximum=100_000),
-        }
+        },
+        {"timestamp": _number(minimum=0, maximum=10_000_000_000_000)},
     ),
     "arg.verify": _schema(
         {"discovery_id": IDENTIFIER},

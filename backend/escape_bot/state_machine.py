@@ -234,6 +234,8 @@ class EscapeBotStateMachine:
         return responses
 
     async def _handle_geo_position(self, message: Message) -> list[Message]:
+        if self.scenario.data.get("execution", {}).get("ruleset") == "checkpoints-v1":
+            return self._handle_checkpoint_position(message)
         world = self.scenario.data.get("world", {})
         if world.get("mode") != "geo":
             return [reply("geo.result", {"accepted": False, "reason": "Aktuální hra nepoužívá GNSS checkpointy."}, message)]
@@ -502,6 +504,9 @@ class EscapeBotStateMachine:
         if self.state.phase == GamePhase.BOOT.value:
             initial_phase = str(self.scenario.data.get("phase_engine", {}).get("initial_phase", GamePhase.COMMS_OFFLINE.value))
             self.state.phase = initial_phase
+            if self.scenario.data.get("execution", {}).get("ruleset") == "checkpoints-v1":
+                self.state.flags["chronomap_unlocked"] = True
+                self._activate_automatic_checkpoints()
             p_data = self.scenario.get_phase_data(initial_phase)
             return avatar_msgs + [
                 reply("bot.message", p_data.get("enter_message", {}), message),
@@ -585,6 +590,8 @@ class EscapeBotStateMachine:
         return [reply("bot.message", def_msg, message)]
 
     async def _handle_qr_detected(self, message: Message) -> list[Message]:
+        if self.scenario.data.get("execution", {}).get("ruleset") == "checkpoints-v1":
+            return [reply("qr.result", {"accepted": False, "reason": "Tato hra odemyká stanoviště polohou."}, message)]
         value = str(message.payload.get("value", "")).strip()
         prefix = "escapebot://checkpoint/"
         token = value.removeprefix(prefix)
@@ -664,6 +671,8 @@ class EscapeBotStateMachine:
         puzzle = self.scenario.data.get("puzzles", {}).get(puzzle_id)
         if puzzle is None:
             return [reply("puzzle.result", {"correct": False, "reason": "Neznámá hádanka."}, message)]
+        if puzzle.get("content_pending"):
+            return [reply("puzzle.result", {"correct": False, "reason": "Zadání čeká na doplnění."}, message)]
         component = component_for(self.scenario.data, puzzle)
         if component is None:
             return [reply("puzzle.result", {"correct": False, "reason": "Typ této úlohy není v enginu dostupný."}, message)]
@@ -671,6 +680,8 @@ class EscapeBotStateMachine:
             return [reply("puzzle.result", {"correct": False, "reason": "Tato úloha se řeší přímo na herní mřížce."}, message)]
 
         checkpoint_id = str(puzzle.get("checkpoint_id", ""))
+        if any(self.state.checkpoint_states.get(required, {}).get("status") != "solved" for required in self.scenario.data.get("checkpoints", {}).get(checkpoint_id, {}).get("requires", [])):
+            return [reply("puzzle.result", {"correct": False, "reason": "Nejprve dokončete požadovaná stanoviště."}, message)]
         checkpoint_state = self.state.checkpoint_states.get(checkpoint_id)
         if checkpoint_state is None:
             return [reply("puzzle.result", {"correct": False, "reason": "Hádanka zatím nebyla nalezena."}, message)]
@@ -705,6 +716,14 @@ class EscapeBotStateMachine:
             reply("puzzle.result", {"correct": True, "puzzle_id": puzzle_id, "attempts": self.state.puzzle_attempts[puzzle_id]}, message),
             reply("bot.message", puzzle.get("success_message", {}), message),
         ]
+        if self.scenario.data.get("execution", {}).get("ruleset") == "checkpoints-v1":
+            if puzzle.get("fragment"):
+                self.state.inventory.append(puzzle["fragment"])
+            self._activate_automatic_checkpoints()
+            if puzzle.get("completes_game"):
+                self.state.phase = self.scenario.data.get("phase_engine", {}).get("completion_phase", "complete")
+                self.state.flags.update({"game_completed": True, "completed_at": now})
+                responses.append(reply("game.complete", {"score": self.state.score, "completed_at": now}, message))
         navigation = self._navigation_message(checkpoint_id, message)
         if navigation: responses.append(navigation)
         responses.append(self._state_message())
@@ -1443,3 +1462,47 @@ class EscapeBotStateMachine:
 
     async def _handle_unknown(self, message: Message) -> list[Message]:
         return [reply("error", {"message": f"Unsupported message type: {message.type}"}, message)]
+
+
+    def _activate_automatic_checkpoints(self) -> None:
+        for node_id, checkpoint in self.scenario.data.get("checkpoints", {}).items():
+            if checkpoint.get("activation") == "automatic" and node_id not in self.state.checkpoint_states and all(self.state.checkpoint_states.get(required, {}).get("status") == "solved" for required in checkpoint.get("requires", [])):
+                self.state.checkpoint_states[node_id] = {"status": "found", "found_at": self._now().isoformat()}
+
+    def _handle_checkpoint_position(self, message: Message) -> list[Message]:
+        world = self.scenario.data.get("world", {})
+        presence = self.state.flags.setdefault("_geo_presence", {})
+        now = self._now().timestamp() * 1000
+        lat, lon, accuracy = (message.payload.get(key) for key in ("lat", "lon", "accuracy"))
+        timestamp = message.payload.get("timestamp", now)
+        rules = world.get("position_unlock", {})
+        valid = all(isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) for value in (lat, lon, accuracy, timestamp))
+        if not valid or abs(lat) > 90 or abs(lon) > 180 or accuracy < 0 or accuracy > rules.get("accuracy_required_m", 35) or timestamp <= self.state.flags.get("_geo_last_timestamp", 0) or timestamp > now + 1000 or now - timestamp > 15000:
+            presence.clear()
+            return [reply("geo.result", {"accepted": False, "reason": "Poloha je nepřesná, neplatná nebo zastaralá."}, message)]
+        self.state.flags["_geo_last_timestamp"] = timestamp
+        if self.scenario.data.get("publication_status") == "draft":
+            return [reply("geo.result", {"accepted": False, "reason": "Hra zatím není publikovaná."}, message)]
+        responses = []
+        for point in world.get("checkpoints", []):
+            node_id = point["node_id"]
+            checkpoint = self.scenario.data["checkpoints"].get(node_id, {})
+            if checkpoint.get("activation") != "position" or node_id in self.state.checkpoint_states:
+                continue
+            a = math.sin(math.radians(point["lat"] - lat) / 2) ** 2 + math.cos(math.radians(lat)) * math.cos(math.radians(point["lat"])) * math.sin(math.radians(point["lon"] - lon) / 2) ** 2
+            distance = 6371000 * 2 * math.asin(math.sqrt(min(1, a)))
+            if distance > point["radius_m"] or any(self.state.checkpoint_states.get(required, {}).get("status") != "solved" for required in checkpoint.get("requires", [])):
+                presence.pop(node_id, None)
+                continue
+            old = presence.get(node_id)
+            first = old["first"] if old and timestamp - old["last"] <= 15000 else timestamp
+            presence[node_id] = {"first": first, "last": timestamp}
+            if timestamp - first < rules.get("dwell_seconds", 0) * 1000:
+                continue
+            self.state.checkpoint_states[node_id] = {"status": "found", "found_at": self._now().isoformat()}
+            presence.pop(node_id, None)
+            responses.append(reply("geo.result", {"accepted": True, "checkpoint_id": node_id}, message))
+        if not responses:
+            responses.append(reply("geo.result", {"accepted": False, "reason": "Přibliž se ke stanovišti a vyčkej na potvrzení polohy."}, message))
+        responses.append(self._state_message())
+        return responses

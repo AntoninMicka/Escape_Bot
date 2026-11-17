@@ -969,7 +969,9 @@
                     <button class="lobby-type-option" data-lobby-type="geo" onclick="chooseLobbyType('geo')">OSM / GEO / GNSS<br><small>úkoly odemykané polohou</small></button>
                 </div>
                 <label id="lobby-game-label" class="hidden" for="lobby-game-select">Konkrétní hra</label>
-                <select id="lobby-game-select" class="hidden" style="width:100%;box-sizing:border-box;margin:6px 0 12px"></select>
+                <select onchange="renderOfflineEngineChoice()" id="lobby-game-select" class="hidden" style="width:100%;box-sizing:border-box;margin:6px 0 12px"></select>
+                <div id="lobby-offline-engine" hidden><p id="lobby-offline-engine-description"></p><button onclick="launchOfflineGame()">PŘIPRAVIT HRU V TELEFONU</button></div>
+                <p><a href="offline/">Stažené hry v telefonu</a></p>
                 <label for="lobby-team-name">Název týmu</label>
                 <input id="lobby-team-name" maxlength="32" placeholder="Např. Chrononauti" style="width:100%; box-sizing:border-box; margin:6px 0 12px">
                 <label for="lobby-player-name">Jméno hráče</label>
@@ -3196,6 +3198,7 @@
             const scalarFields = Object.entries(schema).filter(([path]) => !path.startsWith('checkpoints.')).map(([path,declaration]) => {
                 const value = nestedValue(scenarioEditorRealizationDoc.variables, path);
                 const label = `${path} · ${declaration.type || 'any'}${declaration.required === false ? ' (volitelné)' : ''}`;
+                if (Array.isArray(declaration.enum)) return `<label>${escapeHtml(label)}<select data-path="${escapeHtml(path)}" onchange="updateScenarioVariable(this)">${declaration.enum.map(option => `<option value="${escapeHtml(option)}" ${option === value ? 'selected' : ''}>${escapeHtml(({disabled:'Vypnutý',optional:'Volitelný',required:'Povinný'})[option] || option)}</option>`).join('')}</select></label>`;
                 if (declaration.type === 'boolean') return `<label>${escapeHtml(label)}<input type="checkbox" data-path="${escapeHtml(path)}" ${value ? 'checked' : ''} onchange="updateScenarioVariable(this)"></label>`;
                 if (declaration.type === 'object' || declaration.type === 'array' || String(value ?? '').length > 100) return `<label>${escapeHtml(label)}<textarea rows="5" data-path="${escapeHtml(path)}" onchange="updateScenarioVariable(this)">${escapeHtml(declaration.type === 'object' || declaration.type === 'array' ? JSON.stringify(value, null, 2) : value ?? '')}</textarea></label>`;
                 return `<label>${escapeHtml(label)}<input ${declaration.type === 'number' ? 'type="number"' : 'type="text"'} data-path="${escapeHtml(path)}" value="${escapeHtml(value ?? '')}" onchange="updateScenarioVariable(this)"></label>`;
@@ -3245,8 +3248,8 @@
             pendingLobbyRequest=null;clearTimeout(pendingLobbyTimer);pendingLobbyTimer=null;
         }
 
-        function chooseSoloMode() { onboardingWasRequested = true; sendLobby('lobby.solo'); }
-        function createTeamMode() { sendLobby('lobby.create'); }
+        function chooseSoloMode() { if (selectedOfflineEnginePolicy() === 'required') { launchOfflineGame(); return; } onboardingWasRequested = true; sendLobby('lobby.solo'); }
+        function createTeamMode() { if (selectedOfflineEnginePolicy() === 'required') { showNotification('Tato hra se hraje lokálně na jednom telefonu; spusť ji tlačítkem pro přípravu hry v telefonu.', 'info'); return; } sendLobby('lobby.create'); }
         function startTeamGame() { sendLobby('lobby.start'); }
         function leaveCurrentGame() {
             if (!currentLobby || !sessionId || !ws || ws.readyState !== WebSocket.OPEN) {
@@ -3277,7 +3280,22 @@
             const requestedGame = new URLSearchParams(window.location.search).get('game');
             if (requestedGame && games.some(game => game.id === requestedGame)) select.value = requestedGame;
             else if (games.some(game => game.id === previousGame)) select.value = previousGame;
+            renderOfflineEngineChoice();
             return games;
+        }
+        function selectedOfflineEnginePolicy() {
+            return runtimeGames.find(game => game.id === document.getElementById('lobby-game-select').value)?.offline_engine || 'disabled';
+        }
+        function renderOfflineEngineChoice() {
+            const policy = selectedOfflineEnginePolicy();
+            document.getElementById('lobby-offline-engine').hidden = policy === 'disabled';
+            document.getElementById('lobby-offline-engine-description').textContent = policy === 'required'
+                ? 'Hra vyžaduje lokální engine v telefonu. Před odchodem stáhni její data. Postup se nesdílí mezi telefony.'
+                : 'Pro tuto hru můžeš zvolit lokální engine v telefonu místo serverové relace. Postup se nesdílí mezi telefony.';
+        }
+        function launchOfflineGame() {
+            if (selectedOfflineEnginePolicy() === 'disabled') return;
+            location.assign(`offline/?scenario=${encodeURIComponent(document.getElementById('lobby-game-select').value)}`);
         }
         function chooseLobbyType(type) {
             if (!availableLobbyTypes().includes(type)) return;
@@ -5403,7 +5421,9 @@
                 return;
             }
             if (world.mode === 'geo') {
-                const bounds = world.bounds;
+                const coordinates = (world.checkpoints || []).filter(point => Number.isFinite(point.lat) && Number.isFinite(point.lon));
+                const bounds = world.bounds || (coordinates.length ? {west:Math.min(...coordinates.map(point=>point.lon))-.002,east:Math.max(...coordinates.map(point=>point.lon))+.002,south:Math.min(...coordinates.map(point=>point.lat))-.002,north:Math.max(...coordinates.map(point=>point.lat))+.002} : null);
+                if (!bounds) { panel.textContent = 'Polohy stanovišť zatím nejsou doplněné.'; return; }
                 const bbox = `${bounds.west},${bounds.south},${bounds.east},${bounds.north}`;
                 const rows = (world.checkpoints || []).map(point => `<li>${point.order}. ${escapeHtml(point.name)} · rádius ${Number(point.radius_m)} m</li>`).join('');
                 panel.innerHTML = `<h3>[ GEO / GNSS TRASA ]</h3><iframe title="OSM mapa trasy" src="https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik"></iframe><p><button onclick="startGeoTracking()">AKTIVOVAT GNSS</button> <span id="geo-tracking-status">Poloha není aktivní.</span></p><ol>${rows}</ol><p><a href="${escapeHtml(world.map_source?.url || 'https://www.openstreetmap.org/copyright')}" target="_blank" rel="noopener">${escapeHtml(world.map_source?.attribution || '© OpenStreetMap contributors')}</a></p>`;
@@ -5669,7 +5689,7 @@
             geoWatchId = navigator.geolocation.watchPosition(position => {
                 const status = document.getElementById('geo-tracking-status');
                 if (status) status.textContent = `${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} · ±${Math.round(position.coords.accuracy)} m`;
-                sendGameCommand('geo.position', {lat:position.coords.latitude, lon:position.coords.longitude, accuracy:position.coords.accuracy});
+                sendGameCommand('geo.position', {lat:position.coords.latitude, lon:position.coords.longitude, accuracy:position.coords.accuracy,timestamp:position.timestamp});
             }, error => showNotification(`Polohu nelze načíst: ${error.message}`, 'error'), {enableHighAccuracy:true, maximumAge:2000, timeout:15000});
         }
 

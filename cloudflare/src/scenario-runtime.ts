@@ -1,3 +1,4 @@
+import { newCheckpointState, checkpointCommand, checkpointView } from "../../client/checkpoint-engine.mjs";
 import {
   newLineGame,
   publicLineGame,
@@ -251,6 +252,11 @@ export function startScenario(
   now: string,
   actor?: RuntimeActor,
 ): ScenarioCommandResult {
+  if (record(scenario.execution).ruleset === "checkpoints-v1") {
+    const initial = newCheckpointState(scenario, Date.parse(now));
+    initial.score += scoreAdjustment;
+    return { state: checkpointView(scenario, initial), messages: [{ type: "bot.message", payload: record(record(record(scenario.phases)[initial.phase]).enter_message) }] };
+  }
   const initialPhase = String(record(scenario.phase_engine).initial_phase || "comms_offline");
   const unlockedCipherTools = Object.entries(record(scenario.cipher_tools))
     .filter(([, definition]) => Boolean(record(definition).default_unlocked))
@@ -293,6 +299,10 @@ export function applyScenarioCommand(
   now: string,
   actorValue?: RuntimeActor,
 ): ScenarioCommandResult {
+  if (record(scenario.execution).ruleset === "checkpoints-v1") {
+    const result = checkpointCommand(scenario, currentState, type, payload, Date.parse(now));
+    return { ...result, state: checkpointView(scenario, result.state) };
+  }
   const actor = normalizedActor(actorValue);
   if (!new Set([
     "player.message",

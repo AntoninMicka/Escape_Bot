@@ -49,3 +49,9 @@
 
 /chronos-webgl/dist/assets/*.css
   Cache-Control: public, max-age=31536000, immutable
+
+/offline/*
+  Cache-Control: no-cache
+
+/checkpoint-engine.mjs
+  Cache-Control: no-cache

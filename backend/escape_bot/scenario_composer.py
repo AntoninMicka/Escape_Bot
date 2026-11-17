@@ -106,6 +106,8 @@ def _validate_variables(schema: dict[str, Any], variables: dict[str, Any]) -> No
             if declaration.get("required", True):
                 raise
             continue
+        if "enum" in declaration and value not in declaration["enum"]:
+            raise ScenarioCompositionError(f"Proměnná {path} má nepovolenou hodnotu.")
         expected = declaration.get("type", "any")
         if expected not in supported_types:
             raise ScenarioCompositionError(f"Proměnná {path} má neznámý typ {expected}.")

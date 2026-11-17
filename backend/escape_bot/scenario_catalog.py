@@ -30,6 +30,8 @@ class ScenarioCatalogEntry:
             "template_version": self.template_version,
             "realization_version": self.realization_version,
             "modes": list(self.modes),
+            "offline_engine": self.scenario.data.get("execution", {}).get("offline_engine", "disabled"),
+            "publication_status": self.scenario.data.get("publication_status", "published"),
         }
 
 

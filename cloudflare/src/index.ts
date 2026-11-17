@@ -225,6 +225,7 @@ interface RuntimeGame {
   realization_version: string;
   modes: string[];
   lobby_types: string[];
+  offline_engine?: "disabled" | "optional" | "required";
 }
 
 const SNAPSHOT_KEY = "session-snapshot";
@@ -895,6 +896,7 @@ export class GameSession extends DurableObject<Env> {
       case "player.message":
       case "phase.hint":
       case "qr.detected":
+      case "geo.position":
       case "puzzle.submit":
       case "puzzle.hint":
       case "line_game.move":
@@ -1022,6 +1024,7 @@ export class GameSession extends DurableObject<Env> {
 
     const games = await this.loadRuntimeGames();
     const game = games.find((candidate) => candidate.id === scenarioId);
+    if (game?.offline_engine === "required") throw new Error("Tato hra vyžaduje lokální offline engine; spusťte ji z nabídky hraní v telefonu.");
     if (!game || !game.lobby_types.includes(lobbyType)) {
       throw new Error("Vybraná hra není pro tento typ lobby dostupná.");
     }
@@ -3878,6 +3881,7 @@ export class GameSession extends DurableObject<Env> {
     const scenarioId = cleanText(payload.scenario_id || event.primary_game_id, 64);
     const games = await this.loadRuntimeGames();
     const game = games.find((candidate) => candidate.id === scenarioId);
+    if (game?.offline_engine === "required") return json({ error: "local_engine_required", message: "Tato hra vyžaduje lokální engine v telefonu." }, 409);
     if (directory.disabledGameIds.includes(scenarioId) || !event.games.some((configuration) => configuration.game_id === scenarioId) || !game?.lobby_types.includes(lobbyType)) {
       return json({ error: "invalid_managed_game", message: "Vybraná hra není pro řízené lobby dostupná." }, 400);
     }

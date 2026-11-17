@@ -164,3 +164,12 @@ proměnných, zatímco editor realizace nabídne formulář vygenerovaný z
 `variable_schema`. Doom může vzniknout jako jiná herní šablona; geo/mapová varianta
 může sdílet příběhovou šablonu a dodat polohy, mapový objekt a checkpointy pomocí
 proměnných.
+
+## Volitelný lokální engine
+
+Hra může nastavit `execution.offline_engine` na `disabled` (výchozí), `optional`
+nebo `required`. Pravidla a obsah zůstávají ve scénáři. První podporovaná sada
+`checkpoints-v1` dovoluje nezávislá GEO stanoviště a společné finále. Šablona
+`geo_riddles` a realizace `podhura` ukazují šest úloh s volným pořadím; koncept
+čeká na zadání a polohy. Nastavení `checkpoint_order: any` mění validaci lineární
+trasy na validaci grafu závislostí. Podrobnosti jsou v [lokálním enginu](local-engine.md).
