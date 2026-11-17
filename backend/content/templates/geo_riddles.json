@@ -111,6 +111,19 @@
     "components.map.available_from_start": {
       "type": "boolean",
       "required": false
+    },
+    "assets": {
+      "type": "array"
+    },
+    "components.map.coverage": {
+      "type": "object"
+    },
+    "components.map.package": {
+      "type": "object"
+    },
+    "components.map.style": {
+      "type": "object",
+      "required": false
     }
   },
   "node_contracts": {},
@@ -404,6 +417,9 @@
     },
     "components": {
       "$var": "components"
+    },
+    "assets": {
+      "$var": "assets"
     }
   }
 }

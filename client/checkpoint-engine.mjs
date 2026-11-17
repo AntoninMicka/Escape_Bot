@@ -1,3 +1,4 @@
+import {validateOfflineMap} from './offline-contract.mjs';
 // Shared deterministic rules for data-defined checkpoint/answer games.
 // No browser APIs, network, game names or fixed puzzle counts in this module.
 const clone = value => JSON.parse(JSON.stringify(value));
@@ -161,5 +162,6 @@ export function validateGameComponents(scenario) {
             ids.add(channel.id);
         }
     }
+    validateOfflineMap(scenario);
     return scenario;
 }

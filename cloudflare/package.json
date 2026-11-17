@@ -12,7 +12,7 @@
     "deploy:staging": "npm run build && wrangler deploy --env staging",
     "deploy:production": "npm run build && wrangler deploy --env production",
     "test": "npm run test:static && vitest run",
-    "test:static": "node --test test/static-build.test.mjs ../client/tests/checkpoint-engine.test.mjs",
+    "test:static": "node --test test/static-build.test.mjs ../client/tests/checkpoint-engine.test.mjs ../client/tests/local-game.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

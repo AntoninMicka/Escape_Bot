@@ -150,7 +150,14 @@
         ]
       },
       "map": {
-        "enabled": true
+        "enabled": true,
+        "coverage": {
+          "coordinate_system": "local",
+          "west": -34,
+          "south": -22,
+          "east": 34,
+          "north": 24
+        }
       },
       "puzzles": {
         "enabled": true

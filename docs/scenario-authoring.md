@@ -212,3 +212,14 @@ Herní fáze, jejich přechody, kompatibilní názvy starých fází, konkrétn�
 odpovědi, příběhové repliky miniher (`puzzle.feedback`), obrázky, finální scéna
 (`puzzle.presentation`) a herní assety (`assets`) zůstávají ve scénáři. Jména
 adresátů ani konkrétní odpověď se nesmějí odvozovat z ID hry v enginu.
+
+
+## Automatická offline příprava a oblast mapy
+
+Offline režim neotvírá samostatný přehrávač ani instalátor. Při běžném startu
+klient automaticky připraví herní data a požadovaný mapový balík; výsledky dále
+zapisuje server po doručení lokálních událostí. `components.map.coverage` je
+povinné u každé zapnuté mapy. Pro offline GEO mapu jsou povinné také
+`components.map.package` (GeoJSON URL a SHA-256) a pokrytí všech stanovišť.
+Vzhled každé mapy definuje `components.map.style`; žádné herní téma není v rendereru.
+Podrobnosti jsou v [kontraktu lokálního enginu](local-engine.md).

@@ -1,10 +1,14 @@
-const CACHE_NAME = 'escape-bot-v133';
+const CACHE_NAME = 'escape-bot-v135';
 const ASSETS_TO_CACHE = [
     "./",
     "./index.html",
     "./operation-queue.js",
     "./chronos3d.js",
     "./pwa-install.js",
+    "./local-game.mjs",
+    "./offline-map.mjs",
+    "./offline-contract.mjs",
+    "./checkpoint-engine.mjs",
     "./manifest.json",
     "./icon.svg",
     "./icon-180.png",
@@ -58,13 +62,13 @@ self.addEventListener('fetch', (event) => {
                     caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
                     return response;
                 })
-                .catch(() => caches.match(event.request).then((response) => response || caches.match('./index.html')))
+                .catch(() => caches.open(CACHE_NAME).then(async cache => (await cache.match(event.request)) || (await cache.match('./index.html')) || caches.match(event.request)))
         );
         return;
     }
 
     event.respondWith(
-        caches.match(event.request)
-            .then((response) => response || fetch(event.request))
+        caches.open(CACHE_NAME).then(cache => cache.match(event.request))
+            .then(async response => response || (await caches.match(event.request)) || fetch(event.request))
     );
 });

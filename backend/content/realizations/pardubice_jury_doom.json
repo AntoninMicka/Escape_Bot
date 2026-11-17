@@ -382,7 +382,13 @@
         ]
       },
       "map": {
-        "enabled": true
+        "enabled": true,
+        "coverage": {
+          "south": 50.03755,
+          "west": 15.7739,
+          "north": 50.043,
+          "east": 15.78355
+        }
       },
       "puzzles": {
         "enabled": true

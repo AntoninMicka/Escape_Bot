@@ -189,17 +189,18 @@ test("local engine is a generic optional addon and Podhura is scenario data", as
   const files = (await listFiles(outputDir)).map(path => relative(outputDir, path).split(sep).join("/"));
   assert.ok(!files.some(path => path.startsWith("podhura/")));
   assert.ok(files.includes("checkpoint-engine.mjs"));
-  const worker = await readFile(join(outputDir, "offline/sw.js"), "utf8");
-  assert.match(worker, /escape-local-shell-[a-f0-9]{12}/);
-  assert.doesNotMatch(worker, /chronos|podhura|SOURCE_VERSION/);
+  assert.ok(!files.some(path => path.startsWith("offline/")), "Separate offline installer/player must not be shipped");
+  for (const module of ["local-game.mjs","offline-map.mjs","offline-contract.mjs"]) assert.ok(files.includes(module));
   const engine = await readFile(join(outputDir, "checkpoint-engine.mjs"), "utf8");
   assert.doesNotMatch(engine, /podhura|riddle_1|length === 6/);
   const catalog = JSON.parse(await readFile(join(outputDir, "runtime-catalog.json"), "utf8"));
-  assert.equal(catalog.find(game => game.id === "podhura")?.offline_engine, "disabled");
+  assert.equal(catalog.find(game => game.id === "podhura")?.offline_engine, "required");
   assert.ok(catalog.every(game => ["disabled", "optional", "required"].includes(game.offline_engine)));
-  let bytes = (await stat(join(outputDir, "checkpoint-engine.mjs"))).size;
-  for (const name of ["index.html", "player.mjs", "style.css", "manifest.json", "sw.js"]) bytes += (await stat(join(outputDir, "offline", name))).size;
-  assert.ok(bytes < 50 * 1024, `Local engine exceeds budget: ${bytes}`);
+  const scenario=JSON.parse(await readFile(join(outputDir,"scenarios/podhura.json"),"utf8"));
+  assert.ok(files.includes(scenario.components.map.package.url));
+  const rootWorker=await readFile(join(outputDir,"sw.js"),"utf8");
+  assert.doesNotMatch(rootWorker,/chronos-webgl\/dist\/assets\/chronos-/);
+
 });
 
 

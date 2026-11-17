@@ -1,3 +1,4 @@
+import {validateOfflineEvent} from "../../client/offline-contract.mjs";
 import { newCheckpointState, checkpointCommand, checkpointView } from "../../client/checkpoint-engine.mjs";
 import {
   newLineGame,
@@ -299,6 +300,17 @@ export function applyScenarioCommand(
   now: string,
   actorValue?: RuntimeActor,
 ): ScenarioCommandResult {
+  if (type === "offline.event") {
+    try {
+      const actor = normalizedActor(actorValue);
+      const event = validateOfflineEvent(scenario,currentState,payload,actor.clientId,Date.parse(now));
+      const result = checkpointCommand(scenario,currentState,event.type,event.command,event.at);
+      result.state.flags.offline_sequences = {...record(result.state.flags.offline_sequences),[actor.clientId]:{sequence:event.sequence,at:event.at}};
+      return {...result,state:checkpointView(scenario,result.state)};
+    } catch(error) {
+      return {state:currentState,messages:[{type:"command.rejected",payload:{reason:error instanceof Error?error.message:"Offline událost byla odmítnuta."}}]};
+    }
+  }
   if (record(scenario.execution).ruleset === "checkpoints-v1") {
     const result = checkpointCommand(scenario, currentState, type, payload, Date.parse(now));
     return { ...result, state: checkpointView(scenario, result.state) };

@@ -8,7 +8,7 @@ class LocalScenarioDownloadTests(unittest.IsolatedAsyncioTestCase):
         with patch.dict(server.runtime_settings, {'disabled_scenario_ids': [], 'event': {}}, clear=False):
             catalog = await server.local_runtime_catalog()
             games = json.loads(catalog.body)
-            self.assertEqual(next(game for game in games if game['id'] == 'podhura')['offline_engine'], 'disabled')
+            self.assertEqual(next(game for game in games if game['id'] == 'podhura')['offline_engine'], 'required')
             document = await server.local_scenario_document('podhura')
             self.assertEqual(document.status_code, 200)
             data = json.loads(document.body)

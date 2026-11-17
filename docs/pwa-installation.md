@@ -7,7 +7,7 @@ Hru publikujte na HTTPS a v telefonu otevřete její hlavní adresu. Pouhá HTTP
 
 Po instalaci spusťte hru ikonou na ploše. Samostatné okno nemá vynucenou orientaci; konkrétní hra může mít vlastní požadavky na rozložení.
 
-Service worker ukládá statické soubory aplikace. API a serverový stav vyžadují síť. Instalace nezajišťuje offline mapy ani plně offline hru.
+Service worker ukládá statické soubory aplikace. API a serverový stav vyžadují síť. Při startu hry s lokálním enginem se automaticky stáhnou její data i definovaný mapový balík. Odemykání a odpovědi potom běží bez sítě; výsledky se synchronizují na server po obnovení připojení.
 
 ## Ruční ověření po nasazení
 

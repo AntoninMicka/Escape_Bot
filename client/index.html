@@ -973,8 +973,7 @@
                 </div>
                 <label id="lobby-game-label" class="hidden" for="lobby-game-select">Konkrétní hra</label>
                 <select onchange="renderOfflineEngineChoice()" id="lobby-game-select" class="hidden" style="width:100%;box-sizing:border-box;margin:6px 0 12px"></select>
-                <div id="lobby-offline-engine" hidden><p id="lobby-offline-engine-description"></p><button onclick="launchOfflineGame()">PŘIPRAVIT HRU V TELEFONU</button></div>
-                <p><a href="offline/">Stažené hry v telefonu</a></p>
+                <label id="local-engine-option" hidden><input id="use-local-engine" type="checkbox" onchange="localStorage.setItem('escapeBotUseLocal:'+document.getElementById('lobby-game-select').value,String(this.checked))"> Použít offline engine</label>
                 <label for="lobby-team-name">Název týmu</label>
                 <input id="lobby-team-name" maxlength="32" placeholder="Název týmu" style="width:100%; box-sizing:border-box; margin:6px 0 12px">
                 <label for="lobby-player-name">Jméno hráče</label>
@@ -1046,6 +1045,8 @@
     </section>
     <section id="onboarding-overlay" class="onboarding-overlay" aria-modal="true" role="dialog" aria-label="Úvod do mise"></section>
     <div id="hud-notifications"></div>
+    <section id="local-game-loading" class="lobby-overlay" hidden role="status"><div class="lobby-card"><p id="local-game-loading-text">Připravuji hru…</p><button type="button" onclick="startLocalSession(currentLobby)">ZKUSIT ZNOVU</button></div></section>
+    <p id="local-game-sync" role="status" hidden style="margin:4px;color:#ffcb87"></p>
 
     <div class="tabs">
         <button id="intercom-tab-button" class="tab-button active" onclick="openTab('tab-intercom', this)">INTERKOM <span id="intercom-unread" class="unread-badge" aria-label="nepřečtené zprávy"></span></button>
@@ -1258,6 +1259,17 @@
         let launchMode = 'free';
         let runtimeStartQueue = [];
         let latestScenarioProgress = null;
+        let localGame = null, localMap = null, localMapSession = '', protocolMessageHandler = null, latestServerState = null, localPreparing = null, serverSessionReady = false;
+        const localModule = import('./local-game.mjs').then(({LocalGame}) => {
+            localGame = new LocalGame({storage:localStorage,clientId,emit:message=>protocolMessageHandler?.({data:JSON.stringify({...message,local:true})}),send:message=>{
+                if (!ws || ws.readyState!==WebSocket.OPEN || !sessionId || !serverSessionReady) return false;
+                ws.send(JSON.stringify(message));return true;
+            },onStatus:text=>{
+                document.getElementById('local-game-sync').hidden=false;document.getElementById('local-game-sync').textContent=text;
+                document.getElementById('local-game-loading-text').textContent=text;
+            }});
+            return localGame;
+        });
         let chronosPrimaryDismissed = false;
         let chronosActiveGadget = '';
         let pendingChronosDevice = '';
@@ -1890,6 +1902,9 @@
         });
 
         function sendGameCommand(type, payload = {}) {
+            if (localGame?.ready && localGame.record.session.session_id===sessionId && ['geo.position','puzzle.submit'].includes(type)) {
+                try { return localGame.handle(type,payload); } catch(error) { showNotification(error.message,'error');return false; }
+            }
             if (!ws || ws.readyState !== WebSocket.OPEN || !sessionId) return false;
             const message = gameOperationQueue.enqueue(type, payload, sessionId);
             ws.send(JSON.stringify(message));
@@ -3222,8 +3237,8 @@
             pendingLobbyRequest=null;clearTimeout(pendingLobbyTimer);pendingLobbyTimer=null;
         }
 
-        function chooseSoloMode() { if (selectedOfflineEnginePolicy() === 'required') { launchOfflineGame(); return; } onboardingWasRequested = true; sendLobby('lobby.solo'); }
-        function createTeamMode() { if (selectedOfflineEnginePolicy() === 'required') { showNotification('Tato hra se hraje lokálně na jednom telefonu; spusť ji tlačítkem pro přípravu hry v telefonu.', 'info'); return; } sendLobby('lobby.create'); }
+        function chooseSoloMode() { onboardingWasRequested = true; sendLobby('lobby.solo'); }
+        function createTeamMode() { sendLobby('lobby.create'); }
         function startTeamGame() { sendLobby('lobby.start'); }
         function leaveCurrentGame() {
             if (!currentLobby || !sessionId || !ws || ws.readyState !== WebSocket.OPEN) {
@@ -3266,14 +3281,26 @@
             const selected = runtimeGames.find(game => game.id === document.getElementById('lobby-game-select').value);
             if (selected && !currentLobby?.started) applyGameComponents(selected);
             const policy = selectedOfflineEnginePolicy();
-            document.getElementById('lobby-offline-engine').hidden = policy === 'disabled';
-            document.getElementById('lobby-offline-engine-description').textContent = policy === 'required'
-                ? 'Hra vyžaduje lokální engine v telefonu. Před odchodem stáhni její data. Postup se nesdílí mezi telefony.'
-                : 'Pro tuto hru můžeš zvolit lokální engine v telefonu místo serverové relace. Postup se nesdílí mezi telefony.';
+            document.getElementById('local-engine-option').hidden = policy !== 'optional';
+            document.getElementById('use-local-engine').checked = localStorage.getItem('escapeBotUseLocal:'+document.getElementById('lobby-game-select').value)==='true';
         }
-        function launchOfflineGame() {
-            if (selectedOfflineEnginePolicy() === 'disabled') return;
-            location.assign(`offline/?scenario=${encodeURIComponent(document.getElementById('lobby-game-select').value)}`);
+        function wantsLocalEngine(game) {
+            return game?.offline_engine==='required'||(game?.offline_engine==='optional'&&localStorage.getItem('escapeBotUseLocal:'+game.id)==='true');
+        }
+        async function startLocalSession(payload) {
+            if (!payload || localPreparing) return;
+            document.getElementById('local-game-loading').hidden=false;
+            localPreparing=payload.session_id;
+            try {
+                const runtime=await localModule;
+                await runtime.prepare(payload);
+                if (latestServerState) runtime.receive({type:'game.state',payload:latestServerState});
+                runtime.publish();
+                document.getElementById('local-game-loading').hidden=true;
+                document.getElementById('lobby-overlay').classList.add('hidden');
+            } catch(error) {
+                document.getElementById('local-game-loading-text').textContent=`Hru se nepodařilo připravit: ${error.message}`;
+            } finally { localPreparing=null; }
         }
         function chooseLobbyType(type) {
             if (!availableLobbyTypes().includes(type)) return;
@@ -3525,6 +3552,7 @@
             renderDeviceRole();
             updateTeamSokobanIntercomControls();
             if (payload.started) {
+                if (!spectatorView && wantsLocalEngine(gameDefinition) && (!localGame?.ready || localGame.record.session.session_id!==payload.session_id)) void startLocalSession(payload);
                 stopReversePlayerScanner();
                 document.getElementById('lobby-overlay').classList.add('hidden');
                 if (!spectatorView) replayPendingGameOperations();
@@ -3810,6 +3838,7 @@
             ws.onopen = () => {
                 console.log("WebSocket připojen. Zařízení:", clientId);
                 statusIndicator.classList.add('online');
+                localGame?.flush();
                 showNotification('Připojeno k centrálnímu uzlu', 'success');
                 if (adminModeRequested) {
                     document.getElementById('lobby-overlay').classList.add('hidden');
@@ -3832,8 +3861,10 @@
                 }
             };
 
-            ws.onmessage = (event) => {
+            ws.onmessage = protocolMessageHandler = (event) => {
                 const msg = JSON.parse(event.data);
+                if (!msg.local && msg.type==='game.state') latestServerState=msg.payload;
+                if (!msg.local && localGame?.ready && localGame.record.session.session_id===sessionId && localGame.receive(msg)) return;
                 gameOperationQueue.acknowledge(msg.operation_id);
                 
                 // Skrytí indikátoru při přijetí jakékoliv odpovědi od serveru
@@ -4052,14 +4083,16 @@
                     connect();
                 }
                 else if (msg.type === 'lobby.state') {
+                    if (!msg.local) serverSessionReady=msg.payload.started===true;
                     document.getElementById('player-identity').classList.remove('visible');
                     renderLobby(msg.payload);
+                    localGame?.flush();
                 }
                 else if (msg.type === 'lobby.left') {
                     const previousSessionId=sessionId;
                     gameOperationQueue.discardSession(previousSessionId);
                     localStorage.removeItem('escapeBotLobby');
-                    savedLobby=null;routedSessionId='';sessionId='';currentLobby=null;
+                    savedLobby=null;routedSessionId='';sessionId='';currentLobby=null;latestServerState=null;if(localGame)localGame.record=null;localMap?.dispose();localMap=null;localMapSession='';
                     lobbyLeaveReconnect=true;
                     document.getElementById('lobby-leave-active').classList.add('hidden');
                     document.getElementById('device-role').classList.remove('visible');
@@ -4416,6 +4449,7 @@
             };
 
             ws.onclose = (e) => {
+                serverSessionReady=false;localGame?.disconnected();
                 if (lobbyLeaveReconnect) {
                     lobbyLeaveReconnect=false;
                     statusIndicator.classList.remove('online');
@@ -4434,7 +4468,7 @@
                 console.warn("Spojení ztraceno. Pokus o znovupřipojení za 3 sekundy...", e.reason);
                 statusIndicator.classList.remove('online');
                 document.getElementById('typing-indicator').style.display = 'none';
-                showNotification('Spojení ztraceno. Pokus o obnovu...', 'error');
+                if (localGame?.ready) { document.getElementById('local-game-sync').textContent='Hra pokračuje offline. Výsledky se odešlou po obnovení připojení.'; } else showNotification('Spojení ztraceno. Pokus o obnovu...', 'error');
                 clearTimeout(reconnectTimer);
                 reconnectTimer = setTimeout(connect, 3000);
             };
@@ -4449,6 +4483,12 @@
 
         // Inicializace prvního připojení
         connect();
+        void localModule.then(async runtime=>{
+            if (savedLobby?.session_id && !adminModeRequested && !terminalModeRequested && await runtime.resume(savedLobby.session_id)) {
+                renderLobby(runtime.record.session);runtime.publish();document.getElementById('local-game-loading').hidden=true;
+                document.getElementById('lobby-overlay').classList.add('hidden');
+            }
+        }).catch(error=>console.warn('Obnova lokální hry:',error));
 
         function reviveClientAfterOffline() {
             if (adminModeRequested) {
@@ -5296,7 +5336,7 @@
             const input = document.getElementById(`puzzle-answer-${puzzleId}`);
             const answer = input ? input.value.trim() : '';
             if (!answer) { showNotification('Zadejte výsledný kód.', 'error'); return; }
-            if (!ws || ws.readyState !== WebSocket.OPEN) { showNotification('Terminál není připojen.', 'error'); return; }
+            if (!localGame?.ready && (!ws || ws.readyState !== WebSocket.OPEN)) { showNotification('Terminál není připojen.', 'error'); return; }
             sendGameCommand('puzzle.submit', {puzzle_id: puzzleId, answer});
         }
 
@@ -5450,6 +5490,24 @@
                 const levels = (world.levels || []).map(level => `<li><strong>${escapeHtml(level.id)} · ${escapeHtml(level.name)}</strong> — ${escapeHtml(level.contents)}</li>`).join('');
                 const target = (progress.nodes || []).find(node => ['available','active'].includes(node.status));
                 panel.innerHTML = `<h3>[ 3D AREÁL · SOUVISLÁ TRASA ]</h3><p>${target ? `Aktuální cíl: <strong>${escapeHtml(target.label)}</strong>` : 'Čekám na další cíl interkomu.'}</p><button onclick="document.getElementById('chronos-webgl-tab-button').click()">VSTOUPIT DO ÚSTAVU 3D</button><ol>${levels}</ol><p>${escapeHtml(world.map_source?.attribution || '')}</p>`;
+                return;
+            }
+            if (world.mode === 'geo' && localPreparing && !localGame?.ready) { panel.textContent='Připravuji mapu oblasti…';return; }
+            if (world.mode === 'geo' && localGame?.ready && localGame.mapData && localGame.record.session.session_id===sessionId) {
+                const mapTitle = progress.components?.map?.style?.title;
+                if (mapTitle) document.getElementById('map-title').textContent=mapTitle;
+                if (localMapSession!==sessionId) {
+                    localMap?.dispose();localMapSession=sessionId;
+                    panel.innerHTML='<div id="local-vector-map"></div><p><button onclick="startGeoTracking()">ZAPNOUT POLOHU</button> <span id="geo-tracking-status">Poloha není aktivní.</span></p><div id="local-map-test"></div>';
+                    import('./offline-map.mjs').then(({OfflineMap})=>{
+                        if (localMapSession!==sessionId) return;
+                        localMap=new OfflineMap(document.getElementById('local-vector-map'),progress.components.map,localGame.mapData,world.checkpoints||[]);
+                        localMap.update(latestScenarioProgress||progress);
+                    }).catch(error=>showNotification(error.message,'error'));
+                }
+                localMap?.update(progress);
+                const controls=document.getElementById('local-map-test');
+                if (progress.testing?.allow_position_simulation) controls.innerHTML=(world.checkpoints||[]).map((point,index)=>`<button onclick="simulateGeoPosition(${index})">TEST ${index+1}: ${escapeHtml(point.name)}</button>`).join('');
                 return;
             }
             if (world.mode === 'geo') {
@@ -5719,6 +5777,7 @@
             if (!latestScenarioProgress?.testing?.allow_position_simulation) return;
             const point = latestScenarioProgress.world?.checkpoints?.[index];
             if (!point) return;
+            localMap?.update(latestScenarioProgress,{lat:point.lat,lon:point.lon});
             sendGameCommand('geo.position', {lat:point.lat,lon:point.lon,accuracy:5,timestamp:Date.now()});
         }
 
@@ -5728,6 +5787,7 @@
             geoWatchId = navigator.geolocation.watchPosition(position => {
                 const status = document.getElementById('geo-tracking-status');
                 if (status) status.textContent = `${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)} · ±${Math.round(position.coords.accuracy)} m`;
+                localMap?.update(latestScenarioProgress,{lat:position.coords.latitude,lon:position.coords.longitude});
                 sendGameCommand('geo.position', {lat:position.coords.latitude, lon:position.coords.longitude, accuracy:position.coords.accuracy,timestamp:position.timestamp});
             }, error => showNotification(`Polohu nelze načíst: ${error.message}`, 'error'), {enableHighAccuracy:true, maximumAge:2000, timeout:15000});
         }

@@ -149,6 +149,13 @@ COMMAND_VALIDATORS: dict[str, Validator] = {
         {"channel": IDENTIFIER},
     ),
     "qr.detected": _schema({"value": _string(maximum=2_048)}),
+    "offline.event": _schema({
+        "version": _string(maximum=80),
+        "type": _choice("geo.position", "puzzle.submit"),
+        "command": _mapping,
+        "at": _number(minimum=0, maximum=10_000_000_000_000),
+        "sequence": _integer(minimum=1, maximum=10_000_000),
+    }),
     "geo.position": _schema(
         {
             "lat": _number(minimum=-90, maximum=90),

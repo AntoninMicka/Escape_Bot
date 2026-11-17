@@ -2251,16 +2251,16 @@ async def websocket_endpoint(websocket: WebSocket):
                         if msg.type == "lobby.solo":
                             require_start_available(lobby_type, requested_scenario_id)
                             entry = scenario_catalog.entries.get(requested_scenario_id)
-                            if entry and (entry.scenario.data.get("publication_status") == "draft" or entry.scenario.data.get("execution", {}).get("offline_engine") == "required"):
-                                raise ValueError("Hra není publikovaná nebo vyžaduje lokální engine v telefonu.")
+                            if entry and (entry.scenario.data.get("publication_status") == "draft"):
+                                raise ValueError("Hra není publikovaná.")
                             if entry is None or not scenario_supports_lobby(entry, lobby_type):
                                 raise ValueError("Vybraná hra není pro tento typ lobby dostupná.")
                             lobby = lobby_registry.create(requested_client_id, "solo", name, team_name, lobby_type, requested_scenario_id)
                         elif msg.type == "lobby.create":
                             require_start_available(lobby_type, requested_scenario_id)
                             entry = scenario_catalog.entries.get(requested_scenario_id)
-                            if entry and (entry.scenario.data.get("publication_status") == "draft" or entry.scenario.data.get("execution", {}).get("offline_engine") == "required"):
-                                raise ValueError("Hra není publikovaná nebo vyžaduje lokální engine v telefonu.")
+                            if entry and (entry.scenario.data.get("publication_status") == "draft"):
+                                raise ValueError("Hra není publikovaná.")
                             if entry is None or not scenario_supports_lobby(entry, lobby_type):
                                 raise ValueError("Vybraná hra není pro tento typ lobby dostupná.")
                             # Mobile Safari can suspend a socket immediately after

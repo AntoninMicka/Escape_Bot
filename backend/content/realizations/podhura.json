@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "realization",
   "id": "podhura",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "title": "Podhůra — TEST GPS",
   "template": {
     "id": "geo_riddles",
@@ -15,11 +15,11 @@
     "game": {
       "id": "podhura",
       "title": "Podhůra — TEST GPS",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "introduction": "koukni do mapy a hledej"
     },
     "settings": {
-      "offline_engine": "disabled",
+      "offline_engine": "required",
       "publication_status": "published",
       "allow_position_simulation": true
     },
@@ -186,7 +186,34 @@
       },
       "map": {
         "enabled": true,
-        "available_from_start": true
+        "available_from_start": true,
+        "coverage": {
+          "south": 49.999,
+          "north": 50.006,
+          "west": 14.999,
+          "east": 15.001
+        },
+        "package": {
+          "format": "geojson",
+          "url": "assets/maps/podhura-test.geojson",
+          "sha256": "d3fae44486f86d5a1186034dda237d3e7bb44727c3e6f4366a5fabf36cc75a50"
+        },
+        "style": {
+          "title": "Pekelná mapa",
+          "background": "#170707",
+          "land": "#32130e",
+          "forest": "#3e2115",
+          "water": "#603346",
+          "road": "#ffb35c",
+          "building": "#8d3a25",
+          "boundary": "#753021",
+          "label": "#ffe3b2",
+          "marker": "#e84c25",
+          "solved": "#d4b35d",
+          "player": "#fff0a1",
+          "glow": "#ff541a",
+          "marker_symbol": "😈"
+        }
       },
       "puzzles": {
         "enabled": true
@@ -221,6 +248,9 @@
       "selfie": {
         "enabled": false
       }
-    }
+    },
+    "assets": [
+      "assets/maps/podhura-test.geojson"
+    ]
   }
 }

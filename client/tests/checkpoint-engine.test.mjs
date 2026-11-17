@@ -11,6 +11,7 @@ function fixture(count = 6, policy = 'required') {
     game.scenario_flow = game.scenario_flow.filter(node => node.id === 'final' || ids.includes(node.id));
     game.world.checkpoints = game.world.checkpoints.filter(point => ids.includes(point.node_id));
     game.checkpoints.final.requires = ids;
+    game.components.map.coverage={south:49.99,north:50.07,west:14.99,east:15.01};
     for (const [index, point] of game.world.checkpoints.entries()) { point.lat = 50 + index / 100; point.lon = 15; }
     for (const [id, puzzle] of Object.entries(game.puzzles)) Object.assign(puzzle, { content_pending: false, instructions: `Test ${id}`, answers: [`řešení ${id}`], fragment: id === 'final' ? '' : `díl ${id}` });
     return validateCheckpointScenario(game, { playable: true });

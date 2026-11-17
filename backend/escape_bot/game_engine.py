@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any, Mapping
 
-from .command_validation import validate_game_command
+from .command_validation import CommandValidationError, validate_game_command
 from .protocol import Message
 from .scenario import Scenario
 from .state_machine import EscapeBotStateMachine
@@ -85,7 +85,22 @@ class GameEngine:
         if state_data:
             machine.restore_state(deepcopy(state_data), migrate_legacy=False)
         history_before = deepcopy(machine.state.event_history)
-        payload = deepcopy(dict(command.payload))
+        replay_event = None
+        command_type = command.type
+        if command.type == "offline.event":
+            event = command.payload
+            if self.scenario.data.get("execution", {}).get("offline_engine") not in {"optional", "required"} or self.scenario.data.get("execution", {}).get("ruleset") != "checkpoints-v1" or event["version"] != self.scenario.data.get("version"):
+                raise CommandValidationError("Hra nebo její verze nepovoluje offline událost.")
+            previous = machine.state.flags.get("offline_sequences", {}).get(actor.client_id, {"sequence": 0, "at": 0})
+            started = machine.state.flags.get("operations_started_at")
+            started_ms = datetime.fromisoformat(started).timestamp() * 1000 if started else 0
+            if event["sequence"] != previous["sequence"] + 1 or event["at"] < previous["at"] or event["at"] > command_time.timestamp() * 1000 + 60000 or event["at"] < started_ms - 60000:
+                raise CommandValidationError("Neplatné pořadí nebo čas offline události.")
+            validate_game_command(event["type"], event["command"])
+            replay_event = event
+            command_type = event["type"]
+            command_time = datetime.fromtimestamp(event["at"] / 1000, UTC)
+        payload = deepcopy(dict(replay_event["command"] if replay_event else command.payload))
         payload.update({
             "_client_id": actor.client_id,
             "_participant_ids": list(actor.participant_ids or (actor.client_id,)),
@@ -94,10 +109,13 @@ class GameEngine:
         })
         raw_responses = tuple(
             await machine.handle(
-                Message(command.type, payload, command.request_id),
+                Message(command_type, payload, command.request_id),
                 now=command_time,
             )
         )
+        if replay_event:
+            machine.state.flags.setdefault("offline_sequences", {})[actor.client_id] = {"sequence": replay_event["sequence"], "at": replay_event["at"]}
+            raw_responses += (Message("offline.accepted", {"sequence": replay_event["sequence"]}),)
         responses = tuple(
             Message(
                 response.type,

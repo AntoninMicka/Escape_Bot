@@ -297,6 +297,21 @@ def validate_execution_settings(scenario: Scenario) -> None:
     policy = execution.get("offline_engine", "disabled")
     if policy not in {"disabled", "optional", "required"}:
         raise ValueError("Neplatné nastavení offline enginu.")
+    map_component = components.get("map", {})
+    if map_component.get("enabled"):
+        import math, re
+        bounds = map_component.get("coverage", {})
+        if not all(isinstance(bounds.get(key), (int, float)) and math.isfinite(bounds[key]) for key in ("west", "south", "east", "north")) or not (bounds["west"] < bounds["east"] and bounds["south"] < bounds["north"]) or (bounds.get("coordinate_system") != "local" and not (-180 <= bounds["west"] < bounds["east"] <= 180 and -85 <= bounds["south"] < bounds["north"] <= 85)):
+            raise ValueError("Mapa musí definovat platnou oblast pokrytí.")
+        for point in scenario.data.get("world", {}).get("checkpoints", []):
+            if isinstance(point.get("lat"), (int, float)) and isinstance(point.get("lon"), (int, float)) and not (bounds["south"] <= point["lat"] <= bounds["north"] and bounds["west"] <= point["lon"] <= bounds["east"]):
+                raise ValueError("Stanoviště leží mimo oblast pokrytí mapy.")
+        if policy != "disabled":
+            if scenario.data.get("world", {}).get("mode") != "geo":
+                raise ValueError("Tento typ mapy zatím nepodporuje offline balík.")
+            package = map_component.get("package", {})
+            if package.get("format") != "geojson" or not re.fullmatch(r"assets/[A-Za-z0-9_./-]+\.geojson", package.get("url", "")) or ".." in package.get("url", "").split("/") or not re.fullmatch(r"[a-f0-9]{64}", package.get("sha256", "")):
+                raise ValueError("Offline mapa potřebuje datový balík a kontrolní součet.")
     if policy != "disabled" and execution.get("ruleset") != "checkpoints-v1":
         raise ValueError("Offline engine nepodporuje pravidla tohoto scénáře.")
     if execution.get("ruleset") != "checkpoints-v1":

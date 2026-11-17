@@ -172,11 +172,7 @@ for (const sourceName of applicationScripts) {
 }
 await writeFile(join(outputDir, "index.html"), indexHtml);
 
-await cp(join(clientDir, "offline"), join(outputDir, "offline"), { recursive: true });
-await copyFile(join(clientDir, "checkpoint-engine.mjs"), join(outputDir, "checkpoint-engine.mjs"));
-const offlineVersion = createHash("sha256");
-for (const name of ["offline/index.html", "offline/player.mjs", "offline/style.css", "offline/manifest.json", "checkpoint-engine.mjs"]) offlineVersion.update(await readFile(join(outputDir, name)));
-await writeFile(join(outputDir, "offline/sw.js"), (await readFile(join(clientDir, "offline/sw.js"), "utf8")).replace("SOURCE_VERSION", offlineVersion.digest("hex").slice(0, 12)));
+for (const module of ["checkpoint-engine.mjs", "offline-contract.mjs", "offline-map.mjs", "local-game.mjs"]) await copyFile(join(clientDir,module),join(outputDir,module));
 
 const webglSource = join(clientDir, "chronos-webgl", "dist");
 const webglOutput = join(outputDir, "chronos-webgl", "dist");
@@ -198,9 +194,11 @@ for (const filename of (await readdir(realizationDir)).filter((name) => name.end
   if (!template) throw new Error(`Pro realizaci ${realization.id} chybí šablona.`);
   const compiled = compileScenario(template, realization);
   const modes = Array.isArray(realization.modes) ? realization.modes.map(String) : [];
-  for (const asset of compiled.assets || []) {
+  for (const asset of new Set([...(compiled.assets || []), ...(compiled.components?.map?.enabled && compiled.components.map.package?.url ? [compiled.components.map.package.url] : [])])) {
     if (typeof asset !== "string" || !asset.startsWith("assets/") || asset.split("/").includes("..")) throw new Error("Neplatná cesta herního assetu.");
     await copyFile(join(clientDir, asset), join(outputDir, asset));
+    const pack = compiled.components?.map?.package;
+    if (pack?.url === asset && digest(await readFile(join(outputDir,asset))) !== pack.sha256) throw new Error("Kontrolní součet mapového balíku nesouhlasí.");
   }
 
   validateGameComponents(compiled);
@@ -249,7 +247,7 @@ await writeFile(join(outputDir, "index.html"), versionedIndexHtml);
 
 const localPrecache = versionInputs
   .map(relativeUrl)
-  .filter((path) => path !== "index.html")
+  .filter((path) => path === "manifest.json" || /^icon[^/]*\.(png|svg)$/.test(path) || path === "runtime-catalog.json" || path.startsWith("assets/app/") || /^[^/]+\.mjs$/.test(path))
   .map((path) => `./${path}`);
 const precache = [
   "./",

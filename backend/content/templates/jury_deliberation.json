@@ -214,6 +214,9 @@
     "components.map.available_from_start": {
       "type": "boolean",
       "required": false
+    },
+    "components.map.coverage": {
+      "type": "object"
     }
   },
   "node_contracts": {
