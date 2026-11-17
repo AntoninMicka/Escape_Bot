@@ -6,3 +6,5 @@ export function checkpointCommand(scenario: Record<string, any>, state: Record<s
 export function distanceMeters(a: {lat: number; lon: number}, b: {lat: number; lon: number}): number;
 
 export function restoreCheckpointState(scenario: Record<string, any>, saved?: Record<string, any>): Record<string, any>;
+
+export function validateGameComponents(scenario: Record<string, any>): Record<string, any>;

@@ -298,6 +298,12 @@ def start_availability(now: datetime | None = None, lobby_type: str = "on_site_q
             "start_interval_minutes": interval, "gameplay_enabled": bool(runtime_settings.get("gameplay_enabled", True)),
             "operating_hours_applied": operating_hours_applied, "event_id": str(event.get("id", "")) if event else ""}
 
+def intercom_role_channel(scenario_data: dict, role: str) -> str:
+    intercom = scenario_data.get("components", {}).get("intercom", {})
+    if not intercom.get("enabled"):
+        return ""
+    return next((str(channel["id"]) for channel in intercom.get("channels", []) if channel.get("role") == role), "")
+
 def runtime_payload() -> dict[str, object]:
     games = []
     for entry in scenario_catalog.entries.values():
@@ -362,7 +368,7 @@ def public_start_queue() -> list[dict[str, object]]:
         try: planned = datetime.fromisoformat(str(availability.get("next_start_at")))
         except ValueError: planned = _local_now()
         interval = timedelta(minutes=max(0, int(config.get("start_interval_minutes") or runtime_settings.get("start_interval_minutes", 15))))
-        scenario_entry = scenario_catalog.entries.get(lobby.scenario_id)
+        scenario_entry = scenario_catalog.entries.get(lobby.scenario_id or selected_scenario_id)
         result.append({"session_id": lobby.session_id, "team_name": lobby.team_name, "position": position,
                        "planned_start_at": (planned + interval * (position - 1)).isoformat(), "queued_at": queued(lobby),
                        "scenario_id": lobby.scenario_id, "game_title": scenario_entry.title if scenario_entry else lobby.scenario_id,
@@ -626,7 +632,7 @@ def result_duration_seconds(machine: EscapeBotStateMachine, completed_at: str) -
 def leaderboard_identity(lobby: Lobby) -> dict[str, object]:
     event = configured_event()
     game_config = event_game_config(lobby.scenario_id) or {}
-    scenario_entry = scenario_catalog.entries.get(lobby.scenario_id)
+    scenario_entry = scenario_catalog.entries.get(lobby.scenario_id or selected_scenario_id)
     return {
         "scenario_id": lobby.scenario_id,
         "game_title": scenario_entry.title if scenario_entry else lobby.scenario_id,
@@ -736,7 +742,7 @@ def save_runtime_settings():
 TEMPLATE_DIR = os.getenv("ESCAPEBOT_TEMPLATE_DIR", os.path.join(BASE_DIR, "backend", "content", "templates"))
 REALIZATION_DIR = os.getenv("ESCAPEBOT_REALIZATION_DIR", os.path.join(BASE_DIR, "backend", "content", "realizations"))
 scenario_catalog = load_scenario_catalog(TEMPLATE_DIR, REALIZATION_DIR)
-selected_scenario_id = os.getenv("ESCAPEBOT_SCENARIO_ID", "hotel_kraskov")
+selected_scenario_id = os.getenv("ESCAPEBOT_SCENARIO_ID") or next((entry.id for entry in scenario_catalog.entries.values() if entry.realization.get("default")), next(iter(scenario_catalog.entries), ""))
 selected_scenario = scenario_catalog.entries.get(selected_scenario_id)
 if selected_scenario is None and scenario_catalog.entries:
     selected_scenario = next(iter(scenario_catalog.entries.values()))
@@ -1221,7 +1227,7 @@ def admin_overview(watched_sessions: set[str] | None = None) -> list[dict[str, o
             # to the administrator instead of failing the entire overview.
             "puzzle_telemetry": build_puzzle_telemetry(machine.scenario, state) if machine else [],
             "recent_messages": list(state.get("chat_history", []))[-8:],
-            "support_chat": [item for item in state.get("chat_history", []) if item.get("channel") == "support"],
+            "support_chat": [item for item in state.get("chat_history", []) if item.get("channel") == intercom_role_channel(machine.scenario.data, "support")],
             "admin_support_joined": lobby.session_id in (watched_sessions or set()),
             "game_metrics": {
                 "line": [{"id": game_id, "player_id": player_id, "player_name": str(lobby.players.get(player_id, {}).get("name", "Hráč")),
@@ -1283,7 +1289,7 @@ async def push_admin_support_update(session_id: str) -> None:
     payload = {
         "session_id": session_id,
         "team_name": lobby.team_name,
-        "support_chat": [item for item in machine.state.chat_history if item.get("channel") == "support"],
+        "support_chat": [item for item in machine.state.chat_history if item.get("channel") == intercom_role_channel(machine.scenario.data, "support")],
     }
     for admin_socket in list(authenticated_admin_sockets):
         try:
@@ -1891,15 +1897,19 @@ async def websocket_endpoint(websocket: WebSocket):
                         if msg.type in {"admin.support_join", "admin.support_leave", "admin.support_message"}:
                             watched = admin_support_sessions.setdefault(websocket, set())
                             machine = ensure_state_machine(target_session)
+                            support_channel = intercom_role_channel(machine.scenario.data, "support")
+                            if not support_channel:
+                                raise ValueError("Tato hra nemá zapnutou komponentu podpory v interkomu.")
+                            support_sender = next(channel.get("sender", "") for channel in machine.scenario.data["components"]["intercom"]["channels"] if channel["id"] == support_channel)
                             if msg.type == "admin.support_join":
                                 watched.add(target_session)
-                                notice = {"role": "bot", "channel": "support", "text": "Game Master se připojil k podpoře týmu.", "at": datetime.now(UTC).isoformat()}
+                                notice = {"role": "bot", "channel": support_channel, "text": "Game Master se připojil k podpoře týmu.", "at": datetime.now(UTC).isoformat()}
                                 machine.state.chat_history.append(notice)
                                 save_sessions()
                                 await broadcast_session(target_session, [Message("bot.message", notice)])
                             elif msg.type == "admin.support_leave":
                                 watched.discard(target_session)
-                                notice = {"role": "bot", "channel": "support", "text": "Game Master ukončil přímé připojení k týmu.", "at": datetime.now(UTC).isoformat()}
+                                notice = {"role": "bot", "channel": support_channel, "text": "Game Master ukončil přímé připojení k týmu.", "at": datetime.now(UTC).isoformat()}
                                 machine.state.chat_history.append(notice)
                                 save_sessions()
                                 await broadcast_session(target_session, [Message("bot.message", notice)])
@@ -1907,7 +1917,7 @@ async def websocket_endpoint(websocket: WebSocket):
                                 text_value = " ".join(str(msg.payload.get("text", "")).strip().split())[:500]
                                 if not text_value:
                                     raise ValueError("Zpráva podpory je prázdná.")
-                                support_message = {"role": "bot", "channel": "support", "text": text_value, "sender": "Game Master", "at": datetime.now(UTC).isoformat()}
+                                support_message = {"role": "bot", "channel": support_channel, "text": text_value, "sender": support_sender, "at": datetime.now(UTC).isoformat()}
                                 machine.state.chat_history.append(support_message)
                                 machine.state.last_activity_at = support_message["at"]
                                 save_sessions()
@@ -2457,18 +2467,18 @@ async def websocket_endpoint(websocket: WebSocket):
                         msg.payload["_participant_ids"] = lobby_context.active_player_ids
                         msg.payload["_team_mode"] = lobby_context.mode
                         msg.payload["_participant_names"] = {key: str(lobby_context.players[key].get("name", "Hráč")) for key in lobby_context.active_player_ids}
-                    if msg.type == "player.message" and str(msg.payload.get("channel", "")) == "support" and session_id:
+                    if msg.type == "player.message" and intercom_role_channel(state_machine.scenario.data, "support") and str(msg.payload.get("channel", "")) == intercom_role_channel(state_machine.scenario.data, "support") and session_id:
                         text_value = " ".join(str(msg.payload.get("text", "")).strip().split())[:500]
                         if not text_value:
                             await send_message(websocket, Message("error", {"message": "Zpráva podpory je prázdná."}))
                             continue
                         lobby = lobby_registry.by_session.get(str(session_id))
                         player = lobby.players.get(str(client_id), {}) if lobby else {}
-                        support_message = {"role": "player", "channel": "support", "text": text_value, "sender": str(player.get("name", "Hráč")), "at": datetime.now(UTC).isoformat()}
+                        support_message = {"role": "player", "channel": str(msg.payload["channel"]), "text": text_value, "sender": str(player.get("name", "Hráč")), "at": datetime.now(UTC).isoformat()}
                         state_machine.state.chat_history.append(support_message)
                         state_machine.state.last_activity_at = support_message["at"]
                         save_sessions()
-                        await broadcast_session(str(session_id), [Message("team.player_message", {"client_id": client_id, "channel": "support", "text": text_value})], exclude=websocket)
+                        await broadcast_session(str(session_id), [Message("team.player_message", {"client_id": client_id, "channel": str(msg.payload["channel"]), "text": text_value})], exclude=websocket)
                         await push_admin_support_update(str(session_id))
                         continue
                     if msg.type == "game.deadline_choice" and (not lobby_context or client_id not in lobby_context.players or socket_info.get("role") == "terminal"):

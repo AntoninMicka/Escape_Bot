@@ -146,7 +146,7 @@ COMMAND_VALIDATORS: dict[str, Validator] = {
     }),
     "player.message": _schema(
         {"text": _string(maximum=500)},
-        {"channel": _choice("general", "captain", "lost", "support")},
+        {"channel": IDENTIFIER},
     ),
     "qr.detected": _schema({"value": _string(maximum=2_048)}),
     "geo.position": _schema(

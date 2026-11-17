@@ -49,3 +49,28 @@ class CheckpointRuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(machine.state.checkpoint_states['final']['status'], 'found')
         await machine.handle(Message('puzzle.submit', {'puzzle_id':'final','answer':'final'}))
         self.assertTrue(machine.state.flags['game_completed'])
+
+class GameComponentTests(unittest.IsolatedAsyncioTestCase):
+    def test_component_recipients_are_validated(self):
+        game=scenario()
+        game.data['components']['intercom']={'enabled':True,'channels':[{'id':'dispatcher','label':'Dispečer','sender':'Dispečer'}]}
+        validate_execution_settings(game)
+        game.data['components']['intercom']['channels'].append({'id':'dispatcher','label':'Jiný','sender':'Jiný'})
+        with self.assertRaises(ValueError): validate_execution_settings(game)
+
+    async def test_disabled_intercom_rejects_messages_and_does_not_block_puzzles(self):
+        game=scenario();game.data['components']['intercom']['enabled']=False
+        machine=EscapeBotStateMachine(game,clock=lambda:datetime(2026,11,17,10,tzinfo=UTC))
+        reply=await machine.handle(Message('player.message',{'channel':'general','text':'test'}))
+        self.assertEqual(reply[0].type,'command.rejected')
+        machine.state.checkpoint_states['riddle_1']={'status':'found'}
+        await machine.handle(Message('puzzle.submit',{'puzzle_id':'riddle_1','answer':'1'}))
+        self.assertEqual(machine.state.checkpoint_states['riddle_1']['status'],'solved')
+
+    async def test_custom_intercom_recipient_is_not_tied_to_a_story_character(self):
+        game=scenario()
+        game.data['components']['intercom']={'enabled':True,'channels':[{'id':'dispatcher','label':'Dispečer','sender':'Dispečer','reply':{'text':'Přijato.'}}]}
+        machine=EscapeBotStateMachine(game,clock=lambda:datetime(2026,11,17,10,tzinfo=UTC))
+        reply=await machine.handle(Message('player.message',{'channel':'dispatcher','text':'test'}))
+        self.assertEqual(reply[0].payload['channel'],'dispatcher')
+        self.assertEqual(reply[0].payload['text'],'Přijato.')

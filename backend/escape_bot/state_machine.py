@@ -5,7 +5,6 @@ import unicodedata
 import urllib.parse
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from enum import StrEnum
 from typing import Any, Callable
 
 from .protocol import Message, reply
@@ -22,21 +21,13 @@ from .sokoban import (
 from .mine_karel import execute as execute_karel, new_game as new_karel, public_game as public_karel, reset as reset_karel
 from .triad_game import new_game as new_triad, place as place_triad, public_game as public_triad, reset as reset_triad
 from .puzzle_components import component_for, declared_components
+from .phase_id import PhaseId as GamePhase
 
 def _normalize_puzzle_answer(value: Any) -> str:
     decomposed = unicodedata.normalize("NFKD", str(value).strip().upper())
     return "".join(character for character in decomposed if character.isascii() and character.isalnum())
 
 
-class GamePhase(StrEnum):
-    BOOT = "boot"
-    COMMS_OFFLINE = "comms_offline"
-    CAPTAIN_CONNECTED = "captain_connected"
-    SEARCHING_LOST = "searching_lost"
-    LOST_CONNECTED = "lost_connected"
-    CONNECTION_LOST = "connection_lost"
-    NAVIGATING = "navigating"
-    PORTAL_OPEN = "portal_open"
 
 
 @dataclass(slots=True)
@@ -93,9 +84,6 @@ class GameState:
         state.unlocked_discoveries = set(data.get("unlocked_discoveries", []))
         state.inventory = list(data.get("inventory", []))
         state.flags = dict(data.get("flags", {}))
-        if migrate_legacy and state.phase in {GamePhase.LOST_CONNECTED.value, GamePhase.CONNECTION_LOST.value}:
-            state.phase = GamePhase.NAVIGATING.value
-            state.flags["chronomap_unlocked"] = True
         state.chat_history = list(data.get("chat_history", []))
         state.score = int(data.get("score", 1000))
         state.hints_used = dict(data.get("hints_used", {}))
@@ -129,8 +117,10 @@ class EscapeBotStateMachine:
 
     def restore_state(self, data: dict[str, Any], *, migrate_legacy: bool = True) -> None:
         self.state = GameState.restore(data, migrate_legacy=migrate_legacy)
-        if self.state.phase in {GamePhase.NAVIGATING.value, GamePhase.PORTAL_OPEN.value}:
-            self.state.flags["chronomap_unlocked"] = True
+        phase_rules = self.scenario.data.get("phase_engine", {})
+        if migrate_legacy:
+            self.state.phase = phase_rules.get("restore_phase_aliases", {}).get(self.state.phase, self.state.phase)
+            self.state.flags.update(phase_rules.get("restore_flags_by_phase", {}).get(self.state.phase, {}))
         self._unlock_default_cipher_tools()
 
     def _unlock_default_cipher_tools(self) -> None:
@@ -152,6 +142,11 @@ class EscapeBotStateMachine:
             self._command_now = previous
 
     async def _handle_command(self, message: Message) -> list[Message]:
+        if message.type == "player.message":
+            intercom = self.scenario.data.get("components", {}).get("intercom", {})
+            channel_id = str(message.payload.get("channel", "general"))
+            if not intercom.get("enabled") or not any(channel.get("id") == channel_id for channel in intercom.get("channels", [])):
+                return [reply("command.rejected", {"reason": "Adresát interkomu není v této hře dostupný."}, message)]
         self._current_player_id = str(message.payload.get("_client_id", self._current_player_id)) or "legacy-client"
         participants = message.payload.get("_participant_ids")
         if isinstance(participants, list) and participants:
@@ -300,6 +295,7 @@ class EscapeBotStateMachine:
                 "id": puzzle_id,
                 "title": puzzle.get("title", puzzle_id),
                 "type": puzzle.get("type", "text"),
+                "adapter": component_for(self.scenario.data, puzzle).adapter if component_for(self.scenario.data, puzzle) else "",
                 "status": status,
                 "attempts": self.state.puzzle_attempts.get(puzzle_id, 0),
                 "has_hints": bool(puzzle.get("hints")),
@@ -317,6 +313,8 @@ class EscapeBotStateMachine:
             if status in {"found", "solved"}:
                 item.update({
                     "instructions": puzzle.get("instructions", ""),
+                    "presentation": puzzle.get("presentation", {}),
+                    "fragment": puzzle.get("fragment", "") if checkpoint_state.get("status") == "solved" else "",
                     "image": puzzle.get("image"),
                     "categories": puzzle.get("categories", {}),
                     "clues": puzzle.get("clues", []),
@@ -502,10 +500,10 @@ class EscapeBotStateMachine:
                 avatar_msgs.append(Message("avatar.update", {"channel": channel, "url": url}))
 
         if self.state.phase == GamePhase.BOOT.value:
-            initial_phase = str(self.scenario.data.get("phase_engine", {}).get("initial_phase", GamePhase.COMMS_OFFLINE.value))
+            initial_phase = str(self.scenario.data.get("phase_engine", {}).get("initial_phase", next(iter(self.scenario.data.get("phases", {})), "playing")))
             self.state.phase = initial_phase
             if self.scenario.data.get("execution", {}).get("ruleset") == "checkpoints-v1":
-                self.state.flags["chronomap_unlocked"] = True
+                self.state.flags.update(self.scenario.data.get("phase_engine", {}).get("initial_flags", {}))
                 self._activate_automatic_checkpoints()
             p_data = self.scenario.get_phase_data(initial_phase)
             return avatar_msgs + [
@@ -528,11 +526,6 @@ class EscapeBotStateMachine:
 
         phase_id = str(self.state.phase)
         transition = self.scenario.data.get("phase_engine", {}).get("transitions", {}).get(phase_id)
-        # Compatibility for legacy single-file scenarios and restored sessions.
-        if not isinstance(transition, dict) and phase_id == GamePhase.COMMS_OFFLINE.value:
-            transition = {"event": "player.message", "match": "any", "next_phase": GamePhase.SEARCHING_LOST.value}
-        elif not isinstance(transition, dict) and phase_id == GamePhase.SEARCHING_LOST.value:
-            transition = {"event": "player.message", "match": "contains", "value": "734", "next_phase": GamePhase.NAVIGATING.value, "set_flags": {"chronomap_unlocked": True}}
         if isinstance(transition, dict) and transition.get("event", "player.message") == "player.message":
             match = str(transition.get("match", "any"))
             expected = str(transition.get("value", self.scenario.get_phase_data(str(self.state.phase)).get("success_keyword", "")))
@@ -556,14 +549,14 @@ class EscapeBotStateMachine:
             return [reply("bot.message", fail_msg, message), self._state_message()]
 
         # Výchozí odpověď pro fázi NAVIGATING
-        if str(message.payload.get("channel", "general")) == "lost":
+        if any(channel.get("id") == str(message.payload.get("channel", "general")) and channel.get("command_adapters") for channel in self.scenario.data.get("components", {}).get("intercom", {}).get("channels", [])):
             sokoban_id = self._active_sokoban_id()
             if sokoban_id:
                 try:
                     commands = parse_sokoban_commands(text)
                 except ValueError as error:
                     return [
-                        reply("bot.message", {"text": str(error), "mood": "error", "channel": "lost"}, message),
+                        reply("bot.message", {"text": str(error), "mood": "error", "channel": str(message.payload.get("channel", "general"))}, message),
                         self._state_message(),
                     ]
                 if commands == ["undo"]:
@@ -577,7 +570,7 @@ class EscapeBotStateMachine:
                 try:
                     commands = parse_sokoban_commands(text)
                 except ValueError as error:
-                    return [reply("bot.message", {"text": str(error), "mood": "error", "channel": "lost"}, message), self._state_message()]
+                    return [reply("bot.message", {"text": str(error), "mood": "error", "channel": str(message.payload.get("channel", "general"))}, message), self._state_message()]
                 if commands == ["reset"]:
                     return await self._handle_karel_reset(Message("karel.reset", {"puzzle_id": karel_id}, message.request_id))
                 if commands and commands != ["undo"]:
@@ -585,7 +578,10 @@ class EscapeBotStateMachine:
 
         p_data = self.scenario.get_phase_data(str(self.state.phase))
         
-        def_msg = p_data.get("default_message", {}).copy()
+        recipient = next((channel for channel in self.scenario.data.get("components", {}).get("intercom", {}).get("channels", []) if channel.get("id") == str(message.payload.get("channel", "general"))), {})
+        def_msg = recipient.get("reply", p_data.get("default_message", {})).copy()
+        if recipient.get("reply"):
+            def_msg["channel"] = recipient["id"]
         def_msg["text"] = def_msg.get("text", "").replace("{text}", text)
         return [reply("bot.message", def_msg, message)]
 
@@ -601,7 +597,7 @@ class EscapeBotStateMachine:
         checkpoints = self.scenario.data.get("checkpoints", {})
         match = next(((checkpoint_id, data) for checkpoint_id, data in checkpoints.items() if data.get("token") == token), None)
         if match is None:
-            return [reply("qr.result", {"accepted": False, "reason": "Tato časová kotva nepatří do aktuálního scénáře."}, message)]
+            return [reply("qr.result", {"accepted": False, "reason": "Toto stanoviště nepatří do aktuálního scénáře."}, message)]
 
         checkpoint_id, checkpoint = match
         if checkpoint_id in self.state.checkpoint_states:
@@ -615,7 +611,7 @@ class EscapeBotStateMachine:
             return [
                 reply("qr.result", {
                     "accepted": False,
-                    "reason": "Časová kotva zatím nereaguje. Pokračujte nejprve v hlavním příběhu.",
+                    "reason": "Stanoviště není dostupné v aktuální fázi hry.",
                     "required_phase": required_phase,
                 }, message),
                 self._state_message(),
@@ -629,7 +625,7 @@ class EscapeBotStateMachine:
             return [
                 reply("qr.result", {
                     "accepted": False,
-                    "reason": "Časová kotva je mimo sekvenci. Nejprve dokončete předchozí stanoviště.",
+                    "reason": "Stanoviště je mimo sekvenci. Nejprve dokončete předchozí stanoviště.",
                     "missing": missing,
                 }, message),
                 self._state_message(),
@@ -1068,25 +1064,25 @@ class EscapeBotStateMachine:
         command_names = {"up": "NAHORU", "down": "DOLŮ", "left": "VLEVO", "right": "VPRAVO"}
         understood = ", ".join(command_names.get(item, item.upper()) for item in message.payload.get("commands", []))
         responses = [
-            reply("bot.message", {"text": f"Rozumím sekvenci: {understood}. Provádím.", "mood": "focused", "channel": "lost", "suppress_unread": True}, message),
+            reply("bot.message", {"text": self._feedback_text(puzzle, "command_ack", {"understood": understood}), "mood": "focused", "channel": self._feedback_channel(puzzle), "suppress_unread": True}, message),
             reply("karel.result", result, message),
         ]
         if result["hit_mine"]:
-            responses.append(reply("bot.message", {"text": "Pozor! Narazila jsem na nestabilní pole a nouzový systém mě vrátil na začátek.", "mood": "tense", "channel": "lost", "voice_id": "elara_anomaly_hit", "suppress_unread": True}, message))
+            responses.append(reply("bot.message", {"text": self._feedback_text(puzzle, "hit_mine"), "mood": "tense", "channel": self._feedback_channel(puzzle), "voice_id": puzzle.get("feedback", {}).get("voices", {}).get("hit_mine"), "suppress_unread": True}, message))
         elif result["blocked"]:
-            responses.append(reply("bot.message", {"text": "Tudy cesta nevede. Poslední povel by mě vyvedl mimo stabilní oblast.", "mood": "alert", "channel": "lost", "suppress_unread": True}, message))
+            responses.append(reply("bot.message", {"text": self._feedback_text(puzzle, "blocked"), "mood": "alert", "channel": self._feedback_channel(puzzle), "suppress_unread": True}, message))
         elif result["frames"]:
             last_frame = result["frames"][-1]
             clue = int(last_frame.get("clue") or 0)
             if last_frame.get("revisited"):
-                text = f"Toto pole už znám. Sonda stále hlásí {clue} okolních anomálií."
+                text = self._feedback_text(puzzle, "clue_revisited", {"clue": clue})
             elif clue >= 3:
-                text = f"Silné rušení. V osmi okolních polích jsou {clue} anomálie."
+                text = self._feedback_text(puzzle, "clue_high", {"clue": clue})
             elif clue:
-                text = f"Sonda hlásí {clue} okolní anomálie. Postupuji opatrně."
+                text = self._feedback_text(puzzle, "clue_near", {"clue": clue})
             else:
-                text = "Okolí je čisté, sonda nehlásí žádnou anomálii."
-            responses.append(reply("bot.message", {"text": text, "mood": "focused", "channel": "lost", "suppress_unread": True}, message))
+                text = self._feedback_text(puzzle, "clue_clear")
+            responses.append(reply("bot.message", {"text": text, "mood": "focused", "channel": self._feedback_channel(puzzle), "suppress_unread": True}, message))
         if self._component_result_complete(puzzle, result):
             checkpoint_state["status"] = "solved"; checkpoint_state["solved_at"] = self._now().isoformat()
             self._apply_checkpoint_rewards(self.scenario.data.get("checkpoints", {}).get(checkpoint_id, {}))
@@ -1218,18 +1214,18 @@ class EscapeBotStateMachine:
         responses = [reply("sokoban.result", {"success": True, "speaker_warning": speaker_warning, **result}, message)]
         if speaker_warning:
             responses.append(reply("bot.message", {
-                "text": "Počkejte! Teď na mě mluví někdo jiný než před chvílí. V téhle tmě se podle překřikujících hlasů opravdu orientovat nedá — domluvte si jednoho navigátora!",
+                "text": self._feedback_text(puzzle, "speaker_warning"),
                 "mood": "tense",
-                "channel": "lost",
+                "channel": self._feedback_channel(puzzle),
                 "suppress_unread": True,
             }, message))
         if result["blocked"]:
-            text = f"Provedla jsem {result['executed']} z {result['requested']} kroků. Další pohyb blokuje stěna nebo energetický článek."
+            text = self._feedback_text(puzzle, "summary_blocked", result)
         else:
-            text = f"Sekvence potvrzena: {result['executed']} kroků, přesunuté články: {result['pushes']}."
+            text = self._feedback_text(puzzle, "summary_success", result)
         if result["level_complete"] and not result["game_complete"]:
-            text += " Úroveň je stabilní; přepínám na další servisní sektor."
-        responses.append(reply("bot.message", {"text": text, "mood": "focused", "channel": "lost", "suppress_unread": True}, message))
+            text += self._feedback_text(puzzle, "level_complete")
+        responses.append(reply("bot.message", {"text": text, "mood": "focused", "channel": self._feedback_channel(puzzle), "suppress_unread": True}, message))
         score_delta = int(result.get("score_delta", 0))
         if score_delta:
             self.state.score += score_delta
@@ -1259,14 +1255,14 @@ class EscapeBotStateMachine:
     async def _handle_sokoban_undo(self, message: Message) -> list[Message]:
         puzzle_id = str(message.payload.get("puzzle_id", "")).strip()
         try:
-            _, _, game = self._active_sokoban(puzzle_id)
+            puzzle, _, game = self._active_sokoban(puzzle_id)
             changed = undo_sokoban(game)
         except ValueError as error:
             return [reply("sokoban.result", {"success": False, "reason": str(error)}, message), self._state_message()]
-        text = "Vrátila jsem poslední krok." if changed else "Nemám žádný krok, ke kterému se mohu vrátit."
+        text = self._feedback_text(puzzle, "undo") if changed else self._feedback_text(puzzle, "undo_empty")
         return [
             reply("sokoban.result", {"success": changed, "undo": changed, "reason": "" if changed else text}, message),
-            reply("bot.message", {"text": text, "mood": "focused", "channel": "lost"}, message),
+            reply("bot.message", {"text": text, "mood": "focused", "channel": self._feedback_channel(puzzle)}, message),
             self._state_message(),
         ]
 
@@ -1279,7 +1275,7 @@ class EscapeBotStateMachine:
             return [reply("sokoban.result", {"success": False, "reason": str(error)}, message), self._state_message()]
         return [
             reply("sokoban.result", {"success": True, "reset": True}, message),
-            reply("bot.message", {"text": "Vracíme se k poslední stabilní časové kotvě. Mřížka je znovu v počáteční poloze.", "mood": "alert", "channel": "lost"}, message),
+            reply("bot.message", {"text": self._feedback_text(puzzle, "reset"), "mood": "alert", "channel": self._feedback_channel(puzzle)}, message),
             self._state_message(),
         ]
 
@@ -1353,7 +1349,7 @@ class EscapeBotStateMachine:
                             "missing": missing_checkpoints,
                         }, message),
                         reply("bot.message", {
-                            "text": "PIN je správný, ale zámek nemá potvrzenou předchozí časovou kotvu.",
+                            "text": "PIN je správný, ale nejsou splněny předpoklady tohoto panelu.",
                             "mood": "error",
                             "channel": "general",
                         }, message),
@@ -1383,7 +1379,7 @@ class EscapeBotStateMachine:
             return [reply("error", {"message": "Neznámý přístupový panel."}, message)]
         missing = [checkpoint_id for checkpoint_id in room.get("requires_checkpoints", []) if self.state.checkpoint_states.get(checkpoint_id, {}).get("status") != "solved"]
         if missing:
-            return [reply("bot.message", {"text": "Nápověda k panelu je uzamčena, dokud neobnovíte příslušný archivní záznam.", "mood": "error", "channel": "general"}, message)]
+            return [reply("bot.message", {"text": "Nápověda k panelu je uzamčena do splnění jeho předpokladů.", "mood": "error", "channel": "general"}, message)]
         try:
             requested_index = int(message.payload.get("hint_index", self.state.hints_used.get(f"room_{room_id}", 0)))
         except (TypeError, ValueError):
@@ -1412,7 +1408,7 @@ class EscapeBotStateMachine:
             return [
                 reply("finale.result", {
                     "success": False,
-                    "reason": "Stroj není kompletní. Chybí povinné kotvy, součásti nebo archivní potvrzení.",
+                    "reason": "Nejsou splněny podmínky finále. Chybí požadovaná stanoviště, předměty nebo potvrzení.",
                     "missing_checkpoints": missing_checkpoints,
                     "missing_inventory": missing_inventory,
                     "missing_flags": missing_flags,
@@ -1433,7 +1429,7 @@ class EscapeBotStateMachine:
         self.state.puzzle_attempts[puzzle_id] = self.state.puzzle_attempts.get(puzzle_id, 0) + 1
         if year != normalized(puzzle.get("year")) or time_value != normalized(puzzle.get("time")) or submitted_modules != expected_modules:
             return [
-                reply("finale.result", {"success": False, "reason": "Časové souřadnice nebo pořadí modulů nesouhlasí.", "attempts": self.state.puzzle_attempts[puzzle_id]}, message),
+                reply("finale.result", {"success": False, "reason": "Zadané hodnoty nebo pořadí modulů nesouhlasí.", "attempts": self.state.puzzle_attempts[puzzle_id]}, message),
                 reply("bot.message", puzzle.get("failure_message", {}), message),
                 self._state_message(),
             ]
@@ -1441,7 +1437,7 @@ class EscapeBotStateMachine:
         now = self._now().isoformat()
         checkpoint_state.update({"status": "solved", "solved_at": now})
         self._apply_checkpoint_rewards(self.scenario.data.get("checkpoints", {}).get(checkpoint_id, {}))
-        self.state.phase = str(puzzle.get("completion_phase", self.scenario.data.get("phase_engine", {}).get("completion_phase", GamePhase.PORTAL_OPEN.value)))
+        self.state.phase = str(puzzle.get("completion_phase", self.scenario.data.get("phase_engine", {}).get("completion_phase", "complete")))
         self.state.flags.update({"game_completed": True, "completed_at": now})
         thresholds = puzzle.get("rating_thresholds", {})
         rating = next((label for minimum, label in sorted(((int(score), label) for score, label in thresholds.items()), reverse=True) if self.state.score >= minimum), "STABILIZOVÁNO")
@@ -1506,3 +1502,15 @@ class EscapeBotStateMachine:
             responses.append(reply("geo.result", {"accepted": False, "reason": "Přibliž se ke stanovišti a vyčkej na potvrzení polohy."}, message))
         responses.append(self._state_message())
         return responses
+
+
+    @staticmethod
+    def _feedback_channel(puzzle: dict[str, Any]) -> str:
+        return str(puzzle.get("feedback", {}).get("channel", "general"))
+
+    @staticmethod
+    def _feedback_text(puzzle: dict[str, Any], key: str, values: dict[str, Any] | None = None) -> str:
+        text = str(puzzle.get("feedback", {}).get("messages", {}).get(key, ""))
+        for name, value in (values or {}).items():
+            text = text.replace("{" + name + "}", str(value))
+        return text

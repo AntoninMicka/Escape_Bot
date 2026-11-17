@@ -1,4 +1,5 @@
 import unittest
+import json
 from pathlib import Path
 
 from escape_bot import server
@@ -106,9 +107,14 @@ def test_outro_uses_recognizable_elara_character_asset() -> None:
     asset = ROOT / "client" / "assets" / "characters" / "elara-outro.png"
     image = asset.read_bytes()
 
-    assert '<img class="rescue-elara" src="/assets/characters/elara-outro.png"' in client
+    template = json.loads((ROOT / "backend/content/templates/lost_in_time.json").read_text())
+    finale = next(puzzle for puzzle in template["runtime"]["puzzles"].values() if puzzle.get("type") == "finale")
+    assert finale["presentation"]["completion"]["image"] == "/assets/characters/elara-outro.png"
+    assert "/assets/characters/elara-outro.png" not in client
+    assert "scene.image" in client
     assert ".rescue-elara::before" not in client
-    assert "./assets/characters/elara-outro.png" in service_worker
+    assert "assets/characters/elara-outro.png" in template["runtime"]["assets"]
+    assert "./assets/characters/elara-outro.png" not in service_worker
     assert image.startswith(b"\x89PNG\r\n\x1a\n")
     assert image[25] == 6  # PNG color type RGBA
 

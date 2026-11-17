@@ -1118,7 +1118,8 @@ describe("EventCoordinator Durable Object", () => {
     expect(await cleared.json()).toMatchObject({ changed: true, active_event_id: "", event: {} });
     const clearedPayload = (await clearedSettings).payload;
     expect(clearedPayload.event).toEqual({});
-    expect(clearedPayload.games).toHaveLength(4);
+    const catalog = await (await env.ASSETS.fetch("https://assets.local/runtime-catalog.json")).json<Array<{id:string}>>();
+    expect(clearedPayload.games.map((game: {id:string}) => game.id).sort()).toEqual(catalog.map(game => game.id).sort());
     expect(clearedPayload.availability).toMatchObject({
       start_allowed: true,
       operating_hours_applied: false,

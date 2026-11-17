@@ -13,6 +13,8 @@
     <title>Escape Bot · Chronoterminál</title>
     <style>
         * { box-sizing: border-box; }
+        [hidden] { display:none !important; }
+        body.no-game-avatars .avatar { display:none; }
         html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
         body {
             background-color: #050505;
@@ -159,6 +161,7 @@
             overflow: hidden;
             min-height: 0;
         }
+        #intercom-histories { display:contents; }
         .channels-sidebar {
             width: 150px;
             display: flex;
@@ -339,7 +342,7 @@
         .seven-segment .f { left: 5px; top: 9px; } .seven-segment .e { left: 5px; bottom: 9px; }
         .finale-led-separator { color: #f43; font-size: 3rem; text-shadow: 0 0 10px #f30; padding-bottom: 2px; }
         .finale-module-board { display: grid; grid-template-columns: repeat(3, minmax(100px, 1fr)); gap: 0; margin: 14px auto 22px; max-width: 780px; }
-        .finale-module-piece { min-width: 0; min-height: 190px; padding: 18px 12px; color: #fff; border: 2px solid #0aa; background-image: linear-gradient(180deg, transparent 0 48%, #02070be8 76%), url('/assets/puzzles/time-machine-jigsaw.png'); background-size: 100% 100%, 300% 100%; background-position: center, var(--module-image-position) center; background-repeat: no-repeat; clip-path: polygon(0 0,42% 0,42% 8%,58% 8%,58% 0,100% 0,100% 42%,92% 42%,92% 58%,100% 58%,100% 100%,58% 100%,58% 92%,42% 92%,42% 100%,0 100%,0 58%,8% 58%,8% 42%,0 42%); text-shadow: 0 2px 4px #000, 0 0 6px #000; }
+        .finale-module-piece { min-width: 0; min-height: 190px; padding: 18px 12px; color: #fff; border: 2px solid #0aa; background-image: linear-gradient(180deg, transparent 0 48%, #02070be8 76%), var(--module-image, none); background-size: 100% 100%, 300% 100%; background-position: center, var(--module-image-position) center; background-repeat: no-repeat; clip-path: polygon(0 0,42% 0,42% 8%,58% 8%,58% 0,100% 0,100% 42%,92% 42%,92% 58%,100% 58%,100% 100%,58% 100%,58% 92%,42% 92%,42% 100%,0 100%,0 58%,8% 58%,8% 42%,0 42%); text-shadow: 0 2px 4px #000, 0 0 6px #000; }
         .finale-module-piece.selected { color: #fc0; border-color: #fc0; filter: drop-shadow(0 0 9px #fc0); transform: translateY(-6px); }
         .finale-module-piece strong { display: block; margin-top: 104px; font-size: clamp(.72rem, 2vw, 1rem); }
         .finale-module-piece small { display: block; color: #6ff; margin-top: 8px; }
@@ -386,7 +389,7 @@
             80% { transform: translate(3px, -3px) }
             100% { transform: translate(0) }
         }
-        body.checkpoint-unlock::after { content: 'ČASOVÁ KOTVA SYNCHRONIZOVÁNA'; position: fixed; inset: 0; z-index: 1450; display: grid; place-items: center; pointer-events: none; color: #0ff; background: radial-gradient(circle, #00ffff26, transparent 65%); font-size: clamp(1rem, 4vw, 2.2rem); letter-spacing: .16em; text-align: center; animation: checkpoint-unlock .85s ease-out forwards; }
+        body.checkpoint-unlock::after { content: 'STANOVIŠTĚ ODEMČENO'; position: fixed; inset: 0; z-index: 1450; display: grid; place-items: center; pointer-events: none; color: #0ff; background: radial-gradient(circle, #00ffff26, transparent 65%); font-size: clamp(1rem, 4vw, 2.2rem); letter-spacing: .16em; text-align: center; animation: checkpoint-unlock .85s ease-out forwards; }
         @keyframes checkpoint-unlock { 0% { opacity: 0; transform: scale(.85); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.08); } }
 
         /* HUD Notifikace */
@@ -646,7 +649,7 @@
         .rescue-portal { position: absolute; left: 50%; top: 44%; width: min(42vw, 290px); aspect-ratio: 1; border: 7px solid #9ff; border-radius: 50%; box-shadow: 0 0 18px #fff, 0 0 55px #0ff, inset 0 0 45px #0ff; transform: translate(-50%,-50%) scale(.05); animation: portal-open 1.5s .2s cubic-bezier(.2,.8,.2,1) forwards, portal-hold 1s 1.7s ease-in-out infinite alternate; }
         .rescue-portal::before, .rescue-portal::after { content: ''; position: absolute; inset: -22px; border: 2px dashed #0ff; border-radius: 50%; animation: rescue-spin 2.4s linear infinite; }
         .rescue-portal::after { inset: 18px; border-color: #fff; animation-direction: reverse; }
-        .rescue-elara { position: absolute; z-index: 3; left: 50%; bottom: 1%; width: min(38vw, 235px); height: auto; max-height: 86%; object-fit: contain; filter: drop-shadow(0 0 14px #0ff) drop-shadow(0 18px 20px #000b); opacity: 0; transform: translate(-50%,35px) scale(.82); animation: elara-arrives 2s 1.65s ease-out forwards; }
+        .completion-figure { position: absolute; z-index: 3; left: 50%; bottom: 1%; width: min(38vw, 235px); height: auto; max-height: 86%; object-fit: contain; filter: drop-shadow(0 0 14px #0ff) drop-shadow(0 18px 20px #000b); opacity: 0; transform: translate(-50%,35px) scale(.82); animation: figure-arrives 2s 1.65s ease-out forwards; }
         .rescue-caption { position: absolute; z-index: 6; left: 5%; right: 5%; bottom: 4%; opacity: 0; animation: rescue-caption 1s 3.3s ease-out forwards; }
         .rescue-caption strong { display: block; color: #fff; font-size: clamp(1.5rem,5vw,3rem); letter-spacing: .12em; text-shadow: 0 0 18px #0ff; }
         .rescue-caption span { display: block; margin-top: 8px; color: #7ff; font: 700 clamp(.7rem,2vw,1rem)/1.4 monospace; letter-spacing: .16em; }
@@ -656,7 +659,7 @@
         @keyframes rescue-fade-in { from { opacity: 0; } }
         @keyframes portal-open { 70% { transform: translate(-50%,-50%) scale(1.08); } to { transform: translate(-50%,-50%) scale(1); } }
         @keyframes portal-hold { to { filter: brightness(1.45); } }
-        @keyframes elara-arrives { 25% { opacity: .25; } 65% { opacity: .8; transform: translate(-50%,8px) scale(.96); } to { opacity: 1; transform: translate(-50%,0) scale(1); } }
+        @keyframes figure-arrives { 25% { opacity: .25; } 65% { opacity: .8; transform: translate(-50%,8px) scale(.96); } to { opacity: 1; transform: translate(-50%,0) scale(1); } }
         @keyframes rescue-caption { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
         .sokoban-controls { display: grid; grid-template-columns: repeat(3, 64px); justify-content: center; gap: 6px; margin: 12px 0; }
@@ -960,7 +963,7 @@
     </section>
     <section id="lobby-overlay" class="lobby-overlay" aria-label="Zahájení hry">
         <div class="lobby-card">
-            <h1>[ CHRONOTERMINÁL: NOVÁ MISE ]</h1>
+            <h1 id="lobby-heading">VYBERTE HRU</h1>
             <div id="lobby-setup" class="lobby-setup">
                 <p id="lobby-intro">Zvolte způsob připojení. V týmovém režimu založí první hráč společnou relaci a ostatní načtou jeho unikátní QR.</p>
                 <div id="lobby-hubs" class="lobby-modes">
@@ -973,7 +976,7 @@
                 <div id="lobby-offline-engine" hidden><p id="lobby-offline-engine-description"></p><button onclick="launchOfflineGame()">PŘIPRAVIT HRU V TELEFONU</button></div>
                 <p><a href="offline/">Stažené hry v telefonu</a></p>
                 <label for="lobby-team-name">Název týmu</label>
-                <input id="lobby-team-name" maxlength="32" placeholder="Např. Chrononauti" style="width:100%; box-sizing:border-box; margin:6px 0 12px">
+                <input id="lobby-team-name" maxlength="32" placeholder="Název týmu" style="width:100%; box-sizing:border-box; margin:6px 0 12px">
                 <label for="lobby-player-name">Jméno hráče</label>
                 <input id="lobby-player-name" maxlength="24" placeholder="Např. Antonín" style="width:100%; box-sizing:border-box; margin-top:6px">
                 <div id="lobby-modes" class="lobby-modes" style="display:none">
@@ -1049,14 +1052,14 @@
         <span id="team-status" style="align-self:center; color:#0aa; white-space:nowrap"></span>
         <span id="device-role" class="device-role"><small>ZAŘÍZENÍ:</small><button id="role-observer" onclick="setDeviceRole('observer')">MAPA</button><button id="role-navigator" onclick="setDeviceRole('navigator')">INTERKOM</button><button id="role-free" onclick="setDeviceRole('free')">VOLNĚ</button></span>
         <button id="chronomap-tab-button" class="tab-button" onclick="openTab('tab-map', this)" disabled>CHRONOMAPA [OFFLINE]</button>
-        <button id="chronos3d-tab-button" class="tab-button" onclick="openTab('tab-chronos3d', this)">ÚSTAV 2.5D [FALLBACK]</button>
-        <button id="chronos-webgl-tab-button" class="tab-button" onclick="openTab('tab-chronos-webgl', this)">ÚSTAV 3D [WEBGL]</button>
+        <button id="chronos3d-tab-button" class="tab-button" onclick="openTab('tab-chronos3d', this)">PROSTOR 2.5D</button>
+        <button id="chronos-webgl-tab-button" class="tab-button" onclick="openTab('tab-chronos-webgl', this)">PROSTOR 3D</button>
         <button id="puzzles-tab-button" class="tab-button" onclick="openTab('tab-puzzles', this)" disabled>HÁDANKY [0]</button>
         <button id="scanner-tab-button" class="tab-button" onclick="openTab('tab-scanner', this)">SKENER (Kamera)</button>
-        <button class="tab-button" onclick="openTab('tab-leaderboard', this)">SÍŇ SLÁVY</button>
+        <button id="leaderboard-tab-button" class="tab-button" onclick="openTab('tab-leaderboard', this)">SÍŇ SLÁVY</button>
         <button id="cipher-toggle" class="utility-button" onclick="toggleCipherPanel()">ŠIFROVACÍ POMŮCKY</button>
         <button id="lobby-leave-active" class="utility-button hidden" onclick="leaveCurrentGame()">OPUSTIT HRU</button>
-        <span class="sound-controls"><button id="sound-toggle" onclick="toggleSound()" aria-label="Vypnout zvuk">🔊</button><label>FX<input id="sound-volume" type="range" min="0" max="100" value="55" oninput="setSoundVolume(this.value)" aria-label="Hlasitost efektů"></label><label>HLAS<input id="voice-volume" type="range" min="0" max="100" value="80" oninput="setVoiceVolume(this.value)" aria-label="Hlasitost hlasových zpráv"></label></span>
+        <span class="sound-controls"><button id="sound-toggle" onclick="toggleSound()" aria-label="Vypnout zvuk">🔊</button><label>FX<input id="sound-volume" type="range" min="0" max="100" value="55" oninput="setSoundVolume(this.value)" aria-label="Hlasitost efektů"></label><label id="voice-controls">HLAS<input id="voice-volume" type="range" min="0" max="100" value="80" oninput="setVoiceVolume(this.value)" aria-label="Hlasitost hlasových zpráv"></label></span>
     </div>
 
     <aside id="cipher-panel" class="cipher-panel" aria-label="Šifrovací pomůcky" aria-hidden="true">
@@ -1077,28 +1080,15 @@
 
     <div id="tab-intercom" class="tab-content active">
         <h2>
-            <span id="connection-status" class="status-indicator"></span>[ INTERKOM - SEKTOR 4 ]
+            <span id="connection-status" class="status-indicator"></span><span id="intercom-heading">ZPRÁVY</span>
             <span id="score-display" style="float: right; color: #0aa; font-size: 0.6em; line-height: 2.2em; border: 1px solid #0aa; padding: 0 10px;">SKÓRE: 1000</span>
         </h2>
         <div class="intercom-container">
-            <div class="channels-sidebar">
-                <button id="channel-general" class="channel-btn active" onclick="switchChannel('general', this)"># sys_log <span id="unread-general" class="unread-badge"></span></button>
-                <button id="channel-captain" class="channel-btn" onclick="switchChannel('captain', this)"># kapitánka <span id="unread-captain" class="unread-badge"></span></button>
-                <button id="channel-lost" class="channel-btn" onclick="switchChannel('lost', this)"># ztracená_sig <span id="unread-lost" class="unread-badge"></span></button>
-                <button id="channel-support" class="channel-btn" onclick="switchChannel('support', this)"># podpora <span id="unread-support" class="unread-badge"></span></button>
+            <div id="intercom-channels" class="channels-sidebar">
             </div>
             
             <div class="chat-area">
-                <div id="chat-general" class="chat-history active-chat">
-                    <div class="message bot">
-                        <img class="avatar" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23002200'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%230f0' font-size='12px' font-family='monospace'%3ESYS%3C/text%3E%3C/svg%3E" alt="Avatar">
-                        <div class="msg-content"><b>[Systém]:</b> <span class="msg-text">Terminál nahozen. Vyberte komunikační kanál.</span></div>
-                    </div>
-                </div>
-                <div id="chat-captain" class="chat-history"></div>
-                <div id="chat-lost" class="chat-history"></div>
-                <div id="chat-support" class="chat-history"></div>
-                
+                <div id="intercom-histories"></div>
                 <div id="typing-indicator" class="typing-indicator">
                     > <span id="typing-text">Systém zpracovává</span><span>.</span><span>.</span><span>.</span>
                 </div>
@@ -1107,7 +1097,7 @@
                 
                 <div class="controls">
                     <input type="text" id="msgInput" placeholder="Zadej zprávu do aktivního kanálu..." onkeypress="if(event.key === 'Enter') sendMsg()" />
-                    <button onclick="document.getElementById('selfie-input').click()" title="Vyfotit selfie" style="padding: 10px;">📸</button>
+                    <button id="selfie-button" onclick="document.getElementById('selfie-input').click()" title="Vyfotit selfie" style="padding: 10px;">📸</button>
                     <input type="file" id="selfie-input" accept="image/*" capture="user" style="display: none;" onchange="handleSelfie(event)">
                     <button onclick="sendMsg()">Odeslat</button>
                 </div>
@@ -1116,28 +1106,10 @@
     </div>
 
     <div id="tab-map" class="tab-content">
-        <h2 id="map-title">[ CHRONOMAPA ]</h2>
+        <h2 id="map-title">MAPA</h2><p id="scenario-introduction"></p>
         <div class="map-container">
             <section id="world-map" class="world-map hidden"></section>
-            <div id="legacy-hotel-map">
-            <div>
-                <div class="map-room">Pokoj 101</div>
-                <div class="map-room">Pokoj 102</div>
-                <div class="map-room">Pokoj 103</div>
-            </div>
-            <div>
-                <div class="map-corridor">Východní chodba</div>
-            </div>
-            <div>
-                <div class="map-room" style="border-color: #555;">Sklad</div>
-                <div id="map-room-104" class="map-room" style="border-color: #f00; color: #f00;">Pokoj 104</div>
-                <div class="map-room" style="border-color: #ff0;">Schodiště</div>
-            </div>
-            <p style="color: #0aa; margin-top: 20px;">
-                > Cíl mise: aktivujte časové kotvy a získejte tři součásti stroje času. <br>
-                > Neověřené oblasti CHRONOMAPY budou doplněny po průzkumu hotelu.
-            </p>
-            </div>
+            <div id="legacy-hotel-map"></div>
             <section id="online-map-actions" class="demo-scanner-panel" style="margin-top:14px"></section>
         </div>
     </div>
@@ -1151,23 +1123,23 @@
 
     <div id="tab-chronos3d" class="tab-content">
         <section class="chronos3d-shell">
-            <h2>[ VIRTUÁLNÍ ÚSTAV CHRONOS ]</h2>
-            <canvas id="chronos3d-canvas" width="1100" height="620" tabindex="0" aria-label="Virtuální výzkumný ústav z pohledu hráče"></canvas>
+            <h2>[ VIRTUÁLNÍ PROSTOR ]</h2>
+            <canvas id="chronos3d-canvas" width="1100" height="620" tabindex="0" aria-label="Virtuální prostor z pohledu hráče"></canvas>
             <div class="chronos3d-hud"><span id="chronos3d-zone">ZÓNA —</span><span id="chronos3d-target">CÍL —</span><span id="chronos3d-layer">VRSTVA PŘÍTOMNOST</span></div>
-            <div class="chronos3d-directory" aria-label="Přehled podlaží"><span><strong>−1 PODZEMÍ</strong> · laboratoře</span><span><strong>0 PŘÍZEMÍ</strong> · recepce, terasa, sportovní areál, bowling</span><span><strong>1 PATRO</strong> · ubikace</span></div>
-            <div class="chronos3d-actions" aria-label="Dotykové ovládání Ústavu CHRONOS">
+            <div class="chronos3d-directory" aria-label="Přehled podlaží"></div>
+            <div class="chronos3d-actions" aria-label="Dotykové ovládání 3D prostoru">
                 <button data-chronos-control="left">↶</button><button data-chronos-control="forward">▲</button><button data-chronos-control="right">↷</button>
                 <button data-chronos-control="strafe-left">◀</button><button data-chronos-control="backward">▼</button><button data-chronos-control="strafe-right">▶</button>
                 <button class="wide" data-chronos-action="interact">E · AKTIVOVAT</button><button class="wide" data-chronos-action="layer">T · ČASOVÁ VRSTVA</button>
             </div>
             <p id="chronos3d-message" class="chronos3d-message">Čekám na stav herní relace…</p>
-            <p>WASD: pohyb · šipky: otáčení · E: terminál / schodiště / výtah · T: časová vrstva · R: návrat na recepci</p>
+            <p>WASD: pohyb · šipky: otáčení · E: terminál / schodiště / výtah · T: časová vrstva · R: výchozí pozice</p>
         </section>
     </div>
 
     <div id="tab-chronos-webgl" class="tab-content">
         <section class="chronos3d-shell chronos-game-stage">
-            <iframe class="chronos-webgl-frame" src="chronos-webgl/dist/index.html" title="Souvislý 3D areál Výzkumného ústavu CHRONOS" loading="lazy" allow="fullscreen"></iframe>
+            <iframe class="chronos-webgl-frame" title="3D prostor hry" loading="lazy" allow="fullscreen"></iframe>
             <div id="chronos-game-objective" class="chronos-game-objective">Čekám na cíl mise…</div>
             <nav class="chronos-game-dock" aria-label="Gadgety hráče">
                 <button type="button" onclick="openChronosGadget('intercom')">I · INTERKOM <span id="chronos-intercom-badge" class="chronos-game-badge"></span></button>
@@ -1229,7 +1201,11 @@
         let eventWsId = '';
         const input = document.getElementById('msgInput');
         let currentChannel = 'general';
-        const unreadMessages = {general: 0, captain: 0, lost: 0};
+        const unreadMessages = {};
+        let activeGameComponents = {};
+        let activeGamePresentation = {};
+        let activeIntercomChannels = [];
+        let presentedScenarioId = "";
         const statusIndicator = document.getElementById('connection-status');
         let currentPin = '';
         let cipherToolsState = [];
@@ -1852,8 +1828,7 @@
             
             let initials = 'SYS'; let color = '#0f0'; let bg = '#002200';
             if (role === 'player') { initials = 'TY'; color = '#0aa'; bg = '#002222'; }
-            else if (channel === 'captain') { initials = 'KAP'; }
-            else if (channel === 'lost') { initials = 'ZTR'; }
+            else { initials = activeIntercomChannels.find(item => item.id === channel)?.avatar_initials || activeIntercomChannels.find(item => item.id === channel)?.sender?.slice(0,3).toUpperCase() || 'SYS'; }
             
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${color}" font-size="12px" font-family="monospace">${initials}</text></svg>`;
             return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
@@ -3042,7 +3017,7 @@
                 const hints = Object.entries(team.hints_used || {}).map(([id, count]) => `${escapeHtml(id)}: ${Number(count)}`).join(', ') || 'žádné';
                 const attempts = Object.entries(team.puzzle_attempts || {}).map(([id, count]) => `${escapeHtml(id)}: ${Number(count)}`).join(', ') || 'žádné';
                 const lineGame = ((team.game_metrics || {}).line || []).map(game => `Kalibrace · <strong>${escapeHtml(game.player_name)}</strong> [${game.connected ? 'online' : 'offline'} · ${game.excluded ? 'vyřazen' : escapeHtml(game.status)}]: ${game.swaps} výměn · cíle ${Object.entries(game.progress || {}).map(([length, count]) => `${length}×: ${count}`).join(', ') || 'žádné'}${game.result ? ` · čas ${formatLineGameTime(game.result.elapsed_seconds)} · ${Number(game.result.score_delta) >= 0 ? '+' : ''}${Number(game.result.score_delta)} b` : ''}${renderAdminGamePlayerControls(team.session_id,game,gamePlayerCapabilities)}`).join('<br>') || 'Kalibrace dosud neaktivní';
-                const karel = ((team.game_metrics || {}).karel || []).map(game => `<strong>Karel ${escapeHtml(game.level)}</strong>: pozice ${escapeHtml((game.player || []).join(','))}, ${game.completed} hotovo, ${game.moves} kroků, ${game.strikes} min, ${game.restarts} restartů${renderAdminMineBoard(game)}<small>Červeně miny, zeleně jedna bezpečná trasa, E = Elara, X = cíl.</small>`).join('<br>') || 'Karel dosud neaktivní';
+                const karel = ((team.game_metrics || {}).karel || []).map(game => `<strong>Karel ${escapeHtml(game.level)}</strong>: pozice ${escapeHtml((game.player || []).join(','))}, ${game.completed} hotovo, ${game.moves} kroků, ${game.strikes} min, ${game.restarts} restartů${renderAdminMineBoard(game)}<small>Červeně miny, zeleně jedna bezpečná trasa, E = hráč, X = cíl.</small>`).join('<br>') || 'Karel dosud neaktivní';
                 const sokoban = ((team.game_metrics || {}).sokoban || []).map(game => `Sokoban ${escapeHtml(game.level)}: pozice ${escapeHtml((game.player || []).join(','))}, články na cíli ${(game.boxes || []).filter(box => (game.targets || []).some(target => target[0] === box[0] && target[1] === box[1])).length}/${(game.boxes || []).length}, ${game.moves} kroků, ${game.pushes} zatlačení, ${game.restarts} restartů`).join('<br>') || 'Sokoban dosud neaktivní';
                 const triad = ((team.game_metrics || {}).triad || []).map(game => `Tři v řadě · <strong>${escapeHtml(game.player_name)}</strong> [${game.connected ? 'online' : 'offline'} · ${game.excluded ? 'vyřazen' : escapeHtml(game.status)}]: ${game.placements} kamenů · směry ${(game.completed_orientations || []).map(escapeHtml).join(', ') || 'žádné'}${game.result ? ` · čas ${formatLineGameTime(game.result.elapsed_seconds)} · +${Number(game.result.score_delta)} b` : ''}${renderAdminGamePlayerControls(team.session_id,game,gamePlayerCapabilities)}`).join('<br>') || 'Tři v řadě dosud neaktivní';
                 const archive = ((team.game_metrics || {}).archive || []).map(game => `Jigsaw stroje času: ${game.assembled ? 'sestaven' : 'rozložen'} · ${game.moves} prohození · pořadí ${(game.order || []).map(escapeHtml).join(' → ')}`).join('<br>') || 'Archiv budoucnosti dosud neaktivní';
@@ -3280,12 +3255,16 @@
             if (requestedGame && games.some(game => game.id === requestedGame)) select.value = requestedGame;
             else if (games.some(game => game.id === previousGame)) select.value = previousGame;
             renderOfflineEngineChoice();
+            const selected = games.find(game => game.id === select.value);
+            if (selected) applyGameComponents(selected);
             return games;
         }
         function selectedOfflineEnginePolicy() {
             return runtimeGames.find(game => game.id === document.getElementById('lobby-game-select').value)?.offline_engine || 'disabled';
         }
         function renderOfflineEngineChoice() {
+            const selected = runtimeGames.find(game => game.id === document.getElementById('lobby-game-select').value);
+            if (selected && !currentLobby?.started) applyGameComponents(selected);
             const policy = selectedOfflineEnginePolicy();
             document.getElementById('lobby-offline-engine').hidden = policy === 'disabled';
             document.getElementById('lobby-offline-engine-description').textContent = policy === 'required'
@@ -3525,6 +3504,8 @@
             const gameJustStarted = payload.started && ((currentLobby && !currentLobby.started) || onboardingWasRequested);
             const spectatorView = adminModeRequested && Boolean(adminSpectatingSession);
             currentLobby = payload;
+            const gameDefinition = runtimeGames.find(game => game.id === payload.scenario_id);
+            if (gameDefinition) applyGameComponents(gameDefinition, payload.scenario_id);
             stopJoinTeamScanner();
             document.getElementById('lobby-team-name').value = payload.team_name || lobbyTeamName();
             if (!spectatorView) {
@@ -3549,7 +3530,7 @@
                 if (!spectatorView) replayPendingGameOperations();
                 if (gameJustStarted && !adminModeRequested) {
                     onboardingWasRequested = false;
-                    setTimeout(beginOnboarding, 120);
+                    if (activeGamePresentation.onboarding && typeof beginOnboarding === 'function') setTimeout(beginOnboarding, 120);
                 }
                 return;
             }
@@ -3704,6 +3685,7 @@
         }
         
         function playSound(type) {
+            if (activeGameComponents.sound?.enabled === false) return;
             if (soundSettings.muted || Number(soundSettings.volume) <= 0) return;
             try {
                 const patterns = {
@@ -3735,6 +3717,7 @@
         let voiceMessageCounter = 0;
         let activeVoiceAudio = null;
         function registerVoiceMessage(message) {
+            if (activeGameComponents.voice?.enabled === false) return '';
             if (!message?.voice_id) return '';
             const id = `voice-${++voiceMessageCounter}`;
             voiceMessages.set(id, {text:String(message.text || ''), voice_id:String(message.voice_id), audio_url:String(message.audio_url || '')});
@@ -3755,8 +3738,9 @@
             if (!('speechSynthesis' in window)) { showNotification('Toto zařízení nemá dostupné hlasové přehrávání.', 'error'); return; }
             const utterance = new SpeechSynthesisUtterance(message.text.replace(/\*[^*]+\*/g, ''));
             utterance.lang = 'cs-CZ'; utterance.volume = Number(soundSettings.voiceVolume);
-            utterance.rate = message.voice_id.startsWith('captain') ? .96 : .9;
-            utterance.pitch = message.voice_id.startsWith('captain') ? .92 : 1.08;
+            const voiceSettings = activeIntercomChannels.find(channel => channel.id === message.channel)?.voice || {};
+            utterance.rate = Number(voiceSettings.rate || 1);
+            utterance.pitch = Number(voiceSettings.pitch || 1);
             const voices = window.speechSynthesis.getVoices();
             const czech = voices.find(voice => voice.lang.toLowerCase().startsWith('cs'));
             if (czech) utterance.voice = czech;
@@ -4117,7 +4101,7 @@
                         if (!chatBox) return;
 
                         if (m.role === 'bot') {
-                            let sender = channel === 'captain' ? "Kapitánka" : (channel === 'lost' ? "Ztracená" : (channel === 'support' ? (m.sender || 'Game Master') : "Systém"));
+                            const sender = m.sender || activeIntercomChannels.find(item => item.id === channel)?.sender || 'Zpráva';
                             chatBox.innerHTML += `<div class="message bot"><img class="avatar" src="${getAvatarURL('bot', channel)}" alt="Avatar"><div class="msg-content"><b>[${sender}]:</b> <span class="msg-text">${escapeHtml(m.text || '')}</span>${registerVoiceMessage(m)}</div></div>`;
                         } else if (m.role === 'player') {
                             const sender = channel === 'support' ? (m.sender || 'Tým') : 'Ty';
@@ -4128,14 +4112,11 @@
                 }
                 else if (msg.type === 'bot.message') {
                     const channel = msg.payload.channel || 'general';
-                    playSound(channel === 'captain' ? 'captain' : (channel === 'lost' ? 'lost' : 'system'));
+                    playSound(activeIntercomChannels.find(item => item.id === channel)?.sound || 'system');
                     const chatBox = document.getElementById('chat-' + channel);
                     if (!isChannelVisible(channel) && !msg.payload.suppress_unread) markChannelUnread(channel);
                     
-                    let sender = "Systém";
-                    if (channel === 'captain') sender = "Kapitánka";
-                    if (channel === 'lost') sender = "Ztracená";
-                    if (channel === 'support') sender = msg.payload.sender || "Game Master";
+                    const sender = msg.payload.sender || activeIntercomChannels.find(item => item.id === channel)?.sender || 'Zpráva';
                     
                     if (chatBox) {
                         // Vytvoření prvků pro postupný výpis
@@ -4237,7 +4218,7 @@
                     phaseHintsState = msg.payload.phase_hints || null;
                     renderPhaseHintButtons();
                     cipherToolsState = msg.payload.cipher_tools || [];
-                    const incomingPuzzles = msg.payload.puzzles || [];
+                    const incomingPuzzles = (msg.payload.puzzles || []).map(puzzle => ({...puzzle, component_type:puzzle.type, type:puzzle.adapter || puzzle.type}));
                     if (terminalModeRequested) {
                         const assignedPuzzle = incomingPuzzles.find(puzzle => puzzle.terminal?.assigned);
                         const assignedPuzzleId = assignedPuzzle?.id || '';
@@ -4277,12 +4258,12 @@
                     }
                     
                     const chronomapButton = document.getElementById('chronomap-tab-button');
-                    if (flags.chronomap_unlocked) {
+                    if (flags.map_unlocked || flags.chronomap_unlocked) {
                         chronomapButton.disabled = false;
-                        chronomapButton.textContent = 'CHRONOMAPA';
+                        chronomapButton.textContent = activeGamePresentation.labels?.map || 'MAPA';
                     }
                     const chronosMapGadget = document.getElementById('chronos-map-gadget');
-                    if (chronosMapGadget) chronosMapGadget.disabled = !flags.chronomap_unlocked;
+                    if (chronosMapGadget) chronosMapGadget.disabled = !(flags.map_unlocked || flags.chronomap_unlocked);
                 }
                 else if (msg.type === 'cipher_tool.result') {
                     if (msg.payload.success) {
@@ -4297,7 +4278,7 @@
                         pendingChronosDevice = '';
                         pendingChronosDeviceLabel = '';
                     } else if (msg.payload.duplicate) {
-                        showNotification('Tato časová kotva už byla zaznamenána.', 'info');
+                        showNotification('Toto stanoviště už byla zaznamenána.', 'info');
                         pendingChronosDevice = '';
                         pendingChronosDeviceLabel = '';
                     } else {
@@ -4413,7 +4394,8 @@
                     if (msg.payload.effect === 'finale') {
                         wakeTerminalAmbient(Number(msg.payload.duration_ms || 10000) + 10000);
                         playSound('machine');
-                        document.body.classList.add('glitch-active');
+                        if (!activeGameComponents.visual_effects?.enabled) { scheduleRandomGlitch(); return; }
+                document.body.classList.add('glitch-active');
                         setTimeout(() => document.body.classList.remove('glitch-active'), 900);
                         startFinaleEffect(Math.round((msg.payload.duration_ms || 10000) / 1000));
                     } else if (msg.payload.effect === 'glitch') {
@@ -4428,7 +4410,7 @@
                     document.getElementById('team-name').value = currentLobby?.team_name || '';
                     const rankedScore = Number(msg.payload.leaderboard_score ?? msg.payload.score);
                     const frozenLabel = msg.payload.score_frozen ? ' · SKÓRE ZMRAZENO PŘI VYPRŠENÍ LIMITU' : '';
-                    document.querySelector('.save-score-section').innerHTML = `<strong>VÝSLEDEK ZAPSÁN AUTOMATICKY · ${escapeHtml(msg.payload.rating)} · ${rankedScore} BODŮ${frozenLabel}</strong>`;
+                    document.querySelector('.save-score-section').innerHTML = `<strong>VÝSLEDEK ZAPSÁN AUTOMATICKY · ${escapeHtml(msg.payload.rating || 'DOKONČENO')} · ${rankedScore} BODŮ${frozenLabel}</strong>`;
                     document.querySelector('[onclick*="tab-leaderboard"]').click();
                 }
             };
@@ -4536,29 +4518,23 @@
 
         function sendMsg() {
             if (!input.value.trim() || !ws || ws.readyState !== WebSocket.OPEN) return;
-            if (currentChannel === 'lost' && pendingSokobanAnimation) {
+            if (activeIntercomChannels.find(channel => channel.id === currentChannel)?.command_adapters?.includes('sokoban') && pendingSokobanAnimation) {
                 showNotification('Nejprve dokončete přehrávání aktuální sekvence.', 'error');
                 return;
             }
             
             const outgoingChat = {text: input.value, channel: currentChannel};
-            if (currentChannel === 'support') ws.send(JSON.stringify({type:'player.message', payload:outgoingChat}));
+            if (activeIntercomChannels.find(channel => channel.id === currentChannel)?.role === 'support') ws.send(JSON.stringify({type:'player.message', payload:outgoingChat}));
             else sendGameCommand('player.message', outgoingChat);
             
             const chatBox = document.getElementById('chat-' + currentChannel);
-            chatBox.innerHTML += `<div class="message player"><img class="avatar" src="${getAvatarURL('player', currentChannel)}" alt="Avatar"><div class="msg-content"><b>[Ty]:</b> <span class="msg-text">${input.value}</span></div></div>`;
+            chatBox.innerHTML += `<div class="message player"><img class="avatar" src="${getAvatarURL('player', currentChannel)}" alt="Avatar"><div class="msg-content"><b>[Ty]:</b> <span class="msg-text">${escapeHtml(input.value)}</span></div></div>`;
             input.value = '';
             chatBox.scrollTop = chatBox.scrollHeight;
             
             // Zobrazení indikátoru ihned po odeslání
             const typingText = document.getElementById('typing-text');
-            if (currentChannel === 'captain') {
-                typingText.innerText = 'Kapitánka píše';
-            } else if (currentChannel === 'lost') {
-                typingText.innerText = 'Ztracená píše';
-            } else {
-                typingText.innerText = 'Systém zpracovává';
-            }
+            typingText.innerText = `${activeIntercomChannels.find(channel => channel.id === currentChannel)?.sender || 'Adresát'} píše`;
             document.getElementById('typing-indicator').style.display = 'block';
         }
 
@@ -4568,7 +4544,7 @@
         }
 
         function markChannelUnread(channel) {
-            if (!(channel in unreadMessages)) channel = 'general';
+            if (!(channel in unreadMessages)) return;
             unreadMessages[channel] += 1;
             renderUnreadMessages();
         }
@@ -4639,7 +4615,7 @@
         function renderPuzzles() {
             const container = document.getElementById('puzzle-container');
             const tabButton = document.getElementById('puzzles-tab-button');
-            const visible = puzzlesState.filter(puzzle => puzzle.status === 'found');
+            const visible = puzzlesState.filter(puzzle => puzzle.status === 'found' || (activeGamePresentation.show_solved && puzzle.status === 'solved'));
             tabButton.disabled = visible.length === 0;
             tabButton.textContent = `HÁDANKY [${visible.length}]`;
             const gadgetButton = document.getElementById('chronos-puzzles-gadget');
@@ -4677,6 +4653,7 @@
                 return `<article class="puzzle-card">
                     <h3>${escapeHtml(puzzle.title)}</h3>
                     <p>${escapeHtml(puzzle.instructions)}</p>
+                    ${puzzle.fragment ? `<p><strong>DÍL ŘEŠENÍ:</strong> ${escapeHtml(puzzle.fragment)}</p>` : ''}
                     ${artifact}
                     ${copyCiphertext}
                     <div class="puzzle-categories">${categories}</div>
@@ -4691,14 +4668,14 @@
         }
 
         function renderFinale(puzzle, solved) {
-            if (solved) return '<p class="puzzle-status solved">ELARA ZACHRÁNĚNA · ČASOVÁ OSA STABILNÍ</p>';
+            if (solved) return `<p class="puzzle-status solved">${escapeHtml(puzzle.presentation?.solved_label || 'HRA DOKONČENA')}</p>`;
             const modules = puzzle.finale?.module_labels || [];
             const state = finaleStateFor(puzzle.id, modules);
             const digitColumn = (field, digit, index) => `<div class="finale-led-col"><button class="finale-step" onclick="changeFinaleDigit('${escapeHtml(puzzle.id)}','${field}',${index},1)" aria-label="Zvýšit číslici">+</button>${renderSevenSegment(digit)}<button class="finale-step" onclick="changeFinaleDigit('${escapeHtml(puzzle.id)}','${field}',${index},-1)" aria-label="Snížit číslici">−</button></div>`;
             const year = state.year.map((digit, index) => digitColumn('year', digit, index)).join('');
             const time = state.time.map((digit, index) => `${index === 2 ? '<span class="finale-led-separator">:</span>' : ''}${digitColumn('time', digit, index)}`).join('');
-            const pieces = state.modules.map((module, index) => `<button class="finale-module-piece ${state.selectedModule === index ? 'selected' : ''}" style="--module-image-position:${finaleModuleImagePosition(module)}" onclick="selectFinaleModule('${escapeHtml(puzzle.id)}',${index})"><small>DÍL ${index + 1}</small><strong>${escapeHtml(module)}</strong></button>`).join('');
-            return `<div class="finale-console"><h4 class="finale-console-title">NÁVRATOVÝ VEKTOR</h4><div class="finale-led-groups"><div class="finale-led-group"><strong>ROK</strong><div class="finale-led-row">${year}</div></div><div class="finale-led-group"><strong>ČAS</strong><div class="finale-led-row">${time}</div></div></div><strong>MODULY · VYBERTE DVA DÍLY PRO PROHOZENÍ</strong><div class="finale-module-board">${pieces}</div><button class="finale-launch" onclick="activateFinale('${escapeHtml(puzzle.id)}')">SPUSTIT STROJ ČASU</button></div>`;
+            const pieces = state.modules.map((module, index) => `<button class="finale-module-piece ${state.selectedModule === index ? 'selected' : ''}" style="--module-image-position:${escapeHtml(puzzle.presentation?.module_image_positions?.[module] || '50%')};--module-image:url('${escapeHtml(puzzle.presentation?.module_image || '')}')" onclick="selectFinaleModule('${escapeHtml(puzzle.id)}',${index})"><small>DÍL ${index + 1}</small><strong>${escapeHtml(module)}</strong></button>`).join('');
+            return `<div class="finale-console"><h4 class="finale-console-title">${escapeHtml(puzzle.presentation?.title || 'FINÁLE')}</h4><div class="finale-led-groups"><div class="finale-led-group"><strong>ROK</strong><div class="finale-led-row">${year}</div></div><div class="finale-led-group"><strong>ČAS</strong><div class="finale-led-row">${time}</div></div></div><strong>MODULY · VYBERTE DVA DÍLY PRO PROHOZENÍ</strong><div class="finale-module-board">${pieces}</div><button class="finale-launch" onclick="activateFinale('${escapeHtml(puzzle.id)}')">${escapeHtml(puzzle.presentation?.launch_label || 'POTVRDIT FINÁLE')}</button></div>`;
         }
 
         function finaleStateFor(puzzleId, modules = []) {
@@ -4732,13 +4709,6 @@
             selectedTriadSymbol = 'cyan';
             currentPin = '';
             finaleUiState.clear();
-        }
-
-        function finaleModuleImagePosition(module) {
-            const label = String(module || '').toLocaleUpperCase('cs-CZ');
-            if (label.includes('STABILIZÁTOR')) return '0%';
-            if (label.includes('MOTOR')) return '50%';
-            return '100%';
         }
 
         function renderSevenSegment(value) {
@@ -4838,7 +4808,7 @@
             const year = state.year.join('');
             const time = `${state.time.slice(0,2).join('')}:${state.time.slice(2).join('')}`;
             const modules = [...state.modules];
-            if (modules.length !== 3) { showNotification('Konfigurace modulů není úplná.', 'error'); return; }
+            if (!modules.length) { showNotification('Konfigurace modulů není úplná.', 'error'); return; }
             if (!window.confirm('Spustit finální návratovou sekvenci?')) return;
             sendGameCommand('finale.activate', {puzzle_id:puzzleId, year, time, modules});
         }
@@ -4851,24 +4821,26 @@
             const total = remaining;
             const tick = () => {
                 const elapsed = total - remaining;
-                const online = Math.min(3, Math.max(0, Math.floor(elapsed / Math.max(1, total / 4))));
-                overlay.innerHTML = `<div>${remaining}<small>${online < 3 ? 'AKTIVACE TEMPORÁLNÍCH MODULŮ' : 'STABILIZACE ČASOVÉ OSY'}</small><div class="finale-modules-live">${['MOTOR','STABILIZÁTOR','KOTVA'].map((label,index) => `<span class="${index < online ? 'online' : ''}">${label}</span>`).join('')}</div></div>`;
+                const modules = puzzlesState.find(puzzle => puzzle.type === 'finale')?.finale?.module_labels || [];
+                const online = Math.min(modules.length, Math.max(0, Math.floor(elapsed / Math.max(1, total / Math.max(1, modules.length + 1)))));
+                overlay.innerHTML = `<div>${remaining}<small>${online < modules.length ? 'AKTIVACE MODULŮ' : 'DOKONČENÍ'}</small><div class="finale-modules-live">${modules.map((label,index) => `<span class="${index < online ? 'online' : ''}">${label}</span>`).join('')}</div></div>`;
                 playSound('tick');
-                if (remaining-- <= 1) { if (timer) clearInterval(timer); showElaraRescue(overlay); }
+                if (remaining-- <= 1) { if (timer) clearInterval(timer); showCompletionScene(overlay); }
             };
             tick(); timer = setInterval(tick, 1000);
         }
 
-        function showElaraRescue(overlay) {
+        function showCompletionScene(overlay) {
             if (!overlay?.isConnected) return;
             overlay.className = 'finale-overlay rescue-cinematic';
             overlay.setAttribute('role', 'dialog');
-            overlay.setAttribute('aria-label', 'Záchrana doktorky Elary');
-            overlay.innerHTML = `<button class="rescue-skip" onclick="this.closest('.finale-overlay').remove()">PŘESKOČIT</button><div class="rescue-scene"><div class="rescue-portal"></div><img class="rescue-elara" src="/assets/characters/elara-outro.png" alt="Doktorka Elara se vrací z časového portálu"><div class="rescue-caption"><strong>ELARA JE ZPÁTKY</strong><span>ČASOVÉ VRSTVY STABILIZOVÁNY · MISE SPLNĚNA</span></div><div class="rescue-scanlines"></div></div>`;
+            const scene = puzzlesState.find(puzzle => puzzle.type === 'finale')?.presentation?.completion || {};
+            overlay.setAttribute('aria-label', scene.title || 'Hra dokončena');
+            overlay.innerHTML = `<button class="rescue-skip" onclick="this.closest('.finale-overlay').remove()">ZAVŘÍT</button><div class="rescue-scene"><div class="rescue-portal"></div>${scene.image ? `<img class="completion-figure" src="${escapeHtml(scene.image)}" alt="${escapeHtml(scene.image_alt || '')}">` : ''}<div class="rescue-caption"><strong>${escapeHtml(scene.title || 'HRA DOKONČENA')}</strong><span>${escapeHtml(scene.text || '')}</span></div><div class="rescue-scanlines"></div></div>`;
             playSound('success');
-            if (!soundSettings.muted) {
+            if (!soundSettings.muted && scene.audio && activeGameComponents.voice?.enabled) {
                 if (activeVoiceAudio) activeVoiceAudio.pause();
-                activeVoiceAudio = new Audio('/assets/voices/elara_returned.mp3');
+                activeVoiceAudio = new Audio(scene.audio);
                 activeVoiceAudio.volume = Number(soundSettings.voiceVolume);
                 activeVoiceAudio.play().catch(() => {});
             }
@@ -4880,7 +4852,7 @@
             const panel = document.getElementById('team-sokoban-intercom');
             if (!panel) return;
             const puzzle = puzzlesState.find(item => ['sokoban', 'mine_karel'].includes(item.type) && item.status === 'found' && item.game?.status !== 'complete');
-            const isTeamNavigator = currentLobby?.mode === 'team' && deviceRole !== 'observer' && currentChannel === 'lost' && puzzle;
+            const isTeamNavigator = currentLobby?.mode === 'team' && deviceRole !== 'observer' && activeIntercomChannels.find(channel => channel.id === currentChannel)?.command_adapters?.includes(puzzle?.type) && puzzle;
             panel.classList.toggle('visible', Boolean(isTeamNavigator));
             if (!isTeamNavigator) {
                 panel.innerHTML = '';
@@ -4911,7 +4883,8 @@
                 showNotification('Zařízení sleduje mapu. Ovládání zůstává navigátorovi.', 'info');
             } else if (role === 'navigator') {
                 document.getElementById('intercom-tab-button').click();
-                document.getElementById('channel-lost').click();
+                const recipient = activeIntercomChannels.find(channel => channel.command_adapters?.length);
+                if (recipient) document.getElementById(`channel-${recipient.id}`)?.click();
                 showNotification('Zařízení je navigátor. Minové indicie zůstávají na mapovém terminálu.', 'info');
             }
         }
@@ -4929,7 +4902,7 @@
                 else if (game.exit[0] === row && game.exit[1] === column) { symbol = 'X'; cellClass = 'target'; }
                 else if (Object.hasOwn(clues, key)) { symbol = String(clues[key]); cellClass = 'target'; }
                 const fieldNumber = row * game.columns + column + 1;
-                cells += `<div class="sokoban-cell ${cellClass}" data-position="${fieldNumber}" aria-label="${symbol === 'E' ? 'Elara, ' : ''}řádek ${row + 1}, sloupec ${column + 1}, pole ${fieldNumber}">${symbol}</div>`;
+                cells += `<div class="sokoban-cell ${cellClass}" data-position="${fieldNumber}" aria-label="${symbol === 'E' ? 'Hráč, ' : ''}řádek ${row + 1}, sloupec ${column + 1}, pole ${fieldNumber}">${symbol}</div>`;
             }
             const playerRow = Number(game.player[0]) + 1, playerColumn = Number(game.player[1]) + 1;
             const playerField = Number(game.player[0]) * game.columns + Number(game.player[1]) + 1;
@@ -4938,7 +4911,7 @@
             const levels = (game.active_level_ids || []).map((id, index) => `<div class="line-game-objective ${index < game.completed_levels.length ? 'complete' : (index === game.level_index ? 'active' : '')}"><strong>POLE ${index + 1}</strong><br>${index < game.completed_levels.length ? `+${game.points_per_level} bodů` : (index === game.level_index ? 'AKTIVNÍ' : 'ČEKÁ')}</div>`).join('');
             const playback = pendingKarelAnimation?.puzzleId === puzzle.id ? `<div class="puzzle-actions"><button onclick="startKarelAnimation()">▶ PŘEHRÁT</button><button onclick="pauseKarelAnimation()">Ⅱ POZASTAVIT</button><button onclick="stepKarelAnimation()">KROK</button><button onclick="cancelKarelAnimation()">ZRUŠIT PŘEHRÁVÁNÍ</button></div>` : '';
             const textGrid = (game.text_grid || []).map(line => escapeHtml(line)).join('\n');
-            return `<div class="sokoban-game"><div class="line-game-progress">${levels}</div><div class="sokoban-meta"><strong>${escapeHtml(game.level_label)} · ${game.level_index + 1}/${game.total_levels}</strong><span>KROKY: ${game.moves}</span><span>ZÁSAHY: ${game.strikes}</span><span>RESTARTY: ${game.restarts}</span><strong class="sokoban-timer" data-deadline="${escapeHtml(game.deadline_at)}">ČAS ${formatLineGameTime(game.remaining_seconds)}</strong></div>${navigationBoard}<div class="mine-position-readout" role="status" aria-live="polite">ELARA: R${playerRow} C${playerColumn} · POLE ${playerField}${game.animation_clue !== undefined && game.animation_clue !== null ? ` · SONDA ${game.animation_clue}` : ''}</div>${playback}<details><summary>TEXTOVÉ ZOBRAZENÍ MŘÍŽKY</summary><pre aria-label="Textová mapa minového pole">${textGrid}</pre><p>E = Elara, S = start, X = cíl, ! = aktivovaná anomálie, ? = neprozkoumané pole.</p></details><p>Malé číslo v rohu je pořadové číslo pole. Číslo uprostřed udává počet min v osmi sousedních polích. Každé dokončené pole přidá <strong>+${game.points_per_level} bodů</strong>.</p><button onclick="resetKarel('${escapeHtml(puzzle.id)}')">RESET AKTUÁLNÍHO POLE</button></div>`;
+            return `<div class="sokoban-game"><div class="line-game-progress">${levels}</div><div class="sokoban-meta"><strong>${escapeHtml(game.level_label)} · ${game.level_index + 1}/${game.total_levels}</strong><span>KROKY: ${game.moves}</span><span>ZÁSAHY: ${game.strikes}</span><span>RESTARTY: ${game.restarts}</span><strong class="sokoban-timer" data-deadline="${escapeHtml(game.deadline_at)}">ČAS ${formatLineGameTime(game.remaining_seconds)}</strong></div>${navigationBoard}<div class="mine-position-readout" role="status" aria-live="polite">POZICE: R${playerRow} C${playerColumn} · POLE ${playerField}${game.animation_clue !== undefined && game.animation_clue !== null ? ` · SONDA ${game.animation_clue}` : ''}</div>${playback}<details><summary>TEXTOVÉ ZOBRAZENÍ MŘÍŽKY</summary><pre aria-label="Textová mapa minového pole">${textGrid}</pre><p>E = hráč, S = start, X = cíl, ! = aktivovaná anomálie, ? = neprozkoumané pole.</p></details><p>Malé číslo v rohu je pořadové číslo pole. Číslo uprostřed udává počet min v osmi sousedních polích. Každé dokončené pole přidá <strong>+${game.points_per_level} bodů</strong>.</p><button onclick="resetKarel('${escapeHtml(puzzle.id)}')">RESET AKTUÁLNÍHO POLE</button></div>`;
         }
 
         function renderSoloNavigationBoard(board, puzzleId, sendFunction) {
@@ -5196,7 +5169,7 @@
                     if (walls.has(key)) { cellClass = 'wall'; symbol = '▓'; label = 'stěna'; }
                     else if (boxes.has(key) && targets.has(key)) { cellClass = 'box-on-target'; symbol = '◆'; label = 'článek na cíli'; }
                     else if (boxes.has(key)) { cellClass = 'box'; symbol = '◆'; label = 'energetický článek'; }
-                    else if (key === player) { cellClass = `player${game.animation_command ? ' moving' : ''}`; symbol = 'E'; label = 'Elara'; }
+                    else if (key === player) { cellClass = `player${game.animation_command ? ' moving' : ''}`; symbol = 'E'; label = 'Hráč'; }
                     else if (targets.has(key)) { cellClass = 'target'; symbol = '◎'; label = 'cílové lůžko'; }
                     cells += `<div class="sokoban-cell ${cellClass}" aria-label="${label}, pole ${row + 1}, ${column + 1}">${symbol}</div>`;
                 }
@@ -5375,13 +5348,68 @@
             });
         }
 
+        function applyGameComponents(definition = {}, scenarioId = '') {
+            const components = definition.components || {};
+            const presentation = definition.presentation || {};
+            activeGameComponents = components;
+            activeGamePresentation = presentation;
+            const enabled = name => components[name]?.enabled === true;
+            const tabs = {intercom:['intercom','intercom'],map:['chronomap','map'],puzzles:['puzzles','puzzles'],scanner:['scanner','scanner'],leaderboard:['leaderboard','leaderboard'],world_2d:['chronos3d','chronos3d'],world_3d:['chronos-webgl','chronos-webgl']};
+            for (const [name, [buttonId, panelId]] of Object.entries(tabs)) {
+                document.getElementById(`${buttonId}-tab-button`).hidden = !enabled(name);
+                document.getElementById(`tab-${panelId}`).hidden = !enabled(name);
+            }
+            for (const [name,id] of Object.entries({device_roles:'device-role',voice:'voice-controls',cipher_tools:'cipher-toggle',selfie:'selfie-button'})) document.getElementById(id).hidden = !enabled(name);
+            document.querySelector('.sound-controls').hidden = !enabled('sound');
+            document.body.classList.toggle('no-game-avatars', !enabled('avatars'));
+            if (!enabled('cipher_tools')) toggleCipherPanel(false);
+            const worldFrame = document.querySelector('.chronos-webgl-frame');
+            const worldUrl = enabled('world_3d') ? components.world_3d.url : '';
+            if (worldUrl && worldFrame.getAttribute('src') !== worldUrl) worldFrame.setAttribute('src',worldUrl);
+            if (!worldUrl) worldFrame.removeAttribute('src');
+            const labels = presentation.labels || {};
+            document.getElementById('scenario-introduction').textContent = labels.ready || '';
+            document.getElementById('intercom-heading').textContent = labels.heading || 'ZPRÁVY';
+            document.getElementById('lobby-heading').textContent = labels.lobby || 'VYBERTE HRU';
+            for (const [name,id] of Object.entries({intercom:'intercom-tab-button',map:'chronomap-tab-button'})) {
+                const button = document.getElementById(id);
+                const caption = Array.from(button.childNodes).find(child => child.nodeType === 3);
+                if (caption) caption.nodeValue = `${labels[name] || ({intercom:'ZPRÁVY',map:'MAPA'})[name]} `;
+            }
+            const channels = enabled('intercom') ? (components.intercom.channels || []) : [];
+            if (JSON.stringify(channels) !== JSON.stringify(activeIntercomChannels) || presentedScenarioId !== scenarioId) {
+                const changedGame = presentedScenarioId !== scenarioId;
+                if (changedGame) botAvatars = {};
+                const sidebar = document.getElementById('intercom-channels'), histories = document.getElementById('intercom-histories');
+                const retained = new Map(Array.from(histories.children).map(history => [history.id, history]));
+                sidebar.replaceChildren(); histories.replaceChildren();
+                for (const key of Object.keys(unreadMessages)) delete unreadMessages[key];
+                for (const channel of channels) {
+                    const button = document.createElement('button'); button.id = `channel-${channel.id}`; button.className = 'channel-btn'; button.append(document.createTextNode(`# ${channel.label || channel.id} `));
+                    const badge = document.createElement('span'); badge.id = `unread-${channel.id}`; badge.className = 'unread-badge'; button.append(badge);
+                    button.onclick = () => switchChannel(channel.id, button); sidebar.append(button);
+                    const history = !changedGame && retained.get(`chat-${channel.id}`) || document.createElement('div'); history.id = `chat-${channel.id}`; history.className = 'chat-history'; histories.append(history); unreadMessages[channel.id] = 0;
+                }
+                activeIntercomChannels = channels;
+                if (channels.length) switchChannel(channels.some(channel => channel.id === currentChannel) ? currentChannel : channels[0].id, document.getElementById(`channel-${channels.some(channel => channel.id === currentChannel) ? currentChannel : channels[0].id}`));
+            }
+            const requestedTab = Object.entries(tabs).find(([name, value]) => value[1] === presentation.initial_tab && enabled(name));
+            const firstTab = requestedTab?.[1]?.[1] || Object.entries(tabs).find(([name]) => enabled(name))?.[1]?.[1];
+            if (scenarioId && presentedScenarioId !== scenarioId && firstTab) {
+                const entry = Object.values(tabs).find(([,panel]) => panel === firstTab);
+                if (entry) { const button = document.getElementById(`${entry[0]}-tab-button`); if (!button.hidden) { if (firstTab === 'map' && components.map?.available_from_start) button.disabled = false; if (!button.disabled) openTab(`tab-${firstTab}`,button); } }
+            }
+            presentedScenarioId = scenarioId;
+        }
+
         function renderScenarioProgress(progress) {
             latestScenarioProgress = progress;
-            window.chronosWeb3D?.update(progress);
+            applyGameComponents(progress, progress.scenario_id);
+            if (progress.components?.world_2d?.enabled) window.chronosWeb3D?.update(progress);
             syncChronosPrimaryMode(progress);
             postChronosWebglProgress(progress);
             renderOnlineMapActions();
-            renderWorldMap(progress);
+            if (progress.components?.map?.enabled) renderWorldMap(progress);
             const panel = document.getElementById('scenario-progress');
             if (!demoModeRequested) return;
             panel.classList.add('active');
@@ -5411,7 +5439,12 @@
             const panel = document.getElementById('world-map');
             const legacy = document.getElementById('legacy-hotel-map');
             document.getElementById('map-title').textContent = `[ MAPA: ${progress.title || 'HRA'} ]`;
-            if (!world.mode) { panel.classList.add('hidden'); legacy.classList.remove('hidden'); return; }
+            if (!world.mode) {
+                panel.classList.add('hidden'); legacy.classList.remove('hidden');
+                const layout = progress.presentation?.map_layout || {};
+                legacy.innerHTML = (layout.rows || []).map(row => `<div>${row.map(label => `<div class="map-room">${escapeHtml(label)}</div>`).join('')}</div>`).join('') + `<p>${escapeHtml(layout.description || '')}</p>`;
+                return;
+            }
             legacy.classList.add('hidden'); panel.classList.remove('hidden');
             if (world.mode === 'webgl') {
                 const levels = (world.levels || []).map(level => `<li><strong>${escapeHtml(level.id)} · ${escapeHtml(level.name)}</strong> — ${escapeHtml(level.contents)}</li>`).join('');
@@ -5938,7 +5971,7 @@
         function renderOnlineMapActions() {
             const panel = document.getElementById('online-map-actions');
             if (!panel) return;
-            if (['doom','webgl'].includes(latestScenarioProgress?.world?.mode)) {
+            if (['doom','webgl','geo'].includes(latestScenarioProgress?.world?.mode)) {
                 panel.classList.remove('active');
                 panel.innerHTML = '';
                 return;
@@ -6099,6 +6132,7 @@
         }
 
         function openChronosGadget(kind, deviceContext = '') {
+            if (!activeGameComponents[kind === 'cipher' ? 'cipher_tools' : kind]?.enabled) return;
             const panels = {intercom:'tab-intercom', puzzles:'tab-puzzles', map:'tab-map'};
             if (!document.body.classList.contains('chronos-primary-mode')) {
                 if (kind === 'cipher') { toggleCipherPanel(true); return; }
@@ -6156,6 +6190,7 @@
         }
 
         function openTab(tabId, btnElement) {
+            if (btnElement?.hidden || document.getElementById(tabId)?.hidden) return;
             if (tabId === 'tab-chronos-webgl' && latestScenarioProgress?.world?.mode === 'webgl') {
                 enterChronosPrimaryMode(true);
                 return;
@@ -6201,6 +6236,7 @@
         });
         
         function switchChannel(channelId, btnElement) {
+            if (!document.getElementById('chat-' + channelId) || !btnElement) return;
             currentChannel = channelId;
             document.querySelectorAll('.chat-history').forEach(chat => chat.classList.remove('active-chat'));
             document.querySelectorAll('.channel-btn').forEach(btn => btn.classList.remove('active'));
@@ -6307,7 +6343,7 @@
                 const checkpointId = String(event.data.checkpoint_id || '');
                 const node = latestScenarioProgress?.nodes?.find(item => item.id === checkpointId);
                 if (!node || !['available','active'].includes(node.status)) {
-                    showNotification('Tato časová kotva zatím není dostupná.', 'error');
+                    showNotification('Toto stanoviště zatím není dostupná.', 'error');
                     return;
                 }
                 const catalogItem = runtimeCheckpoints.find(item => item.id === checkpointId);
@@ -6335,7 +6371,7 @@
             if (!['chronos.webgl.exit','chronos.webgl.complete'].includes(type)) return;
             if (document.body.classList.contains('chronos-primary-mode')) openChronosGadget('intercom');
             else document.getElementById('intercom-tab-button')?.click();
-            if (type === 'chronos.webgl.complete') showNotification('Výzkumný areál CHRONOS dokončen.', 'success');
+            if (type === 'chronos.webgl.complete') showNotification('Prostor dokončen.', 'success');
         });
     </script>
     <script src="chronos3d.js"></script>

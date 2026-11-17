@@ -125,3 +125,16 @@ bod lze zvýraznit přepínačem stanoviště. OSM podklad vyžaduje síť.
 Aktuální ladění probíhá v hlavním klientu na `/?game=podhura`, v režimu GEO.
 Lokální engine je vypnutý. Mapa nabízí u stanovišť tlačítko **TEST: ODESLAT POLOHU**;
 pro odemčení odešlete polohu dvakrát s odstupem 3 až 15 sekund.
+
+## Datové komponenty Podhůry
+
+Podhůra nyní definuje `variables.components` a `variables.presentation`.
+Zapnuté jsou mapa, hádanky, zprávy, výsledky a zvuk; skener, oba 3D pohledy,
+hlasové zprávy, avatary, selfie a role zařízení jsou vypnuté. Interkom má jen
+adresáty „hra“ a „podpora“, definované v těchto datech. Lze vypnout celou komponentu
+nastavením `components.intercom.enabled: false`, aniž by se měnila pravidla úloh.
+Úlohy a získané díly zůstávají přístupné i po vyřešení; mapa je první zobrazená
+komponenta. Verze Podhůry s tímto oddělením je `0.3.0` a dál používá online engine.
+
+Při kontrolách je potřeba používat `./run.sh test backend`, který běží s odděleným
+`ESCAPEBOT_DATA_DIR` v dočasné složce. Integrace nesmí zapisovat do rozehraných relací.

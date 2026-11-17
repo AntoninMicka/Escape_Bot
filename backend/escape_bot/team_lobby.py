@@ -40,7 +40,7 @@ class Lobby:
     max_players: int = 0
     applied_score_adjustment: int = 0
     lobby_type: str = "on_site_qr"
-    scenario_id: str = "hotel_kraskov"
+    scenario_id: str = ""
     leave_receipts: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     @property
@@ -168,7 +168,7 @@ class LobbyRegistry:
         self.by_join_code: dict[str, str] = {}
 
     def create(self, client_id: str, mode: str, name: str = "", team_name: str = "",
-               lobby_type: str = "on_site_qr", scenario_id: str = "hotel_kraskov") -> Lobby:
+               lobby_type: str = "on_site_qr", scenario_id: str = "") -> Lobby:
         if mode not in {"solo", "team"}:
             raise ValueError("Neznámý herní režim.")
         if lobby_type not in {"online_doom", "on_site_qr", "geo"}:
@@ -258,7 +258,7 @@ class LobbyRegistry:
                 max_players=int(item.get("max_players", 0)),
                 applied_score_adjustment=int(item.get("applied_score_adjustment", 0)),
                 lobby_type=str(item.get("lobby_type", "on_site_qr")),
-                scenario_id=str(item.get("scenario_id", "hotel_kraskov")),
+                scenario_id=str(item.get("scenario_id", "")),
                 leave_receipts=dict(item.get("leave_receipts", {})),
             )
             self.by_session[lobby.session_id] = lobby

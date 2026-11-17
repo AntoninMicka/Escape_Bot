@@ -1,54 +1,10 @@
 (() => {
     'use strict';
 
-    const FLOOR_NAMES = {'-1':'PODZEMÍ · LABORATOŘE', '0':'PŘÍZEMÍ · VEŘEJNÝ AREÁL', '1':'1. PATRO · UBIKACE'};
-    const CHECKPOINTS = [
-        ['reception_archive', 'Recepční archiv', 0, 17, 0, '4ec67b900c4a491ba180c8a48d5309f2'],
-        ['staircase_signal', 'Schodišťový chronosignál', 0, -5, 1, '74c67eaf38ef4b72b22f5c971b7bb7bd'],
-        ['courtyard_minefield', 'Nestabilní sportoviště', 18, 11, 0, '6b0f716a2a264cc783d182b93f99a531'],
-        ['bowling_diagnostics', 'Binární diagnostika', -23, -7, 0, 'a9dc930b787a4be6a5344e524d56073b'],
-        ['timeline_calibration', 'Kalibrace u bowlingu', -17, -15, 0, '9c6fa028b7614a669c9c43def9df1ba8'],
-        ['terrace_echo', 'Chronální ozvěna terasy', 25, 16, 0, '8fd7cd0a5c844702bc384665e864d335'],
-        ['courtyard_alignment', 'Zarovnání uzlů', 15, -6, 0, 'cb2ee52d5ae74fa6b68f94f59db75d63'],
-        ['sports_archive', 'Archiv sportovního areálu', 25, -8, 0, 'de724be50829411287a0536095cc9148'],
-        ['sports_cipher', 'Sportovní šifrovací kotva', 17, -17, 0, 'fbc646e76f0247d69589de21ea645f95'],
-        ['future_archive', 'Archiv budoucnosti', -14, -11, -1, '4dc33e89b217a3a439dbb96e31c59ea4'],
-        ['time_machine_console', 'Finální konzole', 14, -11, -1, 'b9ae752e80e5d4d85965e805bbc4b62f'],
-    ].map(([id, name, x, y, floor, token]) => ({id, name, x, y, floor, token}));
-
-    const ROOMS = [
-        {floor:0,name:'RECEPCE', x1:-11,y1:8,x2:11,y2:23,color:'#87959c'},
-        {floor:0,name:'BOWLING', x1:-33,y1:-20,x2:-10,y2:5,color:'#765c4b'},
-        {floor:0,name:'SPORTOVNÍ AREÁL', x1:10,y1:-21,x2:33,y2:8,color:'#416d4d'},
-        {floor:0,name:'TERASA', x1:12,y1:9,x2:33,y2:23,color:'#6d7652'},
-        {floor:0,name:'CENTRÁLNÍ HALA', x1:-9,y1:-20,x2:9,y2:7,color:'#54636a'},
-        {floor:-1,name:'BIOLOGICKÁ LABORATOŘ', x1:-23,y1:-18,x2:-5,y2:8,color:'#507c78'},
-        {floor:-1,name:'CHRONÁLNÍ LABORATOŘ', x1:5,y1:-18,x2:23,y2:8,color:'#527b91'},
-        {floor:-1,name:'PODZEMNÍ KORIDOR', x1:-23,y1:9,x2:23,y2:18,color:'#46575d'},
-        {floor:1,name:'UBIKACE A', x1:-23,y1:-17,x2:-5,y2:15,color:'#8c765e'},
-        {floor:1,name:'UBIKACE B', x1:5,y1:-17,x2:23,y2:15,color:'#806b59'},
-        {floor:1,name:'SPOLEČENSKÁ HALA', x1:-4,y1:-17,x2:4,y2:15,color:'#62696b'},
-    ];
-    const WALLS = [];
-    const addWall = (x1, y1, x2, y2, zone, color) => WALLS.push({x1,y1,x2,y2,zone,color});
-    const wall=(floor,x1,y1,x2,y2,zone,color)=>{addWall(x1,y1,x2,y2,zone,color);WALLS[WALLS.length-1].floor=floor};
-    const shell=(floor,x1,y1,x2,y2,color)=>{wall(floor,x1,y1,x2,y1,'PLÁŠŤ',color);wall(floor,x2,y1,x2,y2,'PLÁŠŤ',color);wall(floor,x2,y2,x1,y2,'PLÁŠŤ',color);wall(floor,x1,y2,x1,y1,'PLÁŠŤ',color)};
-    shell(0,-34,-22,34,24,'#65747b');
-    wall(0,-10,-22,-10,-3,'BOWLING','#91735d'); wall(0,-10,3,-10,24,'RECEPCE','#91735d');
-    wall(0,10,-22,10,-3,'SPORT','#56885d'); wall(0,10,3,10,24,'TERASA','#56885d');
-    wall(0,-10,7,-3,7,'RECEPCE','#9ca7aa'); wall(0,3,7,10,7,'RECEPCE','#9ca7aa');
-    shell(-1,-24,-19,24,19,'#547079'); wall(-1,-5,-19,-5,7,'LAB A','#60918b'); wall(-1,-5,11,-5,19,'LAB A','#60918b'); wall(-1,5,-19,5,7,'LAB B','#608ca0'); wall(-1,5,11,5,19,'LAB B','#608ca0');
-    shell(1,-24,-18,24,16,'#796b61'); wall(1,-5,-18,-5,-4,'UBIKACE A','#917960'); wall(1,-5,2,-5,16,'UBIKACE A','#917960'); wall(1,5,-18,5,-4,'UBIKACE B','#917960'); wall(1,5,2,5,16,'UBIKACE B','#917960');
-
-    const PORTALS = [
-        {floor:0,x:0,y:1,to:1,toX:0,toY:1,label:'SCHODIŠTĚ NA UBIKACE'},
-        {floor:1,x:0,y:1,to:0,toX:0,toY:1,label:'SCHODIŠTĚ DO PŘÍZEMÍ'},
-        {floor:0,x:0,y:-8,to:-1,toX:0,toY:13,label:'VÝTAH DO LABORATOŘÍ'},
-        {floor:-1,x:0,y:13,to:0,toX:0,toY:-8,label:'VÝTAH DO PŘÍZEMÍ'},
-    ];
-
+    let FLOOR_NAMES = {}, CHECKPOINTS = [], ROOMS = [], WALLS = [], PORTALS = [];
+    let worldId = '', spawn = {x:0,y:0,floor:0,heading:0};
     let canvas, context, progress = null, active = false, future = false;
-    let player = {x:0, y:19, floor:0, heading:-Math.PI/2};
+    let player = {...spawn};
     let held = new Set(), frame = null, previousTime = 0, messageUntil = 0;
 
     const statusMap = () => Object.fromEntries((progress?.nodes || []).map(node => [node.id, node.status]));
@@ -210,17 +166,27 @@
         if(!progress){if(message)message.textContent='Nejprve založte nebo obnovte herní relaci.';return}
         if(!target||target.floor!==player.floor||localDistance(target)>2.8){if(message)message.textContent='V dosahu není aktivní časová kotva.';messageUntil=performance.now()+1800;startLoop();return}
         if(typeof ws==='undefined'||!ws||ws.readyState!==WebSocket.OPEN){if(message)message.textContent='Backend není připojen.';return}
-        sendQrDetection(`escapebot://checkpoint/${target.token}`);
+        const activation = (progress.nodes || []).find(node => node.id === target.id)?.activation_value;
+        if (activation) sendQrDetection(activation);
         if(message)message.textContent=`Aktivuji: ${target.name}. Otevřete ARCHIV HÁDANEK.`;
         messageUntil=performance.now()+2600;startLoop();
     }
 
     function toggleLayer() {future=!future;const node=document.getElementById('chronos3d-layer');if(node)node.textContent=`VRSTVA ${future?'BUDOUCNOST':'PŘÍTOMNOST'}`;draw()}
-    function resetPlayer(){player={x:0,y:19,floor:0,heading:-Math.PI/2};const node=document.getElementById('chronos3d-message');if(node)node.textContent='Pozice obnovena na recepci v přízemí.';draw()}
+    function resetPlayer(){player={...spawn};const node=document.getElementById('chronos3d-message');if(node)node.textContent='Pozice obnovena na výchozím místě.';draw()}
     function hexRgb(hex){const value=parseInt(hex.slice(1),16);return[(value>>16)&255,(value>>8)&255,value&255]}
 
     window.chronosWeb3D = {
-        update(value) { progress=value; initialize(); const message=document.getElementById('chronos3d-message');if(message)message.textContent='Synchronizováno s týmovou relací.';draw(); },
+        update(value) {
+            progress=value;
+            const data=value?.spatial_fallback;
+            if (!data) { active=false; return; }
+            const directory=document.querySelector('.chronos3d-directory');
+            if (directory) { directory.replaceChildren(...Object.entries(data.floor_names || {}).map(([floor,label]) => {const item=document.createElement('span');item.textContent=`${floor} · ${label}`;return item;})); }
+            FLOOR_NAMES=data.floor_names || {}; CHECKPOINTS=data.checkpoints || []; ROOMS=data.rooms || []; WALLS=data.walls || []; PORTALS=data.portals || [];
+            spawn=data.spawn || {x:0,y:0,floor:0,heading:0};
+            if (worldId!==value.scenario_id) { worldId=value.scenario_id; player={...spawn}; }
+            initialize(); const message=document.getElementById('chronos3d-message');if(message)message.textContent='Synchronizováno s týmovou relací.';draw(); },
         activate() { initialize(); active=true; canvas?.focus({preventScroll:true});startLoop(); },
     };
     window.addEventListener('DOMContentLoaded', initialize);

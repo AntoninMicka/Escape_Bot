@@ -17,6 +17,9 @@ function command(type, payload) {
 function render() {
     const view = checkpointView(scenario, state), cards = [], fragments = [];
     $('title').textContent = scenario.title;
+    $('tasks').hidden = scenario.components?.puzzles?.enabled !== true;
+    $('fragment-section').hidden = scenario.components?.puzzles?.enabled !== true;
+    $('intercom').hidden = scenario.components?.intercom?.enabled !== true;
     $('tools').hidden = false;
     $('gps').hidden = !Object.values(scenario.checkpoints).some(point => point.activation === 'position') || state.flags.game_completed;
     if (state.flags.game_completed) stop();
@@ -44,7 +47,7 @@ function render() {
 function showMap() {
     const world = scenario.world || {};
     const points = (world.checkpoints || []).filter(point => Number.isFinite(point.lat) && Number.isFinite(point.lon));
-    $('map').hidden = !points.length;
+    $('map').hidden = scenario.components?.map?.enabled !== true || !points.length;
     if (!points.length) return;
     const bounds = world.bounds || {west:Math.min(...points.map(point=>point.lon))-.002,east:Math.max(...points.map(point=>point.lon))+.002,south:Math.min(...points.map(point=>point.lat))-.002,north:Math.max(...points.map(point=>point.lat))+.002};
     $('map-point').replaceChildren(...points.map(point => { const option = node('option', point.name || point.node_id); option.value = point.node_id; return option; }));
@@ -68,6 +71,8 @@ async function openScenario(document, savedState) {
     state = restoreCheckpointState(scenario, saved);
     state.geo_presence = {}; state.last_position_timestamp = 0;
     $('simulation').hidden = !scenario.testing?.allow_position_simulation;
+    $('recipient').replaceChildren(...(scenario.components?.intercom?.channels || []).map(channel => { const option = node('option', channel.label); option.value = channel.id; return option; }));
+    $('messages').replaceChildren();
     $('simulation-point').replaceChildren(...(scenario.world.checkpoints || []).map(point => {
         const option = node('option', `${point.name || point.node_id} (${point.lat}, ${point.lon})`);
         option.value = point.node_id; return option;
@@ -114,6 +119,16 @@ $('simulate-position').onclick = () => {
     if (!point) return;
     const messages = command('geo.position', {lat: point.lat, lon: point.lon, accuracy: 5, timestamp: Date.now()});
     $('simulation-result').textContent = messages.find(message => message.type === 'geo.result')?.payload.reason || 'Testovací stanoviště odemčeno.';
+};
+$('message-form').onsubmit = event => {
+    event.preventDefault();
+    const text = $('message-text').value.trim(); if (!text || !scenario.components?.intercom?.enabled) return;
+    const channel = $('recipient').value;
+    $('messages').append(node('p', `Ty: ${text}`));
+    for (const response of command('player.message', {channel,text})) {
+        if (response.type === 'bot.message') $('messages').append(node('p', `${scenario.components.intercom.channels.find(item => item.id === response.payload.channel)?.sender || ''}: ${response.payload.text || ''}`));
+    }
+    $('message-text').value = '';
 };
 $('backup').onclick = () => { const url = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: 'application/json' })); const link = node('a', ''); link.href = url; link.download = `${scenario.id}-postup.json`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
 $('restore').onchange = async event => {

@@ -158,6 +158,59 @@
     },
     "checkpoints.final_console.token": {
       "type": "string"
+    },
+    "components.intercom.enabled": {
+      "type": "boolean"
+    },
+    "components.map.enabled": {
+      "type": "boolean"
+    },
+    "components.puzzles.enabled": {
+      "type": "boolean"
+    },
+    "components.scanner.enabled": {
+      "type": "boolean"
+    },
+    "components.leaderboard.enabled": {
+      "type": "boolean"
+    },
+    "components.world_2d.enabled": {
+      "type": "boolean"
+    },
+    "components.world_3d.enabled": {
+      "type": "boolean"
+    },
+    "components.device_roles.enabled": {
+      "type": "boolean"
+    },
+    "components.voice.enabled": {
+      "type": "boolean"
+    },
+    "components.sound.enabled": {
+      "type": "boolean"
+    },
+    "components.avatars.enabled": {
+      "type": "boolean"
+    },
+    "components.cipher_tools.enabled": {
+      "type": "boolean"
+    },
+    "components.selfie.enabled": {
+      "type": "boolean"
+    },
+    "components.visual_effects.enabled": {
+      "type": "boolean"
+    },
+    "components.intercom.channels": {
+      "type": "array"
+    },
+    "components.world_3d.url": {
+      "type": "string",
+      "required": false
+    },
+    "components.map.available_from_start": {
+      "type": "boolean",
+      "required": false
     }
   },
   "node_contracts": {
@@ -1501,6 +1554,28 @@
           "text": "Jsem na druhé straně. Trasa je stabilní a přístup k dalšímu hotelovému uzlu se otevřel.",
           "mood": "relieved",
           "channel": "lost"
+        },
+        "feedback": {
+          "channel": "lost",
+          "messages": {
+            "command_ack": "Rozumím sekvenci: {understood}. Provádím.",
+            "hit_mine": "Pozor! Narazila jsem na nestabilní pole a nouzový systém mě vrátil na začátek.",
+            "blocked": "Tudy cesta nevede. Poslední povel by mě vyvedl mimo stabilní oblast.",
+            "clue_clear": "Okolí je čisté, sonda nehlásí žádnou anomálii.",
+            "clue_revisited": "Toto pole už znám. Sonda stále hlásí {clue} okolních anomálií.",
+            "clue_high": "Silné rušení. V osmi okolních polích jsou {clue} anomálie.",
+            "clue_near": "Sonda hlásí {clue} okolní anomálie. Postupuji opatrně.",
+            "speaker_warning": "Počkejte! Teď na mě mluví někdo jiný než před chvílí. V téhle tmě se podle překřikujících hlasů opravdu orientovat nedá — domluvte si jednoho navigátora!",
+            "summary_blocked": "Provedla jsem {executed} z {requested} kroků. Další pohyb blokuje stěna nebo energetický článek.",
+            "summary_success": "Sekvence potvrzena: {executed} kroků, přesunuté články: {pushes}.",
+            "level_complete": " Úroveň je stabilní; přepínám na další servisní sektor.",
+            "undo": "Vrátila jsem poslední krok.",
+            "undo_empty": "Nemám žádný krok, ke kterému se mohu vrátit.",
+            "reset": "Vracíme se k poslední stabilní časové kotvě. Mřížka je znovu v počáteční poloze."
+          },
+          "voices": {
+            "hit_mine": "elara_anomaly_hit"
+          }
         }
       },
       "temporal_triad": {
@@ -1623,6 +1698,28 @@
           "text": "Článek se v této poloze nepohne. Potřebuji se k němu dostat z jiné strany.",
           "mood": "error",
           "channel": "lost"
+        },
+        "feedback": {
+          "channel": "lost",
+          "messages": {
+            "command_ack": "Rozumím sekvenci: {understood}. Provádím.",
+            "hit_mine": "Pozor! Narazila jsem na nestabilní pole a nouzový systém mě vrátil na začátek.",
+            "blocked": "Tudy cesta nevede. Poslední povel by mě vyvedl mimo stabilní oblast.",
+            "clue_clear": "Okolí je čisté, sonda nehlásí žádnou anomálii.",
+            "clue_revisited": "Toto pole už znám. Sonda stále hlásí {clue} okolních anomálií.",
+            "clue_high": "Silné rušení. V osmi okolních polích jsou {clue} anomálie.",
+            "clue_near": "Sonda hlásí {clue} okolní anomálie. Postupuji opatrně.",
+            "speaker_warning": "Počkejte! Teď na mě mluví někdo jiný než před chvílí. V téhle tmě se podle překřikujících hlasů opravdu orientovat nedá — domluvte si jednoho navigátora!",
+            "summary_blocked": "Provedla jsem {executed} z {requested} kroků. Další pohyb blokuje stěna nebo energetický článek.",
+            "summary_success": "Sekvence potvrzena: {executed} kroků, přesunuté články: {pushes}.",
+            "level_complete": " Úroveň je stabilní; přepínám na další servisní sektor.",
+            "undo": "Vrátila jsem poslední krok.",
+            "undo_empty": "Nemám žádný krok, ke kterému se mohu vrátit.",
+            "reset": "Vracíme se k poslední stabilní časové kotvě. Mřížka je znovu v počáteční poloze."
+          },
+          "voices": {
+            "hit_mine": "elara_anomaly_hit"
+          }
         }
       },
       "sports_pigpen": {
@@ -1901,7 +1998,25 @@
             "voice_id": "elara_returned",
             "audio_url": "/assets/voices/elara_returned.mp3"
           }
-        ]
+        ],
+        "presentation": {
+          "title": "NÁVRATOVÝ VEKTOR",
+          "launch_label": "SPUSTIT STROJ ČASU",
+          "solved_label": "ELARA ZACHRÁNĚNA · ČASOVÁ OSA STABILNÍ",
+          "module_image": "/assets/puzzles/time-machine-jigsaw.png",
+          "module_image_positions": {
+            "STABILIZÁTOR": "0%",
+            "MOTOR": "50%",
+            "KOTVA": "100%"
+          },
+          "completion": {
+            "title": "ELARA JE ZPÁTKY",
+            "text": "ČASOVÉ VRSTVY STABILIZOVÁNY · MISE SPLNĚNA",
+            "image": "/assets/characters/elara-outro.png",
+            "image_alt": "Doktorka Elara se vrací z časového portálu",
+            "audio": "/assets/voices/elara_returned.mp3"
+          }
+        }
       }
     },
     "checkpoints": {
@@ -2238,6 +2353,18 @@
             "chronomap_unlocked": true
           }
         }
+      },
+      "restore_phase_aliases": {
+        "lost_connected": "navigating",
+        "connection_lost": "navigating"
+      },
+      "restore_flags_by_phase": {
+        "navigating": {
+          "chronomap_unlocked": true
+        },
+        "portal_open": {
+          "chronomap_unlocked": true
+        }
       }
     },
     "puzzle_components": {
@@ -2274,6 +2401,527 @@
       "finale": {
         "adapter": "finale"
       }
-    }
+    },
+    "presentation": {
+      "initial_tab": "intercom",
+      "labels": {
+        "intercom": "INTERKOM",
+        "map": "CHRONOMAPA",
+        "heading": "INTERKOM — SEKTOR 4",
+        "lobby": "CHRONOTERMINÁL: NOVÁ MISE"
+      },
+      "show_solved": false,
+      "onboarding": false,
+      "map_layout": {
+        "rows": [
+          [
+            "Pokoj 101",
+            "Pokoj 102",
+            "Pokoj 103"
+          ],
+          [
+            "Východní chodba"
+          ],
+          [
+            "Sklad",
+            "Pokoj 104",
+            "Schodiště"
+          ]
+        ],
+        "description": "Cíl mise: aktivujte časové kotvy a získejte tři součásti stroje času. Neověřené oblasti mapy budou doplněny po průzkumu hotelu."
+      }
+    },
+    "components": {
+      "$var": "components"
+    },
+    "spatial_fallback": {
+      "floor_names": {
+        "0": "PŘÍZEMÍ · VEŘEJNÝ AREÁL",
+        "1": "1. PATRO · UBIKACE",
+        "-1": "PODZEMÍ · LABORATOŘE"
+      },
+      "checkpoints": [
+        {
+          "id": "${checkpoints.public_archive.id}",
+          "name": "${checkpoints.public_archive.name}",
+          "x": 0,
+          "y": 17,
+          "floor": 0
+        },
+        {
+          "id": "${checkpoints.signal_transition.id}",
+          "name": "${checkpoints.signal_transition.name}",
+          "x": 0,
+          "y": -5,
+          "floor": 1
+        },
+        {
+          "id": "${checkpoints.hazard_navigation.id}",
+          "name": "${checkpoints.hazard_navigation.name}",
+          "x": 18,
+          "y": 11,
+          "floor": 0
+        },
+        {
+          "id": "${checkpoints.machine_part_one.id}",
+          "name": "${checkpoints.machine_part_one.name}",
+          "x": -23,
+          "y": -7,
+          "floor": 0
+        },
+        {
+          "id": "${checkpoints.timeline_calibration.id}",
+          "name": "${checkpoints.timeline_calibration.name}",
+          "x": -17,
+          "y": -15,
+          "floor": 0
+        },
+        {
+          "id": "${checkpoints.machine_part_two.id}",
+          "name": "${checkpoints.machine_part_two.name}",
+          "x": 25,
+          "y": 16,
+          "floor": 0
+        },
+        {
+          "id": "${checkpoints.alignment_game.id}",
+          "name": "${checkpoints.alignment_game.name}",
+          "x": 15,
+          "y": -6,
+          "floor": 0
+        },
+        {
+          "id": "${checkpoints.spatial_archive.id}",
+          "name": "${checkpoints.spatial_archive.name}",
+          "x": 25,
+          "y": -8,
+          "floor": 0
+        },
+        {
+          "id": "${checkpoints.machine_part_three.id}",
+          "name": "${checkpoints.machine_part_three.name}",
+          "x": 17,
+          "y": -17,
+          "floor": 0
+        },
+        {
+          "id": "${checkpoints.return_archive.id}",
+          "name": "${checkpoints.return_archive.name}",
+          "x": -14,
+          "y": -11,
+          "floor": -1
+        },
+        {
+          "id": "${checkpoints.final_console.id}",
+          "name": "${checkpoints.final_console.name}",
+          "x": 14,
+          "y": -11,
+          "floor": -1
+        }
+      ],
+      "rooms": [
+        {
+          "floor": 0,
+          "name": "RECEPCE",
+          "x1": -11,
+          "y1": 8,
+          "x2": 11,
+          "y2": 23,
+          "color": "#87959c"
+        },
+        {
+          "floor": 0,
+          "name": "BOWLING",
+          "x1": -33,
+          "y1": -20,
+          "x2": -10,
+          "y2": 5,
+          "color": "#765c4b"
+        },
+        {
+          "floor": 0,
+          "name": "SPORTOVNÍ AREÁL",
+          "x1": 10,
+          "y1": -21,
+          "x2": 33,
+          "y2": 8,
+          "color": "#416d4d"
+        },
+        {
+          "floor": 0,
+          "name": "TERASA",
+          "x1": 12,
+          "y1": 9,
+          "x2": 33,
+          "y2": 23,
+          "color": "#6d7652"
+        },
+        {
+          "floor": 0,
+          "name": "CENTRÁLNÍ HALA",
+          "x1": -9,
+          "y1": -20,
+          "x2": 9,
+          "y2": 7,
+          "color": "#54636a"
+        },
+        {
+          "floor": -1,
+          "name": "BIOLOGICKÁ LABORATOŘ",
+          "x1": -23,
+          "y1": -18,
+          "x2": -5,
+          "y2": 8,
+          "color": "#507c78"
+        },
+        {
+          "floor": -1,
+          "name": "CHRONÁLNÍ LABORATOŘ",
+          "x1": 5,
+          "y1": -18,
+          "x2": 23,
+          "y2": 8,
+          "color": "#527b91"
+        },
+        {
+          "floor": -1,
+          "name": "PODZEMNÍ KORIDOR",
+          "x1": -23,
+          "y1": 9,
+          "x2": 23,
+          "y2": 18,
+          "color": "#46575d"
+        },
+        {
+          "floor": 1,
+          "name": "UBIKACE A",
+          "x1": -23,
+          "y1": -17,
+          "x2": -5,
+          "y2": 15,
+          "color": "#8c765e"
+        },
+        {
+          "floor": 1,
+          "name": "UBIKACE B",
+          "x1": 5,
+          "y1": -17,
+          "x2": 23,
+          "y2": 15,
+          "color": "#806b59"
+        },
+        {
+          "floor": 1,
+          "name": "SPOLEČENSKÁ HALA",
+          "x1": -4,
+          "y1": -17,
+          "x2": 4,
+          "y2": 15,
+          "color": "#62696b"
+        }
+      ],
+      "walls": [
+        {
+          "x1": -34,
+          "y1": -22,
+          "x2": 34,
+          "y2": -22,
+          "zone": "PLÁŠŤ",
+          "color": "#65747b",
+          "floor": 0
+        },
+        {
+          "x1": 34,
+          "y1": -22,
+          "x2": 34,
+          "y2": 24,
+          "zone": "PLÁŠŤ",
+          "color": "#65747b",
+          "floor": 0
+        },
+        {
+          "x1": 34,
+          "y1": 24,
+          "x2": -34,
+          "y2": 24,
+          "zone": "PLÁŠŤ",
+          "color": "#65747b",
+          "floor": 0
+        },
+        {
+          "x1": -34,
+          "y1": 24,
+          "x2": -34,
+          "y2": -22,
+          "zone": "PLÁŠŤ",
+          "color": "#65747b",
+          "floor": 0
+        },
+        {
+          "x1": -10,
+          "y1": -22,
+          "x2": -10,
+          "y2": -3,
+          "zone": "BOWLING",
+          "color": "#91735d",
+          "floor": 0
+        },
+        {
+          "x1": -10,
+          "y1": 3,
+          "x2": -10,
+          "y2": 24,
+          "zone": "RECEPCE",
+          "color": "#91735d",
+          "floor": 0
+        },
+        {
+          "x1": 10,
+          "y1": -22,
+          "x2": 10,
+          "y2": -3,
+          "zone": "SPORT",
+          "color": "#56885d",
+          "floor": 0
+        },
+        {
+          "x1": 10,
+          "y1": 3,
+          "x2": 10,
+          "y2": 24,
+          "zone": "TERASA",
+          "color": "#56885d",
+          "floor": 0
+        },
+        {
+          "x1": -10,
+          "y1": 7,
+          "x2": -3,
+          "y2": 7,
+          "zone": "RECEPCE",
+          "color": "#9ca7aa",
+          "floor": 0
+        },
+        {
+          "x1": 3,
+          "y1": 7,
+          "x2": 10,
+          "y2": 7,
+          "zone": "RECEPCE",
+          "color": "#9ca7aa",
+          "floor": 0
+        },
+        {
+          "x1": -24,
+          "y1": -19,
+          "x2": 24,
+          "y2": -19,
+          "zone": "PLÁŠŤ",
+          "color": "#547079",
+          "floor": -1
+        },
+        {
+          "x1": 24,
+          "y1": -19,
+          "x2": 24,
+          "y2": 19,
+          "zone": "PLÁŠŤ",
+          "color": "#547079",
+          "floor": -1
+        },
+        {
+          "x1": 24,
+          "y1": 19,
+          "x2": -24,
+          "y2": 19,
+          "zone": "PLÁŠŤ",
+          "color": "#547079",
+          "floor": -1
+        },
+        {
+          "x1": -24,
+          "y1": 19,
+          "x2": -24,
+          "y2": -19,
+          "zone": "PLÁŠŤ",
+          "color": "#547079",
+          "floor": -1
+        },
+        {
+          "x1": -5,
+          "y1": -19,
+          "x2": -5,
+          "y2": 7,
+          "zone": "LAB A",
+          "color": "#60918b",
+          "floor": -1
+        },
+        {
+          "x1": -5,
+          "y1": 11,
+          "x2": -5,
+          "y2": 19,
+          "zone": "LAB A",
+          "color": "#60918b",
+          "floor": -1
+        },
+        {
+          "x1": 5,
+          "y1": -19,
+          "x2": 5,
+          "y2": 7,
+          "zone": "LAB B",
+          "color": "#608ca0",
+          "floor": -1
+        },
+        {
+          "x1": 5,
+          "y1": 11,
+          "x2": 5,
+          "y2": 19,
+          "zone": "LAB B",
+          "color": "#608ca0",
+          "floor": -1
+        },
+        {
+          "x1": -24,
+          "y1": -18,
+          "x2": 24,
+          "y2": -18,
+          "zone": "PLÁŠŤ",
+          "color": "#796b61",
+          "floor": 1
+        },
+        {
+          "x1": 24,
+          "y1": -18,
+          "x2": 24,
+          "y2": 16,
+          "zone": "PLÁŠŤ",
+          "color": "#796b61",
+          "floor": 1
+        },
+        {
+          "x1": 24,
+          "y1": 16,
+          "x2": -24,
+          "y2": 16,
+          "zone": "PLÁŠŤ",
+          "color": "#796b61",
+          "floor": 1
+        },
+        {
+          "x1": -24,
+          "y1": 16,
+          "x2": -24,
+          "y2": -18,
+          "zone": "PLÁŠŤ",
+          "color": "#796b61",
+          "floor": 1
+        },
+        {
+          "x1": -5,
+          "y1": -18,
+          "x2": -5,
+          "y2": -4,
+          "zone": "UBIKACE A",
+          "color": "#917960",
+          "floor": 1
+        },
+        {
+          "x1": -5,
+          "y1": 2,
+          "x2": -5,
+          "y2": 16,
+          "zone": "UBIKACE A",
+          "color": "#917960",
+          "floor": 1
+        },
+        {
+          "x1": 5,
+          "y1": -18,
+          "x2": 5,
+          "y2": -4,
+          "zone": "UBIKACE B",
+          "color": "#917960",
+          "floor": 1
+        },
+        {
+          "x1": 5,
+          "y1": 2,
+          "x2": 5,
+          "y2": 16,
+          "zone": "UBIKACE B",
+          "color": "#917960",
+          "floor": 1
+        }
+      ],
+      "portals": [
+        {
+          "floor": 0,
+          "x": 0,
+          "y": 1,
+          "to": 1,
+          "toX": 0,
+          "toY": 1,
+          "label": "SCHODIŠTĚ NA UBIKACE"
+        },
+        {
+          "floor": 1,
+          "x": 0,
+          "y": 1,
+          "to": 0,
+          "toX": 0,
+          "toY": 1,
+          "label": "SCHODIŠTĚ DO PŘÍZEMÍ"
+        },
+        {
+          "floor": 0,
+          "x": 0,
+          "y": -8,
+          "to": -1,
+          "toX": 0,
+          "toY": 13,
+          "label": "VÝTAH DO LABORATOŘÍ"
+        },
+        {
+          "floor": -1,
+          "x": 0,
+          "y": 13,
+          "to": 0,
+          "toX": 0,
+          "toY": -8,
+          "label": "VÝTAH DO PŘÍZEMÍ"
+        }
+      ],
+      "spawn": {
+        "x": 0,
+        "y": 19,
+        "floor": 0,
+        "heading": -1.5707963267948966
+      }
+    },
+    "assets": [
+      "assets/branding/mensa-cesko-logo.png",
+      "assets/characters/elara-outro.png",
+      "assets/puzzles/elara-clock-gallery.png",
+      "assets/puzzles/bowling-binary-motor-v3.png",
+      "assets/puzzles/terrace-morse-cats-hriste-v2.png",
+      "assets/puzzles/sports-pigpen-hodiny.svg",
+      "assets/puzzles/time-machine-jigsaw.png",
+      "assets/textures/pardubice/facades.json",
+      "assets/textures/pardubice/zelenabrana-facade-v2.png",
+      "assets/textures/pardubice/zelenabrana-tower-east-v1.png",
+      "assets/textures/pardubice/pernstynske-se-frontage-v1.png",
+      "assets/voices/captain_crystal_recovered.mp3",
+      "assets/voices/captain_final_countdown.mp3",
+      "assets/voices/captain_first_contact.mp3",
+      "assets/voices/captain_motor_recovered.mp3",
+      "assets/voices/elara_first_contact.mp3",
+      "assets/voices/elara_return_vector.mp3",
+      "assets/voices/elara_returned.mp3",
+      "assets/voices/elara_stabilizer_recovered.mp3",
+      "assets/voices/elara_temporal_reveal.mp3"
+    ]
   }
 }

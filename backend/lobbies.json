@@ -1,6 +1,6 @@
 [
   {
-    "session_id": "3a30de70830a4ab89cad963768e804ea",
+    "session_id": "1e5fc83e646c418b9107fc6dc62fcb05",
     "mode": "solo",
     "creator_id": "46c4b312-8a98-4aea-abca-527300ba58e5",
     "team_name": "Pokus4",
@@ -10,26 +10,13 @@
       "46c4b312-8a98-4aea-abca-527300ba58e5": {
         "id": "46c4b312-8a98-4aea-abca-527300ba58e5",
         "name": "PC",
-        "joined_at": "2026-11-17T08:49:48.293574+00:00",
-        "left_at": "2026-11-17T08:50:59.553123+00:00"
+        "joined_at": "2026-11-17T09:22:24.963342+00:00"
       }
     },
     "max_players": 1,
-    "applied_score_adjustment": 20,
+    "applied_score_adjustment": 0,
     "lobby_type": "geo",
-    "scenario_id": "pardubice_jury_geo",
-    "leave_receipts": {
-      "46c4b312-8a98-4aea-abca-527300ba58e5:8e5c0385-8921-4cb5-b673-f9dc7e61aebf": {
-        "success": true,
-        "changed": true,
-        "session_id": "3a30de70830a4ab89cad963768e804ea",
-        "player_id": "46c4b312-8a98-4aea-abca-527300ba58e5",
-        "left_at": "2026-11-17T08:50:59.553123+00:00",
-        "remaining_players": 0,
-        "creator_id": "",
-        "creator_transferred": false,
-        "game_ended": true
-      }
-    }
+    "scenario_id": "podhura",
+    "leave_receipts": {}
   }
 ]

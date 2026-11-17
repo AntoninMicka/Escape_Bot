@@ -258,6 +258,99 @@
         "dwell_seconds": 3,
         "allow_qr_fallback": true
       }
+    },
+    "components": {
+      "intercom": {
+        "enabled": true,
+        "channels": [
+          {
+            "id": "general",
+            "label": "sys_log",
+            "sender": "Systém",
+            "role": "system",
+            "avatar_initials": "SYS",
+            "voice": {
+              "rate": 0.9,
+              "pitch": 1.08
+            }
+          },
+          {
+            "id": "captain",
+            "label": "kapitánka",
+            "sender": "Kapitánka",
+            "avatar_initials": "KAP",
+            "voice": {
+              "rate": 0.96,
+              "pitch": 0.92
+            }
+          },
+          {
+            "id": "lost",
+            "label": "ztracená_sig",
+            "sender": "Ztracená",
+            "command_adapters": [
+              "sokoban",
+              "mine_karel"
+            ],
+            "avatar_initials": "ZTR",
+            "voice": {
+              "rate": 0.9,
+              "pitch": 1.08
+            }
+          },
+          {
+            "id": "support",
+            "label": "podpora",
+            "sender": "Game Master",
+            "role": "support",
+            "avatar_initials": "GM",
+            "voice": {
+              "rate": 0.9,
+              "pitch": 1.08
+            }
+          }
+        ]
+      },
+      "map": {
+        "enabled": true
+      },
+      "puzzles": {
+        "enabled": true
+      },
+      "scanner": {
+        "enabled": true
+      },
+      "leaderboard": {
+        "enabled": true
+      },
+      "world_2d": {
+        "enabled": true
+      },
+      "world_3d": {
+        "enabled": true,
+        "url": "chronos-webgl/dist/index.html?world=./worlds/chronos-institute.json"
+      },
+      "device_roles": {
+        "enabled": true
+      },
+      "voice": {
+        "enabled": true
+      },
+      "sound": {
+        "enabled": true
+      },
+      "avatars": {
+        "enabled": true
+      },
+      "cipher_tools": {
+        "enabled": true
+      },
+      "selfie": {
+        "enabled": true
+      },
+      "visual_effects": {
+        "enabled": true
+      }
     }
   }
 }

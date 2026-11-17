@@ -225,6 +225,8 @@ interface RuntimeGame {
   realization_version: string;
   modes: string[];
   lobby_types: string[];
+  presentation?: Record<string, any>;
+  components?: Record<string, any>;
   offline_engine?: "disabled" | "optional" | "required";
 }
 
@@ -271,7 +273,7 @@ function defaultSnapshot(sessionId = ""): SessionSnapshot {
       joinCode: null,
       started: false,
       lobbyType: "on_site_qr",
-      scenarioId: "hotel_kraskov",
+      scenarioId: "",
       eventId: "",
       players: {},
       maxPlayers: 0,
@@ -2160,7 +2162,7 @@ export class GameSession extends DurableObject<Env> {
       puzzle_attempts: objectRecord(state.puzzle_attempts),
       puzzle_telemetry: [],
       recent_messages: this.snapshot.chatHistory.slice(-8),
-      support_chat: this.snapshot.chatHistory.filter((item) => item.channel === "support"),
+      support_chat: this.snapshot.chatHistory.filter((item) => item.channel === supportChannelId(this.snapshot.scenarioProgress)),
       admin_support_joined: false,
       game_metrics: {
         line: playerGameMetrics(lineGames, "line"),
@@ -2674,6 +2676,10 @@ export class GameSession extends DurableObject<Env> {
         this.send(socket, "command.rejected", { reason: "Nejprve spusťte týmovou hru." }, message.request_id, message.operation_id);
         return;
       }
+      if (message.type === "player.message" && !message.operation_id) {
+        const definition = await this.loadScenario(this.snapshot.lobby.scenarioId);
+        if (supportChannelId(definition) === String(message.payload?.channel || "") && supportChannelId(definition)) message.operation_id = crypto.randomUUID();
+      }
       const operationId = String(message.operation_id || "");
       if (!operationId || operationId.length > 128) {
         this.send(socket, "command.rejected", { reason: "Hernímu příkazu chybí platné operation_id." }, message.request_id, operationId || undefined);
@@ -2705,7 +2711,7 @@ export class GameSession extends DurableObject<Env> {
       let teamMessage: ProtocolMessage | null = null;
       if (message.type === "player.message") {
         const text = cleanText(payload.text, 1000);
-        const channel = cleanText(payload.channel || "general", 32);
+        const channel = cleanText(payload.channel || "general", 64);
         if (text) {
           this.snapshot.chatHistory.push({
             role: "player",
@@ -2777,6 +2783,10 @@ export class GameSession extends DurableObject<Env> {
     if (!/^[A-Za-z0-9._:-]{1,128}$/.test(operationId)) {
       return json({ error: "invalid_operation_id" }, 400);
     }
+    const supportScenario = await this.loadScenario(this.snapshot.lobby.scenarioId);
+    const supportChannel = supportChannelId(supportScenario);
+    const supportSender = (objectRecord(objectRecord(supportScenario.components).intercom).channels || []).find((channel: any) => channel.id === supportChannel)?.sender || "Podpora";
+    if (!supportChannel) return json({error:"intercom_support_disabled"},409);
     const receiptKey = `admin-support:${operationId}`;
     const previous = this.snapshot.operationReceipts[receiptKey]?.[0];
     if (previous) {
@@ -2785,7 +2795,7 @@ export class GameSession extends DurableObject<Env> {
         session_id: this.snapshot.sessionId,
         team_name: this.snapshot.lobby.teamName,
         revision: this.snapshot.revision,
-        support_chat: this.snapshot.chatHistory.filter((item) => item.channel === "support"),
+        support_chat: this.snapshot.chatHistory.filter((item) => item.channel === supportChannelId(this.snapshot.scenarioProgress)),
       });
     }
     const text = cleanText(payload.text, 500);
@@ -2793,9 +2803,9 @@ export class GameSession extends DurableObject<Env> {
     const now = new Date().toISOString();
     const message = {
       role: "bot",
-      channel: "support",
+      channel: supportChannel,
       text,
-      sender: "Game Master",
+      sender: supportSender,
       at: now,
     };
     this.snapshot.chatHistory.push(message);
@@ -2812,7 +2822,7 @@ export class GameSession extends DurableObject<Env> {
       session_id: this.snapshot.sessionId,
       team_name: this.snapshot.lobby.teamName,
       revision: this.snapshot.revision,
-      support_chat: this.snapshot.chatHistory.filter((item) => item.channel === "support"),
+      support_chat: this.snapshot.chatHistory.filter((item) => item.channel === supportChannelId(this.snapshot.scenarioProgress)),
     });
   }
 
@@ -4931,3 +4941,8 @@ export default {
     return env.GAME_SESSIONS.getByName(DIRECTORY_OBJECT_NAME).fetch(forwarded);
   },
 } satisfies ExportedHandler<Env>;
+
+function supportChannelId(definition: Record<string, any>): string {
+  const intercom = objectRecord(objectRecord(definition.components).intercom);
+  return intercom.enabled ? String((intercom.channels || []).find((channel: any) => channel.role === "support")?.id || "") : "";
+}

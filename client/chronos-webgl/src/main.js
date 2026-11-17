@@ -2,7 +2,9 @@ import * as pc from 'playcanvas';
 
 (async()=>{
 if(window.parent!==window)document.documentElement.classList.add('embedded');
-const world=await fetch('./worlds/chronos-institute.json',{cache:'no-store'}).then(response=>{
+const worldUrl=new URLSearchParams(location.search).get('world');
+if(!worldUrl)throw new Error('Hře chybí datová definice 3D prostoru.');
+const world=await fetch(worldUrl,{cache:'no-store'}).then(response=>{
   if(!response.ok)throw new Error(`Mapa areálu se nenačetla (${response.status}).`);
   return response.json();
 });
@@ -469,7 +471,7 @@ window.addEventListener('message',event=>{
     updateCheckpointMaterials();
   }
 });
-if(window.parent===window)statusById.reception_archive='available';
+if(window.parent===window)for(const id of world.preview_unlocked_checkpoints||[])statusById[id]='available';
 window.parent?.postMessage({type:'chronos.webgl.ready'},location.origin);
 updateCheckpointMaterials();
 

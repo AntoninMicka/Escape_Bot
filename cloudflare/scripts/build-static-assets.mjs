@@ -1,4 +1,4 @@
-import { offlinePolicy, validateCheckpointScenario } from "../../client/checkpoint-engine.mjs";
+import { offlinePolicy, validateCheckpointScenario, validateGameComponents } from "../../client/checkpoint-engine.mjs";
 import { createHash } from "node:crypto";
 import { Script } from "node:vm";
 import {
@@ -198,6 +198,12 @@ for (const filename of (await readdir(realizationDir)).filter((name) => name.end
   if (!template) throw new Error(`Pro realizaci ${realization.id} chybí šablona.`);
   const compiled = compileScenario(template, realization);
   const modes = Array.isArray(realization.modes) ? realization.modes.map(String) : [];
+  for (const asset of compiled.assets || []) {
+    if (typeof asset !== "string" || !asset.startsWith("assets/") || asset.split("/").includes("..")) throw new Error("Neplatná cesta herního assetu.");
+    await copyFile(join(clientDir, asset), join(outputDir, asset));
+  }
+
+  validateGameComponents(compiled);
   const offlineEngine = offlinePolicy(compiled);
   if (offlineEngine !== "disabled" && compiled.execution?.ruleset !== "checkpoints-v1") throw new Error(`Scénář ${realization.id} nepodporuje lokální engine.`);
   if (compiled.execution?.ruleset === "checkpoints-v1") validateCheckpointScenario(compiled, { playable: compiled.publication_status !== "draft" });
@@ -210,6 +216,8 @@ for (const filename of (await readdir(realizationDir)).filter((name) => name.end
     modes,
     lobby_types: supportedLobbyTypes(modes),
     offline_engine: offlineEngine,
+    presentation: compiled.presentation || {},
+    components: compiled.components || {},
   });
   const scenarioOutput = join(outputDir, "scenarios", `${realization.id}.json`);
   await mkdir(dirname(scenarioOutput), { recursive: true });

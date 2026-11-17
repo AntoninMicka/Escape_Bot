@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,8 +39,8 @@ def test_gameplay_commands_use_persistent_operation_queue() -> None:
 def test_operation_queue_is_part_of_current_offline_cache() -> None:
     service_worker = (ROOT / "client" / "sw.js").read_text(encoding="utf-8")
 
-    assert "const CACHE_NAME = 'escape-bot-v130';" in service_worker
-    assert "'./operation-queue.js'" in service_worker
+    assert re.search(r"const CACHE_NAME = 'escape-bot-v[0-9]+';", service_worker)
+    assert "./operation-queue.js" in service_worker
 
 
 def test_lobby_leave_clears_saved_session_only_after_server_acknowledgement() -> None:

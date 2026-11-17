@@ -9,6 +9,7 @@ export function offlinePolicy(scenario) {
 }
 export function validateCheckpointScenario(scenario, { playable = false } = {}) {
     offlinePolicy(scenario);
+    validateGameComponents(scenario);
     if (scenario.execution?.ruleset !== 'checkpoints-v1') throw Error('Nepodporovaná pravidla lokálního enginu.');
     if (!scenario.id || !scenario.version || !scenario.checkpoints || !scenario.puzzles) throw Error('Scénáři chybí identita, verze nebo uzly.');
     if (!['draft', 'published'].includes(scenario.publication_status ?? 'published')) throw Error('Neplatný stav publikace.');
@@ -26,7 +27,7 @@ export function validateCheckpointScenario(scenario, { playable = false } = {}) 
     for (const [id, checkpoint] of Object.entries(scenario.checkpoints)) {
         visit(id);
         const puzzle = scenario.puzzles[checkpoint.puzzle_id];
-        if (!puzzle || puzzle.checkpoint_id !== id || puzzle.type !== 'answer') throw Error(`Neplatná hádanka stanoviště ${id}.`);
+        if (!puzzle || puzzle.checkpoint_id !== id || (scenario.puzzle_components?.[puzzle.type]?.adapter || puzzle.type) !== 'answer') throw Error(`Neplatná hádanka stanoviště ${id}.`);
         const point = (scenario.world?.checkpoints || []).find(point => point.node_id === id);
         if (!draft || playable) {
             if (puzzle.content_pending || !puzzle.instructions?.trim() || !puzzle.answers?.length || puzzle.answers.some(answer => !normalize(answer))) throw Error(`Stanovišti ${id} chybí zadání nebo řešení.`);
@@ -42,7 +43,7 @@ export function validateCheckpointScenario(scenario, { playable = false } = {}) 
 }
 export function newCheckpointState(scenario, now = Date.now()) {
     validateCheckpointScenario(scenario, { playable: true });
-    const state = { scenario_id: scenario.id, scenario_version: scenario.version, phase: scenario.phase_engine?.initial_phase || 'playing', score: 1000, flags: { chronomap_unlocked: true, operations_started_at: new Date(now).toISOString() }, last_activity_at: new Date(now).toISOString(), event_history: [], checkpoint_states: {}, inventory: [], puzzle_attempts: {}, hints_used: {}, geo_presence: {}, last_position_timestamp: 0 };
+    const state = { scenario_id: scenario.id, scenario_version: scenario.version, phase: scenario.phase_engine?.initial_phase || 'playing', score: 1000, flags: { ...clone(scenario.phase_engine?.initial_flags || {}), operations_started_at: new Date(now).toISOString() }, last_activity_at: new Date(now).toISOString(), event_history: [], checkpoint_states: {}, inventory: [], puzzle_attempts: {}, hints_used: {}, geo_presence: {}, last_position_timestamp: 0 };
     activateAutomatic(scenario, state);
     return state;
 }
@@ -56,7 +57,7 @@ export function checkpointView(scenario, state) {
         ...clone(state),
         puzzles: Object.entries(scenario.puzzles).map(([id, puzzle]) => {
             const status = state.checkpoint_states[puzzle.checkpoint_id]?.status || 'locked';
-            return { id, title: puzzle.title, type: puzzle.type, status, ...(status !== 'locked' ? { instructions: puzzle.instructions } : {}), ...(status === 'solved' ? { fragment: puzzle.fragment || '' } : {}) };
+            return { id, title: puzzle.title, type: puzzle.type, adapter: scenario.puzzle_components?.[puzzle.type]?.adapter || puzzle.type, status, ...(status !== 'locked' ? { instructions: puzzle.instructions } : {}), ...(status === 'solved' ? { fragment: puzzle.fragment || '' } : {}) };
         }),
     };
 }
@@ -69,7 +70,12 @@ export function checkpointCommand(scenario, previous, type, payload = {}, now = 
     const result = (type, payload) => messages.push({ type, payload });
     if (state.flags.game_completed) return { state, messages };
     if (state.flags.administratively_ended) return { state, messages: [{ type: 'command.rejected', payload: { reason: 'Hra je ukončena správcem.' } }] };
-    if (type === 'geo.position') {
+    if (type === 'player.message') {
+        const component = scenario.components?.intercom;
+        const channel = component?.enabled && component.channels.find(channel => channel.id === (payload.channel || 'general'));
+        if (!channel) result('command.rejected', {reason:'Adresát interkomu není v této hře dostupný.'});
+        else if (channel.reply) result('bot.message', {...channel.reply, channel:channel.id});
+    } else if (type === 'geo.position') {
         const { lat, lon, accuracy, timestamp = now } = payload;
         const rules = scenario.world.position_unlock;
         if (![lat, lon, accuracy, timestamp].every(Number.isFinite) || Math.abs(lat) > 90 || Math.abs(lon) > 180 || accuracy < 0 || accuracy > rules.accuracy_required_m || timestamp <= state.last_position_timestamp || timestamp > now + 1000 || now - timestamp > 15000) {
@@ -138,4 +144,22 @@ export function restoreCheckpointState(scenario, saved) {
     if (fresh.flags.game_completed) { fresh.phase = scenario.phase_engine?.completion_phase || 'complete'; fresh.flags.completed_at = saved.flags?.completed_at; }
     activateAutomatic(scenario, fresh);
     return fresh;
+}
+
+export function validateGameComponents(scenario) {
+    const components = scenario.components || {};
+    if (typeof components !== 'object' || Array.isArray(components)) throw Error('Komponenty hry musí být objekt.');
+    for (const [name, component] of Object.entries(components)) {
+        if (!component || typeof component !== 'object' || typeof component.enabled !== 'boolean') throw Error(`Komponenta ${name} musí mít přepínač enabled.`);
+    }
+    const intercom = components.intercom;
+    if (intercom?.enabled) {
+        if (!Array.isArray(intercom.channels) || !intercom.channels.length) throw Error('Zapnutý interkom potřebuje adresáty.');
+        const ids = new Set();
+        for (const channel of intercom.channels) {
+            if (!/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(channel.id) || ids.has(channel.id) || !channel.label || !channel.sender) throw Error('Neplatný nebo duplicitní adresát interkomu.');
+            ids.add(channel.id);
+        }
+    }
+    return scenario;
 }

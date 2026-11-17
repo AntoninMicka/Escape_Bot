@@ -76,3 +76,27 @@ test('cycles, incomplete published games and incompatible restore fail explicitl
     const missing = fixture(); missing.world.checkpoints[0].lat = null; assert.throws(() => newCheckpointState(missing));
     const game = fixture(); assert.throws(() => restoreCheckpointState(game, { scenario_id: 'other', scenario_version: '1' }));
 });
+
+test('intercom recipients and enabled state come entirely from game components', () => {
+    const game = fixture(2);
+    game.components.intercom = {enabled:true,channels:[{id:'dispatcher',label:'Dispečer',sender:'Stanoviště dispečera',reply:{text:'Přijato.'}}]};
+    let state = newCheckpointState(game);
+    const reply = run(game,state,'player.message',{channel:'dispatcher',text:'Test'});
+    assert.equal(reply.messages[0].payload.channel,'dispatcher');
+    assert.equal(reply.messages[0].payload.text,'Přijato.');
+    assert.equal(run(game,state,'player.message',{channel:'captain',text:'Test'}).messages[0].type,'command.rejected');
+    game.components.intercom.enabled = false;
+    assert.equal(run(game,state,'player.message',{channel:'dispatcher',text:'Test'}).messages[0].type,'command.rejected');
+    state=visit(game,state,'riddle_1').state;
+    assert.equal(run(game,state,'puzzle.submit',{puzzle_id:'riddle_1',answer:'reseni riddle_1'}).messages[0].payload.correct,true);
+});
+
+
+test('game component names map to generic adapters without hardcoded puzzle IDs', () => {
+    const game=fixture(1);
+    game.puzzle_components.witness_statement={adapter:'answer'};
+    game.puzzles.riddle_1.type='witness_statement';
+    let state=newCheckpointState(game);
+    state=visit(game,state,'riddle_1').state;
+    assert.equal(run(game,state,'puzzle.submit',{puzzle_id:'riddle_1',answer:'reseni riddle_1'}).messages[0].payload.correct,true);
+});

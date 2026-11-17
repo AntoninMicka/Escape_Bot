@@ -105,7 +105,10 @@ run_backend_tests() {
     require_command python3
     backup_runtime_state
     local status=0
-    env PYTHONPATH="$ROOT_DIR/backend" python3 -m pytest -q "$ROOT_DIR/backend/tests" || status=$?
+    local task_test_state_dir
+    task_test_state_dir=$(mktemp -d "${TMPDIR:-/tmp}/escape-bot-test-state.XXXXXX")
+    env ESCAPEBOT_DATA_DIR="$task_test_state_dir" PYTHONPATH="$ROOT_DIR/backend" python3 -m pytest -q "$ROOT_DIR/backend/tests" || status=$?
+    rm -rf -- "$task_test_state_dir"
     cleanup_runtime_backup
     return "$status"
 }

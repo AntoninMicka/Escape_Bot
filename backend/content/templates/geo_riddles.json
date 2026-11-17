@@ -58,6 +58,59 @@
     },
     "game.introduction": {
       "type": "string"
+    },
+    "presentation": {
+      "type": "object"
+    },
+    "components.intercom.enabled": {
+      "type": "boolean"
+    },
+    "components.map.enabled": {
+      "type": "boolean"
+    },
+    "components.puzzles.enabled": {
+      "type": "boolean"
+    },
+    "components.scanner.enabled": {
+      "type": "boolean"
+    },
+    "components.leaderboard.enabled": {
+      "type": "boolean"
+    },
+    "components.world_2d.enabled": {
+      "type": "boolean"
+    },
+    "components.world_3d.enabled": {
+      "type": "boolean"
+    },
+    "components.device_roles.enabled": {
+      "type": "boolean"
+    },
+    "components.voice.enabled": {
+      "type": "boolean"
+    },
+    "components.sound.enabled": {
+      "type": "boolean"
+    },
+    "components.avatars.enabled": {
+      "type": "boolean"
+    },
+    "components.cipher_tools.enabled": {
+      "type": "boolean"
+    },
+    "components.selfie.enabled": {
+      "type": "boolean"
+    },
+    "components.intercom.channels": {
+      "type": "array"
+    },
+    "components.world_3d.url": {
+      "type": "string",
+      "required": false
+    },
+    "components.map.available_from_start": {
+      "type": "boolean",
+      "required": false
     }
   },
   "node_contracts": {},
@@ -75,7 +128,10 @@
     "phase_engine": {
       "initial_phase": "exploring",
       "completion_phase": "complete",
-      "transitions": {}
+      "transitions": {},
+      "initial_flags": {
+        "map_unlocked": true
+      }
     },
     "phases": {
       "exploring": {
@@ -342,6 +398,12 @@
       "allow_position_simulation": {
         "$var": "settings.allow_position_simulation"
       }
+    },
+    "presentation": {
+      "$var": "presentation"
+    },
+    "components": {
+      "$var": "components"
     }
   }
 }

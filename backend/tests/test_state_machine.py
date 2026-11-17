@@ -52,7 +52,9 @@ class StateMachineCheckpointTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("year", puzzle.get("finale", {}))
         self.assertNotIn("time", puzzle.get("finale", {}))
 
-    async def test_binding_terminal_reuses_player_identity_without_adding_lobby_player(self) -> None:
+    @patch("escape_bot.server.save_sessions")
+    @patch("escape_bot.server.save_lobbies")
+    async def test_binding_terminal_reuses_player_identity_without_adding_lobby_player(self, _save_lobbies, _save_sessions) -> None:
         from escape_bot.server import active_sessions, admin_overview, available_terminal_puzzles, bind_terminal, connection_info, lobby_registry, release_terminal_after_completion, runtime_settings, session_connections, state_message_for, terminal_eligible_team_count
         from escape_bot.team_lobby import Lobby
         terminal_socket = object()

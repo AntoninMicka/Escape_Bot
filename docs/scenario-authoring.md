@@ -173,3 +173,42 @@ nebo `required`. Pravidla a obsah zůstávají ve scénáři. První podporovan�
 `geo_riddles` a realizace `podhura` ukazují šest úloh s volným pořadím; koncept
 čeká na zadání a polohy. Nastavení `checkpoint_order: any` mění validaci lineární
 trasy na validaci grafu závislostí. Podrobnosti jsou v [lokálním enginu](local-engine.md).
+
+## Komponenty a adresáti interkomu jsou data hry
+
+`runtime.components` určuje dostupné komponenty. Nevyjmenovaná komponenta se
+nezapíná automaticky. Stejnou konfiguraci čte online klient i lokální přehrávač.
+
+```json
+"components": {
+  "map": {"enabled": true, "available_from_start": true},
+  "puzzles": {"enabled": true},
+  "intercom": {
+    "enabled": true,
+    "channels": [
+      {"id": "dispatcher", "label": "Dispečer", "sender": "Dispečer"},
+      {"id": "support", "label": "Pořadatel", "sender": "Pořadatel", "role": "support"}
+    ]
+  },
+  "scanner": {"enabled": false},
+  "world_3d": {"enabled": false}
+}
+```
+
+Přepínač `intercom.enabled: false` odstraní celou komponentu včetně ovládání
+adresátů. Odeslání zprávy nepovolenému adresátovi odmítá i engine. Hádanky a
+polohové odemykání fungují nezávisle na interkomu. Názvy a počet adresátů nejsou
+v klientu pevné. Volitelná pole adresáta jsou `avatar_initials`, `voice`, `reply`
+(pro lokální datovou odpověď) a `command_adapters` (např. `sokoban`). Role `support`
+navazuje adresáta na službu pořadatele; jeho ID nemusí být `support`.
+
+Další přepínatelné komponenty jsou `leaderboard`, `world_2d`, `device_roles`,
+`cipher_tools`, `sound`, `voice`, `avatars`, `selfie` a `visual_effects`.
+`presentation` obsahuje názvy částí UI a `initial_tab`. Stará hotelová mapa je
+v `presentation.map_layout`; geometrie 2.5D prostoru je v `spatial_fallback`.
+3D komponenta dostává adresu přehrávače a dat světa v `world_3d.url`.
+
+Herní fáze, jejich přechody, kompatibilní názvy starých fází, konkrétní checkpointy,
+odpovědi, příběhové repliky miniher (`puzzle.feedback`), obrázky, finální scéna
+(`puzzle.presentation`) a herní assety (`assets`) zůstávají ve scénáři. Jména
+adresátů ani konkrétní odpověď se nesmějí odvozovat z ID hry v enginu.

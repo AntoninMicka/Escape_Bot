@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "realization",
   "id": "podhura",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "title": "Podhůra — TEST GPS",
   "template": {
     "id": "geo_riddles",
@@ -15,7 +15,7 @@
     "game": {
       "id": "podhura",
       "title": "Podhůra — TEST GPS",
-      "version": "0.2.3",
+      "version": "0.3.0",
       "introduction": "koukni do mapy a hledej"
     },
     "settings": {
@@ -152,6 +152,74 @@
       "success_message": {
         "text": "Test dokončen: všech šest dílů tvoří kód 123456.",
         "channel": "general"
+      }
+    },
+    "presentation": {
+      "initial_tab": "map",
+      "labels": {
+        "intercom": "ZPRÁVY",
+        "map": "MAPA",
+        "heading": "ZPRÁVY ZE HRY",
+        "lobby": "PODHŮRA",
+        "ready": "koukni do mapy a hledej"
+      },
+      "show_solved": true,
+      "onboarding": false
+    },
+    "components": {
+      "intercom": {
+        "enabled": true,
+        "channels": [
+          {
+            "id": "general",
+            "label": "hra",
+            "sender": "Hra",
+            "role": "system"
+          },
+          {
+            "id": "support",
+            "label": "podpora",
+            "sender": "Pořadatel",
+            "role": "support"
+          }
+        ]
+      },
+      "map": {
+        "enabled": true,
+        "available_from_start": true
+      },
+      "puzzles": {
+        "enabled": true
+      },
+      "scanner": {
+        "enabled": false
+      },
+      "leaderboard": {
+        "enabled": true
+      },
+      "world_2d": {
+        "enabled": false
+      },
+      "world_3d": {
+        "enabled": false
+      },
+      "device_roles": {
+        "enabled": false
+      },
+      "voice": {
+        "enabled": false
+      },
+      "sound": {
+        "enabled": true
+      },
+      "avatars": {
+        "enabled": false
+      },
+      "cipher_tools": {
+        "enabled": false
+      },
+      "selfie": {
+        "enabled": false
       }
     }
   }

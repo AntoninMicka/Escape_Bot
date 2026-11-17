@@ -257,7 +257,7 @@ export function startScenario(
     initial.score += scoreAdjustment;
     return { state: checkpointView(scenario, initial), messages: [{ type: "bot.message", payload: record(record(record(scenario.phases)[initial.phase]).enter_message) }] };
   }
-  const initialPhase = String(record(scenario.phase_engine).initial_phase || "comms_offline");
+  const initialPhase = String(record(scenario.phase_engine).initial_phase || Object.keys(record(scenario.phases))[0] || "playing");
   const unlockedCipherTools = Object.entries(record(scenario.cipher_tools))
     .filter(([, definition]) => Boolean(record(definition).default_unlocked))
     .map(([toolId]) => toolId);
@@ -302,6 +302,15 @@ export function applyScenarioCommand(
   if (record(scenario.execution).ruleset === "checkpoints-v1") {
     const result = checkpointCommand(scenario, currentState, type, payload, Date.parse(now));
     return { ...result, state: checkpointView(scenario, result.state) };
+  }
+  if (type === "player.message") {
+    const intercom = record(record(scenario.components).intercom);
+    if (!intercom.enabled || !(intercom.channels || []).some((channel: any) => channel.id === String(payload.channel || "general"))) {
+      return {state: currentState, messages: [{type:"command.rejected",payload:{reason:"Adresát interkomu není v této hře dostupný."}}]};
+    }
+  }
+  if (type === "player.message" && (record(record(scenario.components).intercom).channels || []).some((channel: any) => channel.id === String(payload.channel || "general") && channel.role === "support")) {
+    return {state: currentState, messages: []};
   }
   const actor = normalizedActor(actorValue);
   if (!new Set([
@@ -820,7 +829,7 @@ function applyPlayerMessage(
     }
   }
 
-  if (String(payload.channel || "general") === "lost") {
+  if ((record(record(scenario.components).intercom).channels || []).some((channel: any) => channel.id === String(payload.channel || "general") && channel.command_adapters?.length)) {
     const activeSokobanId = Object.entries(record(scenario.puzzles)).find(([, puzzleValue]) => {
       const puzzle = record(puzzleValue);
       return puzzleAdapter(scenario, puzzle) === "sokoban" &&
@@ -838,7 +847,7 @@ function applyPlayerMessage(
             payload: {
               text: error instanceof Error ? error.message : "Neplatná sekvence.",
               mood: "error",
-              channel: "lost",
+              channel: String(payload.channel || "general"),
             },
           }],
         };
@@ -865,7 +874,10 @@ function applyPlayerMessage(
     state: presentGameState(scenario, state),
     messages: [{
       type: "bot.message",
-      payload: messageTemplate(phaseData(scenario, String(state.phase)).default_message, text),
+      payload: (() => {
+        const recipient = (record(record(scenario.components).intercom).channels || []).find((channel: any) => channel.id === String(payload.channel || "general"));
+        return recipient?.reply ? {...messageTemplate(recipient.reply,text),channel:recipient.id} : messageTemplate(phaseData(scenario, String(state.phase)).default_message,text);
+      })(),
     }],
   };
 }
@@ -954,7 +966,7 @@ function applyQrDetected(
       state: presentGameState(scenario, state),
       messages: [{
         type: "qr.result",
-        payload: { accepted: false, reason: "Tato časová kotva nepatří do aktuálního scénáře." },
+        payload: { accepted: false, reason: "Toto stanoviště nepatří do aktuálního scénáře." },
       }],
     };
   }
@@ -980,7 +992,7 @@ function applyQrDetected(
         type: "qr.result",
         payload: {
           accepted: false,
-          reason: "Časová kotva zatím nereaguje. Pokračujte nejprve v hlavním příběhu.",
+          reason: "Stanoviště není dostupné v aktuální fázi hry.",
           required_phase: requiredPhase,
         },
       }],
@@ -997,7 +1009,7 @@ function applyQrDetected(
         type: "qr.result",
         payload: {
           accepted: false,
-          reason: "Časová kotva je mimo sekvenci. Nejprve dokončete předchozí stanoviště.",
+          reason: "Stanoviště je mimo sekvenci. Nejprve dokončete předchozí stanoviště.",
           missing,
         },
       }],
@@ -1227,7 +1239,7 @@ function applyRoomUnlock(
           {
             type: "bot.message",
             payload: {
-              text: "PIN je správný, ale zámek nemá potvrzenou předchozí časovou kotvu.",
+              text: "PIN je správný, ale nejsou splněny předpoklady tohoto panelu.",
               mood: "error",
               channel: "general",
             },
@@ -1630,9 +1642,9 @@ function applyKarelCommand(
     {
       type: "bot.message",
       payload: {
-        text: `Rozumím sekvenci: ${understood}. Provádím.`,
+        text: feedbackText(puzzle, "command_ack", {understood}),
         mood: "focused",
-        channel: "lost",
+        channel: feedbackChannel(puzzle),
         suppress_unread: true,
       },
     },
@@ -1642,10 +1654,10 @@ function applyKarelCommand(
     messages.push({
       type: "bot.message",
       payload: {
-        text: "Pozor! Narazila jsem na nestabilní pole a nouzový systém mě vrátil na začátek.",
+        text: feedbackText(puzzle, "hit_mine"),
         mood: "tense",
-        channel: "lost",
-        voice_id: "elara_anomaly_hit",
+        channel: feedbackChannel(puzzle),
+        voice_id: record(record(puzzle.feedback).voices).hit_mine,
         suppress_unread: true,
       },
     });
@@ -1653,22 +1665,22 @@ function applyKarelCommand(
     messages.push({
       type: "bot.message",
       payload: {
-        text: "Tudy cesta nevede. Poslední povel by mě vyvedl mimo stabilní oblast.",
+        text: feedbackText(puzzle, "blocked"),
         mood: "alert",
-        channel: "lost",
+        channel: feedbackChannel(puzzle),
         suppress_unread: true,
       },
     });
   } else if (result.frames.length) {
     const lastFrame = result.frames[result.frames.length - 1];
     const clue = Number(lastFrame.clue || 0);
-    let text = "Okolí je čisté, sonda nehlásí žádnou anomálii.";
-    if (lastFrame.revisited) text = `Toto pole už znám. Sonda stále hlásí ${clue} okolních anomálií.`;
-    else if (clue >= 3) text = `Silné rušení. V osmi okolních polích jsou ${clue} anomálie.`;
-    else if (clue) text = `Sonda hlásí ${clue} okolní anomálie. Postupuji opatrně.`;
+    let text = feedbackText(puzzle, "clue_clear");
+    if (lastFrame.revisited) text = feedbackText(puzzle, "clue_revisited", {clue});
+    else if (clue >= 3) text = feedbackText(puzzle, "clue_high", {clue});
+    else if (clue) text = feedbackText(puzzle, "clue_near", {clue});
     messages.push({
       type: "bot.message",
-      payload: { text, mood: "focused", channel: "lost", suppress_unread: true },
+      payload: { text, mood: "focused", channel: feedbackChannel(puzzle), suppress_unread: true },
     });
   }
 
@@ -1791,22 +1803,22 @@ function applySokobanCommand(
     messages.push({
       type: "bot.message",
       payload: {
-        text: "Počkejte! Teď na mě mluví někdo jiný než před chvílí. V téhle tmě se podle překřikujících hlasů opravdu orientovat nedá — domluvte si jednoho navigátora!",
+        text: feedbackText(puzzle, "speaker_warning"),
         mood: "tense",
-        channel: "lost",
+        channel: feedbackChannel(puzzle),
         suppress_unread: true,
       },
     });
   }
   let summary = result.blocked
-    ? `Provedla jsem ${result.executed} z ${result.requested} kroků. Další pohyb blokuje stěna nebo energetický článek.`
-    : `Sekvence potvrzena: ${result.executed} kroků, přesunuté články: ${result.pushes}.`;
+    ? feedbackText(puzzle, "summary_blocked", result)
+    : feedbackText(puzzle, "summary_success", result);
   if (result.level_complete && !result.game_complete) {
-    summary += " Úroveň je stabilní; přepínám na další servisní sektor.";
+    summary += feedbackText(puzzle, "level_complete");
   }
   messages.push({
     type: "bot.message",
-    payload: { text: summary, mood: "focused", channel: "lost", suppress_unread: true },
+    payload: { text: summary, mood: "focused", channel: feedbackChannel(puzzle), suppress_unread: true },
   });
   if (result.score_delta) {
     state.score = Number(state.score || 0) + result.score_delta;
@@ -1845,16 +1857,16 @@ function applySokobanUndo(
 ): ScenarioCommandResult {
   const puzzleId = String(payload.puzzle_id ?? "").trim();
   try {
-    const { game } = activeSokoban(scenario, state, puzzleId, now);
+    const { puzzle, game } = activeSokoban(scenario, state, puzzleId, now);
     const changed = undoSokoban(game);
     const text = changed
-      ? "Vrátila jsem poslední krok."
-      : "Nemám žádný krok, ke kterému se mohu vrátit.";
+      ? feedbackText(puzzle, "undo")
+      : feedbackText(puzzle, "undo_empty");
     return {
       state,
       messages: [
         { type: "sokoban.result", payload: { success: changed, undo: changed, reason: changed ? "" : text } },
-        { type: "bot.message", payload: { text, mood: "focused", channel: "lost" } },
+        { type: "bot.message", payload: { text, mood: "focused", channel: feedbackChannel(puzzle) } },
       ],
     };
   } catch (error) {
@@ -1885,9 +1897,9 @@ function applySokobanReset(
         {
           type: "bot.message",
           payload: {
-            text: "Vracíme se k poslední stabilní časové kotvě. Mřížka je znovu v počáteční poloze.",
+            text: feedbackText(puzzle, "reset"),
             mood: "alert",
-            channel: "lost",
+            channel: feedbackChannel(puzzle),
           },
         },
       ],
@@ -2030,7 +2042,7 @@ function applyFinaleActivate(
         type: "finale.result",
         payload: {
           success: false,
-          reason: "Stroj není kompletní. Chybí povinné kotvy, součásti nebo archivní potvrzení.",
+          reason: "Nejsou splněny podmínky finále. Chybí požadovaná stanoviště, předměty nebo potvrzení.",
           missing_checkpoints: missingCheckpoints,
           missing_inventory: missingInventory,
           missing_flags: missingFlags,
@@ -2056,7 +2068,7 @@ function applyFinaleActivate(
           type: "finale.result",
           payload: {
             success: false,
-            reason: "Časové souřadnice nebo pořadí modulů nesouhlasí.",
+            reason: "Zadané hodnoty nebo pořadí modulů nesouhlasí.",
             attempts,
           },
         },
@@ -2069,7 +2081,7 @@ function applyFinaleActivate(
   checkpoint.solved_at = now;
   state.checkpoint_states[checkpointId] = checkpoint;
   applyRewards(scenario, state, record(record(scenario.checkpoints)[checkpointId]).rewards);
-  state.phase = String(puzzle.completion_phase || record(scenario.phase_engine).completion_phase || "portal_open");
+  state.phase = String(puzzle.completion_phase || record(scenario.phase_engine).completion_phase || "complete");
   state.flags.game_completed = true;
   state.flags.completed_at = now;
   const score = Number(state.score || 0);
@@ -2322,6 +2334,7 @@ export function presentGameState(
       id: puzzleId,
       title: String(puzzle.title || puzzleId),
       type: String(puzzle.type || "text"),
+      adapter: puzzleAdapter(scenario, puzzle),
       status: String(checkpointState.status || "locked"),
       attempts: Number(record(state.puzzle_attempts)[puzzleId] || 0),
       has_hints: puzzleHints.length > 0,
@@ -2338,6 +2351,7 @@ export function presentGameState(
     }
     if (checkpointState.status === "found" || checkpointState.status === "solved") {
       presented.instructions = String(puzzle.instructions || "");
+      presented.presentation = clone(record(puzzle.presentation));
       presented.image = puzzle.image ?? null;
       presented.categories = clone(record(puzzle.categories));
       presented.clues = Array.isArray(puzzle.clues) ? clone(puzzle.clues) : [];
@@ -2461,5 +2475,16 @@ export function buildScenarioProgress(
     total_nodes: nodes.length,
     world: record(scenario.world),
     testing: record(scenario.testing),
+    presentation: record(scenario.presentation),
+    components: record(scenario.components),
+    spatial_fallback: scenario.spatial_fallback || null,
   };
+}
+
+function feedbackChannel(puzzle: Record<string, any>): string {
+  return String(record(puzzle.feedback).channel || "general");
+}
+function feedbackText(puzzle: Record<string, any>, key: string, values: Record<string, any> = {}): string {
+  const text = String(record(record(puzzle.feedback).messages)[key] || "");
+  return text.replace(/\{([a-z_]+)\}/g, (_match, name) => String(values[name] ?? ""));
 }

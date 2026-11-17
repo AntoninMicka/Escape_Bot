@@ -14,11 +14,41 @@
       "cta": "PŘIJMOUT MISI"
     },
     "tutorial": [
-      {"target": "intercom-tab-button", "icon": "▣", "title": "Interkom", "visual": "INTERKOM · první tyrkysová záložka v horní liště", "text": "Po otevření uvidíte vlevo seznam kanálů a vedle něj historii zpráv. Odpověď napište do dlouhého pole úplně dole a potvrďte tlačítkem Odeslat. První úkol už čeká ve zprávách."},
-      {"target": "chronomap-tab-button", "icon": "⌖", "title": "Chronomapa", "visual": "CHRONOMAPA [OFFLINE] · záložka uprostřed horní lišty", "text": "Zpočátku je tlačítko šedé a nese nápis OFFLINE. Po aktivaci se zde zobrazí mapa jako síť bodů: rozsvícené body jsou splněné, dostupné ukazují další cestu a karty pod mapou evidují nalezené stopy."},
-      {"target": "scanner-tab-button", "icon": "▦", "title": "Skener kotev", "visual": "SKENER (Kamera) · světlá záložka v horní liště", "text": "Na stanovištích hledejte čtvercové QR kódy. V této záložce se objeví obraz z kamery s rámečkem; QR držte uvnitř rámečku, dokud terminál nepotvrdí načtení."},
-      {"target": "cipher-toggle", "icon": "⌘", "title": "Pomůcky a nápověda", "visual": "ŠIFROVACÍ POMŮCKY · tlačítko vpravo v horní liště", "text": "Tlačítko otevře tmavý vysouvací panel s přehledem šifer. Nápovědy ke konkrétním úkolům hledejte přímo na jejich kartách pod zadáním; cena v bodech je vždy napsaná na tlačítku."},
-      {"target": "intercom-tab-button", "icon": "▶", "title": "Jste připraveni", "visual": "INTERKOM · právě zvýrazněná záložka nahoře", "text": "Po zavření tutoriálu se otevře Interkom. Najděte zprávu Kapitánky v hlavní historii, klikněte do spodního textového pole a potvrďte jí příjem."}
+      {
+        "target": "intercom-tab-button",
+        "icon": "▣",
+        "title": "Interkom",
+        "visual": "INTERKOM · první tyrkysová záložka v horní liště",
+        "text": "Po otevření uvidíte vlevo seznam kanálů a vedle něj historii zpráv. Odpověď napište do dlouhého pole úplně dole a potvrďte tlačítkem Odeslat. První úkol už čeká ve zprávách."
+      },
+      {
+        "target": "chronomap-tab-button",
+        "icon": "⌖",
+        "title": "Chronomapa",
+        "visual": "CHRONOMAPA [OFFLINE] · záložka uprostřed horní lišty",
+        "text": "Zpočátku je tlačítko šedé a nese nápis OFFLINE. Po aktivaci se zde zobrazí mapa jako síť bodů: rozsvícené body jsou splněné, dostupné ukazují další cestu a karty pod mapou evidují nalezené stopy."
+      },
+      {
+        "target": "scanner-tab-button",
+        "icon": "▦",
+        "title": "Skener kotev",
+        "visual": "SKENER (Kamera) · světlá záložka v horní liště",
+        "text": "Na stanovištích hledejte čtvercové QR kódy. V této záložce se objeví obraz z kamery s rámečkem; QR držte uvnitř rámečku, dokud terminál nepotvrdí načtení."
+      },
+      {
+        "target": "cipher-toggle",
+        "icon": "⌘",
+        "title": "Pomůcky a nápověda",
+        "visual": "ŠIFROVACÍ POMŮCKY · tlačítko vpravo v horní liště",
+        "text": "Tlačítko otevře tmavý vysouvací panel s přehledem šifer. Nápovědy ke konkrétním úkolům hledejte přímo na jejich kartách pod zadáním; cena v bodech je vždy napsaná na tlačítku."
+      },
+      {
+        "target": "intercom-tab-button",
+        "icon": "▶",
+        "title": "Jste připraveni",
+        "visual": "INTERKOM · právě zvýrazněná záložka nahoře",
+        "text": "Po zavření tutoriálu se otevře Interkom. Najděte zprávu Kapitánky v hlavní historii, klikněte do spodního textového pole a potvrďte jí příjem."
+      }
     ],
     "finish_cta": "OTEVŘÍT INTERKOM"
   },
@@ -33,13 +63,41 @@
     "Bezpečný návrat Elary je možný pouze jednou, po aktivaci kotev a sestavení Temporálního motoru, Fázového stabilizátoru a Krystalu časové kotvy."
   ],
   "story_timeline": [
-    {"id": "experiment_preparation", "when": "T−30 dní až T−1 den", "text": "Elara v Hotelu Kraskov připravuje projekt CHRONOS a rozmísťuje diagnostické body budoucích časových kotev."},
-    {"id": "accident", "when": "T0", "text": "Při první plné aktivaci se rozladí fázový stabilizátor. Elara je odtržena do budoucí vrstvy hotelu a tři součásti stroje jsou vymrštěny do přítomnosti."},
-    {"id": "captain_contact", "when": "T0 + několik minut", "text": "Kapitánka obnoví nouzový interkom. Tým rozluští nosnou frekvenci 734 a zachytí Elaru."},
-    {"id": "signal_failure", "when": "T0 + první kontakt", "text": "Nestabilní chronosignál se zhroutí. Tým z diagnostického výpisu odvodí obnovovací příkaz a spustí CHRONOMAPU."},
-    {"id": "anchor_route", "when": "Průběh mise", "text": "Tým v přítomnosti aktivuje kotvy od recepce přes hotel a venkovní areál; Elara se pohybuje po stejných místech ve své časové vrstvě."},
-    {"id": "machine_reassembly", "when": "Závěr mise", "text": "Tým shromáždí Temporální motor, Fázový stabilizátor a Krystal časové kotvy a vloží je do finální konzole."},
-    {"id": "return", "when": "Finále", "text": "Síť kotev vytvoří jediný stabilní návratový koridor. Elara se vrátí do přítomnosti a koridor se bezpečně uzavře."}
+    {
+      "id": "experiment_preparation",
+      "when": "T−30 dní až T−1 den",
+      "text": "Elara v Hotelu Kraskov připravuje projekt CHRONOS a rozmísťuje diagnostické body budoucích časových kotev."
+    },
+    {
+      "id": "accident",
+      "when": "T0",
+      "text": "Při první plné aktivaci se rozladí fázový stabilizátor. Elara je odtržena do budoucí vrstvy hotelu a tři součásti stroje jsou vymrštěny do přítomnosti."
+    },
+    {
+      "id": "captain_contact",
+      "when": "T0 + několik minut",
+      "text": "Kapitánka obnoví nouzový interkom. Tým rozluští nosnou frekvenci 734 a zachytí Elaru."
+    },
+    {
+      "id": "signal_failure",
+      "when": "T0 + první kontakt",
+      "text": "Nestabilní chronosignál se zhroutí. Tým z diagnostického výpisu odvodí obnovovací příkaz a spustí CHRONOMAPU."
+    },
+    {
+      "id": "anchor_route",
+      "when": "Průběh mise",
+      "text": "Tým v přítomnosti aktivuje kotvy od recepce přes hotel a venkovní areál; Elara se pohybuje po stejných místech ve své časové vrstvě."
+    },
+    {
+      "id": "machine_reassembly",
+      "when": "Závěr mise",
+      "text": "Tým shromáždí Temporální motor, Fázový stabilizátor a Krystal časové kotvy a vloží je do finální konzole."
+    },
+    {
+      "id": "return",
+      "when": "Finále",
+      "text": "Síť kotev vytvoří jediný stabilní návratový koridor. Elara se vrátí do přítomnosti a koridor se bezpečně uzavře."
+    }
   ],
   "characters": {
     "captain": {
@@ -50,22 +108,138 @@
     }
   },
   "scenario_flow": [
-    {"id": "comms_offline", "label": "Navázání spojení", "kind": "phase", "requires": [], "solution": "Odeslat libovolnou zprávu"},
-    {"id": "searching_lost", "label": "Nouzová nosná frekvence", "kind": "phase", "requires": ["comms_offline"], "solution": "734"},
-    {"id": "navigating", "label": "CHRONOMAPA aktivní", "kind": "phase", "requires": ["searching_lost"], "solution": "Aktivovat recepční QR"},
-    {"id": "reception_archive", "label": "Recepční archiv", "kind": "checkpoint", "requires": ["navigating"]},
-    {"id": "staircase_signal", "label": "Signál na schodišti", "kind": "checkpoint", "requires": ["reception_archive"]},
-    {"id": "courtyard_minefield", "label": "Nestabilní nádvoří", "kind": "checkpoint", "requires": ["staircase_signal"]},
-    {"id": "bowling_diagnostics", "label": "Diagnostika bowlingu", "kind": "checkpoint", "requires": ["courtyard_minefield"]},
-    {"id": "timeline_calibration", "label": "Kalibrace časové osy", "kind": "checkpoint", "requires": ["bowling_diagnostics"]},
-    {"id": "terrace_echo", "label": "Ozvěna u terasy", "kind": "checkpoint", "requires": ["timeline_calibration"]},
-    {"id": "courtyard_alignment", "label": "Zarovnání časových uzlů", "kind": "checkpoint", "requires": ["terrace_echo"]},
-    {"id": "sports_archive", "label": "Archiv sportovního areálu", "kind": "checkpoint", "requires": ["courtyard_alignment"]},
-    {"id": "sports_cipher", "label": "Sportovní šifrovací kotva", "kind": "checkpoint", "requires": ["sports_archive"]},
-    {"id": "future_archive", "label": "Archiv budoucnosti", "kind": "checkpoint", "requires": ["sports_cipher"]},
-    {"id": "time_machine_console", "label": "Finální konzole stroje času", "kind": "checkpoint", "requires": ["future_archive"]},
-    {"id": "room_108", "label": "Virtuální archiv 108", "kind": "room", "requires": ["reception_archive"], "completion_flag": "room_108_unlocked"},
-    {"id": "time_machine_finale", "label": "Návrat Elary", "kind": "finale", "requires": ["time_machine_console", "room_108"], "completion_flag": "game_completed"}
+    {
+      "id": "comms_offline",
+      "label": "Navázání spojení",
+      "kind": "phase",
+      "requires": [],
+      "solution": "Odeslat libovolnou zprávu"
+    },
+    {
+      "id": "searching_lost",
+      "label": "Nouzová nosná frekvence",
+      "kind": "phase",
+      "requires": [
+        "comms_offline"
+      ],
+      "solution": "734"
+    },
+    {
+      "id": "navigating",
+      "label": "CHRONOMAPA aktivní",
+      "kind": "phase",
+      "requires": [
+        "searching_lost"
+      ],
+      "solution": "Aktivovat recepční QR"
+    },
+    {
+      "id": "reception_archive",
+      "label": "Recepční archiv",
+      "kind": "checkpoint",
+      "requires": [
+        "navigating"
+      ]
+    },
+    {
+      "id": "staircase_signal",
+      "label": "Signál na schodišti",
+      "kind": "checkpoint",
+      "requires": [
+        "reception_archive"
+      ]
+    },
+    {
+      "id": "courtyard_minefield",
+      "label": "Nestabilní nádvoří",
+      "kind": "checkpoint",
+      "requires": [
+        "staircase_signal"
+      ]
+    },
+    {
+      "id": "bowling_diagnostics",
+      "label": "Diagnostika bowlingu",
+      "kind": "checkpoint",
+      "requires": [
+        "courtyard_minefield"
+      ]
+    },
+    {
+      "id": "timeline_calibration",
+      "label": "Kalibrace časové osy",
+      "kind": "checkpoint",
+      "requires": [
+        "bowling_diagnostics"
+      ]
+    },
+    {
+      "id": "terrace_echo",
+      "label": "Ozvěna u terasy",
+      "kind": "checkpoint",
+      "requires": [
+        "timeline_calibration"
+      ]
+    },
+    {
+      "id": "courtyard_alignment",
+      "label": "Zarovnání časových uzlů",
+      "kind": "checkpoint",
+      "requires": [
+        "terrace_echo"
+      ]
+    },
+    {
+      "id": "sports_archive",
+      "label": "Archiv sportovního areálu",
+      "kind": "checkpoint",
+      "requires": [
+        "courtyard_alignment"
+      ]
+    },
+    {
+      "id": "sports_cipher",
+      "label": "Sportovní šifrovací kotva",
+      "kind": "checkpoint",
+      "requires": [
+        "sports_archive"
+      ]
+    },
+    {
+      "id": "future_archive",
+      "label": "Archiv budoucnosti",
+      "kind": "checkpoint",
+      "requires": [
+        "sports_cipher"
+      ]
+    },
+    {
+      "id": "time_machine_console",
+      "label": "Finální konzole stroje času",
+      "kind": "checkpoint",
+      "requires": [
+        "future_archive"
+      ]
+    },
+    {
+      "id": "room_108",
+      "label": "Virtuální archiv 108",
+      "kind": "room",
+      "requires": [
+        "reception_archive"
+      ],
+      "completion_flag": "room_108_unlocked"
+    },
+    {
+      "id": "time_machine_finale",
+      "label": "Návrat Elary",
+      "kind": "finale",
+      "requires": [
+        "time_machine_console",
+        "room_108"
+      ],
+      "completion_flag": "game_completed"
+    }
   ],
   "phases": {
     "comms_offline": {
@@ -77,7 +251,10 @@
         "audio_url": "/assets/voices/captain_first_contact.mp3"
       },
       "hints": [
-        {"text": "Pro potvrzení příjmu stačí do chatu odeslat jakoukoliv zprávu.", "penalty": 5}
+        {
+          "text": "Pro potvrzení příjmu stačí do chatu odeslat jakoukoliv zprávu.",
+          "penalty": 5
+        }
       ]
     },
     "searching_lost": {
@@ -88,14 +265,39 @@
       },
       "success_keyword": "734",
       "success_messages": [
-        {"text": "Frekvence 734 přijata! Zachytila jsem chronální ozvěnu. Přepojuji... *píp*", "mood": "relieved", "channel": "captain"},
-        {"text": "Haló? Tady doktorka Elara. Jsem pořád v Kraskově, ale hotel vypadá, jako by tu nikdo nebyl celá desetiletí. Stroj se rozpadl při přenosu. Slyšíte mě?", "mood": "tense", "channel": "lost", "voice_id": "elara_first_contact", "audio_url": "/assets/voices/elara_first_contact.mp3"},
-        {"text": "Jsme ve stejném Kraskově, ale já jsem uvázla v jeho budoucí časové vrstvě. Interkom přenese jen hlas a data; ven mě dostane až stabilní koridor. Havárie vymrštila tři součásti stroje do vašeho času. CHRONOMAPA je online — najděte její první stabilní bod u recepčního archivu.", "mood": "alert", "channel": "lost", "voice_id": "elara_temporal_reveal", "audio_url": "/assets/voices/elara_temporal_reveal.mp3"}
+        {
+          "text": "Frekvence 734 přijata! Zachytila jsem chronální ozvěnu. Přepojuji... *píp*",
+          "mood": "relieved",
+          "channel": "captain"
+        },
+        {
+          "text": "Haló? Tady doktorka Elara. Jsem pořád v Kraskově, ale hotel vypadá, jako by tu nikdo nebyl celá desetiletí. Stroj se rozpadl při přenosu. Slyšíte mě?",
+          "mood": "tense",
+          "channel": "lost",
+          "voice_id": "elara_first_contact",
+          "audio_url": "/assets/voices/elara_first_contact.mp3"
+        },
+        {
+          "text": "Jsme ve stejném Kraskově, ale já jsem uvázla v jeho budoucí časové vrstvě. Interkom přenese jen hlas a data; ven mě dostane až stabilní koridor. Havárie vymrštila tři součásti stroje do vašeho času. CHRONOMAPA je online — najděte její první stabilní bod u recepčního archivu.",
+          "mood": "alert",
+          "channel": "lost",
+          "voice_id": "elara_temporal_reveal",
+          "audio_url": "/assets/voices/elara_temporal_reveal.mp3"
+        }
       ],
       "hints": [
-        {"text": "Každá skupina pulzů představuje právě jednu číslici. Pořadí skupin neměň.", "penalty": 10},
-        {"text": "V nouzovém manuálu komunikátoru je tabulka používající stejné krátké a dlouhé pulzy.", "penalty": 20},
-        {"text": "Jednotlivé skupiny odpovídají číslicím 7, 3 a 4.", "penalty": 50}
+        {
+          "text": "Každá skupina pulzů představuje právě jednu číslici. Pořadí skupin neměň.",
+          "penalty": 10
+        },
+        {
+          "text": "V nouzovém manuálu komunikátoru je tabulka používající stejné krátké a dlouhé pulzy.",
+          "penalty": 20
+        },
+        {
+          "text": "Jednotlivé skupiny odpovídají číslicím 7, 3 a 4.",
+          "penalty": 50
+        }
       ],
       "fail_message": {
         "text": "*šum* Frekvence '{text}' je hluchá. Zkus to znovu, musíme ji najít!",
@@ -111,38 +313,98 @@
         "channel": "lost"
       },
       "hints": [
-        {"text": "Požádejte Elaru, aby se rozhlédla po místnosti a popsala vám, co přesně vidí.", "penalty": 10},
-        {"text": "Nasměrujte Ztracenou směrem k hlavní recepci. Zkuste hledat zamčené dveře s číselníkem.", "penalty": 20},
-        {"text": "Vaším hlavním úkolem je aktivovat časové kotvy a najít Temporální motor, Fázový stabilizátor a Krystal časové kotvy.", "penalty": 30}
+        {
+          "text": "Požádejte Elaru, aby se rozhlédla po místnosti a popsala vám, co přesně vidí.",
+          "penalty": 10
+        },
+        {
+          "text": "Nasměrujte Ztracenou směrem k hlavní recepci. Zkuste hledat zamčené dveře s číselníkem.",
+          "penalty": 20
+        },
+        {
+          "text": "Vaším hlavním úkolem je aktivovat časové kotvy a najít Temporální motor, Fázový stabilizátor a Krystal časové kotvy.",
+          "penalty": 30
+        }
       ]
     }
   },
   "rooms": {
     "108": {
       "pin": "1108",
-      "requires_checkpoints": ["reception_archive"],
+      "requires_checkpoints": [
+        "reception_archive"
+      ],
       "clue": "SERVISNÍ OTISK PANELU\nI   |   X   |   VIII\nKaždá oddělená skupina tvoří jednu část čtyřmístného přístupového kódu.",
       "hints": [
-        {"text": "Tři skupiny zachovej oddělené a čti je zleva doprava.", "penalty": 10},
-        {"text": "Znaky v servisním otisku jsou čísla zapsaná způsobem používaným ve starověkém Římě.", "penalty": 20},
-        {"text": "I = 1, X = 10 a VIII = 8. Po spojení vznikne PIN 1108.", "penalty": 35}
+        {
+          "text": "Tři skupiny zachovej oddělené a čti je zleva doprava.",
+          "penalty": 10
+        },
+        {
+          "text": "Znaky v servisním otisku jsou čísla zapsaná způsobem používaným ve starověkém Římě.",
+          "penalty": 20
+        },
+        {
+          "text": "I = 1, X = 10 a VIII = 8. Po spojení vznikne PIN 1108.",
+          "penalty": 35
+        }
       ],
       "success_messages": [
-        {"text": "Přístupový panel dveří 108 odemčen. Elektromagnetický zámek uvolněn.", "mood": "success", "channel": "general"},
-        {"text": "Slyšela jsem cvaknutí! Pokoj 108 je otevřený a archivní stopa zajištěná. Teď pokračujte ke schodišti a najděte tam další časovou kotvu.", "mood": "relieved", "channel": "lost"}
+        {
+          "text": "Přístupový panel dveří 108 odemčen. Elektromagnetický zámek uvolněn.",
+          "mood": "success",
+          "channel": "general"
+        },
+        {
+          "text": "Slyšela jsem cvaknutí! Pokoj 108 je otevřený a archivní stopa zajištěná. Teď pokračujte ke schodišti a najděte tam další časovou kotvu.",
+          "mood": "relieved",
+          "channel": "lost"
+        }
       ]
     }
   },
   "cipher_tools_access": "all",
   "cipher_tools": {
-    "morse": {"label": "Morseova abeceda", "default_unlocked": true, "unlock_cost": 0},
-    "semaphore": {"label": "Praporová / semaforová abeceda", "default_unlocked": false, "unlock_cost": 30},
-    "pigpen": {"label": "Polský kříž", "default_unlocked": false, "unlock_cost": 35},
-    "binary_ascii": {"label": "Binární kód a ASCII", "default_unlocked": false, "unlock_cost": 25},
-    "a1z26": {"label": "A1Z26 a římské číslice", "default_unlocked": true, "unlock_cost": 0},
-    "braille": {"label": "Braillovo písmo", "default_unlocked": false, "unlock_cost": 20},
-    "signal_flags": {"label": "Námořní vlajková abeceda", "default_unlocked": false, "unlock_cost": 20},
-    "classical": {"label": "Caesar a šifrovací čtverec", "default_unlocked": false, "unlock_cost": 25}
+    "morse": {
+      "label": "Morseova abeceda",
+      "default_unlocked": true,
+      "unlock_cost": 0
+    },
+    "semaphore": {
+      "label": "Praporová / semaforová abeceda",
+      "default_unlocked": false,
+      "unlock_cost": 30
+    },
+    "pigpen": {
+      "label": "Polský kříž",
+      "default_unlocked": false,
+      "unlock_cost": 35
+    },
+    "binary_ascii": {
+      "label": "Binární kód a ASCII",
+      "default_unlocked": false,
+      "unlock_cost": 25
+    },
+    "a1z26": {
+      "label": "A1Z26 a římské číslice",
+      "default_unlocked": true,
+      "unlock_cost": 0
+    },
+    "braille": {
+      "label": "Braillovo písmo",
+      "default_unlocked": false,
+      "unlock_cost": 20
+    },
+    "signal_flags": {
+      "label": "Námořní vlajková abeceda",
+      "default_unlocked": false,
+      "unlock_cost": 20
+    },
+    "classical": {
+      "label": "Caesar a šifrovací čtverec",
+      "default_unlocked": false,
+      "unlock_cost": 25
+    }
   },
   "puzzles": {
     "reception_deduction": {
@@ -151,10 +413,30 @@
       "checkpoint_id": "reception_archive",
       "instructions": "V nočním archivu jsou záznamy čtyř členů projektu. Každý bydlel v jiném pokoji, přivezl jinou součást a jeho dokumentace skončila v jiné pozici archivu. Určete pokoj doktorky Elary a pozici jejího záznamu. Kód tvoří tři číslice pokoje a jedna číslice pozice archivu.",
       "categories": {
-        "Vědec": ["Elara", "Novák", "Silva", "Chen"],
-        "Pokoj": ["101", "104", "207", "214"],
-        "Součást": ["Temporální motor", "Fázový stabilizátor", "Krystal kotvy", "Datový záznamník"],
-        "Pozice archivu": ["3", "5", "7", "9"]
+        "Vědec": [
+          "Elara",
+          "Novák",
+          "Silva",
+          "Chen"
+        ],
+        "Pokoj": [
+          "101",
+          "104",
+          "207",
+          "214"
+        ],
+        "Součást": [
+          "Temporální motor",
+          "Fázový stabilizátor",
+          "Krystal kotvy",
+          "Datový záznamník"
+        ],
+        "Pozice archivu": [
+          "3",
+          "5",
+          "7",
+          "9"
+        ]
       },
       "clues": [
         "Doktor Novák bydlel v pokoji s nejnižším číslem.",
@@ -168,12 +450,29 @@
       ],
       "answer": "2147",
       "admin_solution": "2147 – Elara bydlela v pokoji 214 a její dokumentace je na pozici archivu 7.",
-      "success_message": {"text": "Archiv potvrzuje shodu: Elara, pokoj 214, pozice 7. V dokumentaci se obnovil servisní otisk panelu dveří 104:\n\nI   |   X   |   IV\n\nKaždá oddělená skupina tvoří jednu část čtyřmístného přístupového kódu.", "mood": "success", "channel": "captain"},
-      "failure_message": {"text": "Archivní kombinace nesouhlasí. Zkontrolujte vazby mezi pokoji, součástkami a pozicemi.", "mood": "error", "channel": "general"},
+      "success_message": {
+        "text": "Archiv potvrzuje shodu: Elara, pokoj 214, pozice 7. V dokumentaci se obnovil servisní otisk panelu dveří 104:\n\nI   |   X   |   IV\n\nKaždá oddělená skupina tvoří jednu část čtyřmístného přístupového kódu.",
+        "mood": "success",
+        "channel": "captain"
+      },
+      "failure_message": {
+        "text": "Archivní kombinace nesouhlasí. Zkontrolujte vazby mezi pokoji, součástkami a pozicemi.",
+        "mood": "error",
+        "channel": "general"
+      },
       "hints": [
-        {"text": "Začněte pevnými vazbami: Novák má nejnižší pokoj a Chen má záznamník.", "penalty": 10},
-        {"text": "Pokoj 104 patří Chen. Pokoj 207 obsahoval krystal.", "penalty": 20},
-        {"text": "Elaře zbývá fázový stabilizátor, pokoj 214 a pozice 7.", "penalty": 35}
+        {
+          "text": "Začněte pevnými vazbami: Novák má nejnižší pokoj a Chen má záznamník.",
+          "penalty": 10
+        },
+        {
+          "text": "Pokoj 104 patří Chen. Pokoj 207 obsahoval krystal.",
+          "penalty": 20
+        },
+        {
+          "text": "Elaře zbývá fázový stabilizátor, pokoj 214 a pozice 7.",
+          "penalty": 35
+        }
       ]
     },
     "staircase_semaphore": {
@@ -184,12 +483,29 @@
       "image": "assets/puzzles/elara-clock-gallery.png",
       "answer": "BOWLING",
       "admin_solution": "BOWLING (B–O–W–L–I–N–G)",
-      "success_message": {"text": "Signál přeložen: BOWLING. Chronomapa zachytila diagnostické impulzy v prostoru kuželek.", "mood": "success", "channel": "lost"},
-      "failure_message": {"text": "Archivní systém v nalezeném souboru tuto odpověď nepotvrzuje.", "mood": "error", "channel": "general"},
+      "success_message": {
+        "text": "Signál přeložen: BOWLING. Chronomapa zachytila diagnostické impulzy v prostoru kuželek.",
+        "mood": "success",
+        "channel": "lost"
+      },
+      "failure_message": {
+        "text": "Archivní systém v nalezeném souboru tuto odpověď nepotvrzuje.",
+        "mood": "error",
+        "channel": "general"
+      },
       "hints": [
-        {"text": "Sledujte dvojice barevných ručiček a zachovejte pořadí snímků.", "penalty": 10},
-        {"text": "Každá dvojice poloh představuje jedno písmeno v praporové abecedě dostupné v pomůckách.", "penalty": 20},
-        {"text": "Sedm znaků dává navigační slovo BOWLING.", "penalty": 35}
+        {
+          "text": "Sledujte dvojice barevných ručiček a zachovejte pořadí snímků.",
+          "penalty": 10
+        },
+        {
+          "text": "Každá dvojice poloh představuje jedno písmeno v praporové abecedě dostupné v pomůckách.",
+          "penalty": 20
+        },
+        {
+          "text": "Sedm znaků dává navigační slovo BOWLING.",
+          "penalty": 35
+        }
       ]
     },
     "bowling_binary": {
@@ -201,12 +517,31 @@
       "ciphertext": "1001101 1001111 1010100 1001111 1010010",
       "answer": "MOTOR",
       "admin_solution": "MOTOR – sedmibitové ASCII v označených řadách 4+3: 1001101 1001111 1010100 1001111 1010010; přední řady 2+1 jsou šum",
-      "success_message": {"text": "Diagnostická sekvence potvrzena: MOTOR. TEMPORÁLNÍ MOTOR je znovu synchronizován s terminálem.", "mood": "success", "channel": "captain", "voice_id": "captain_motor_recovered", "audio_url": "/assets/voices/captain_motor_recovered.mp3"},
-      "failure_message": {"text": "Diagnostická sekvence tomuto označení součásti neodpovídá.", "mood": "error", "channel": "general"},
+      "success_message": {
+        "text": "Diagnostická sekvence potvrzena: MOTOR. TEMPORÁLNÍ MOTOR je znovu synchronizován s terminálem.",
+        "mood": "success",
+        "channel": "captain",
+        "voice_id": "captain_motor_recovered",
+        "audio_url": "/assets/voices/captain_motor_recovered.mp3"
+      },
+      "failure_message": {
+        "text": "Diagnostická sekvence tomuto označení součásti neodpovídá.",
+        "mood": "error",
+        "channel": "general"
+      },
       "hints": [
-        {"text": "V každém snímku použijte pouze označené řady 4 + 3; přední řady jsou obrazový šum.", "penalty": 10},
-        {"text": "Stojící kuželka znamená 1 a prázdný obrys 0. Každý snímek vytvoří sedm bitů.", "penalty": 20},
-        {"text": "Pět sedmibitových ASCII znaků dává slovo MOTOR.", "penalty": 35}
+        {
+          "text": "V každém snímku použijte pouze označené řady 4 + 3; přední řady jsou obrazový šum.",
+          "penalty": 10
+        },
+        {
+          "text": "Stojící kuželka znamená 1 a prázdný obrys 0. Každý snímek vytvoří sedm bitů.",
+          "penalty": 20
+        },
+        {
+          "text": "Pět sedmibitových ASCII znaků dává slovo MOTOR.",
+          "penalty": 35
+        }
       ]
     },
     "terrace_morse": {
@@ -217,14 +552,36 @@
       "image": "assets/puzzles/terrace-morse-cats-hriste-v2.png",
       "ciphertext": ".... .-. .. ... - .",
       "answer": "HRISTE",
-      "answers": ["HRISTE", "HŘIŠTĚ"],
+      "answers": [
+        "HRISTE",
+        "HŘIŠTĚ"
+      ],
       "admin_solution": "HŘIŠTĚ – kotě = tečka, dospělá kočka = čárka; .... / .-. / .. / ... / - / .",
-      "success_message": {"text": "Světelný přenos potvrzen: HŘIŠTĚ. FÁZOVÝ STABILIZÁTOR se synchronizoval a Chronomapa označila sportovní areál.", "mood": "success", "channel": "lost", "voice_id": "elara_stabilizer_recovered", "audio_url": "/assets/voices/elara_stabilizer_recovered.mp3"},
-      "failure_message": {"text": "Chronální přenos tuto cílovou lokaci nepotvrzuje.", "mood": "error", "channel": "general"},
+      "success_message": {
+        "text": "Světelný přenos potvrzen: HŘIŠTĚ. FÁZOVÝ STABILIZÁTOR se synchronizoval a Chronomapa označila sportovní areál.",
+        "mood": "success",
+        "channel": "lost",
+        "voice_id": "elara_stabilizer_recovered",
+        "audio_url": "/assets/voices/elara_stabilizer_recovered.mp3"
+      },
+      "failure_message": {
+        "text": "Chronální přenos tuto cílovou lokaci nepotvrzuje.",
+        "mood": "error",
+        "channel": "general"
+      },
       "hints": [
-        {"text": "Rozdělte zvířata do skupin podle větších mezer a zachovejte jejich pořadí.", "penalty": 10},
-        {"text": "Kotě představuje krátký pulz a dospělá kočka dlouhý pulz; použijte odpovídající tabulku.", "penalty": 20},
-        {"text": "Sekvence se překládá jako HŘIŠTĚ.", "penalty": 35}
+        {
+          "text": "Rozdělte zvířata do skupin podle větších mezer a zachovejte jejich pořadí.",
+          "penalty": 10
+        },
+        {
+          "text": "Kotě představuje krátký pulz a dospělá kočka dlouhý pulz; použijte odpovídající tabulku.",
+          "penalty": 20
+        },
+        {
+          "text": "Sekvence se překládá jako HŘIŠTĚ.",
+          "penalty": 35
+        }
       ]
     },
     "timeline_lines": {
@@ -235,9 +592,22 @@
       "admin_solution": "Interaktivní match-3: prohazování sousedních kamenů, propadávání a kaskády; započítávají se pouze azurové a jantarové řady. Přímé i pravoúhle lomené řady se počítají podle počtu unikátních kamenů; 3 + 2 je čtveřice a 3 + 3 pětice. Cíle v libovolném pořadí: 5× délka 3, 3× délka 4, 1× délka 5. Limit 5 minut.",
       "game": {
         "size": 7,
-        "colors": ["cyan", "amber", "violet", "green", "red"],
-        "scoring_colors": ["cyan", "amber"],
-        "objectives": {"3": 5, "4": 3, "5": 1},
+        "colors": [
+          "cyan",
+          "amber",
+          "violet",
+          "green",
+          "red"
+        ],
+        "scoring_colors": [
+          "cyan",
+          "amber"
+        ],
+        "objectives": {
+          "3": 5,
+          "4": 3,
+          "5": 1
+        },
         "required_condition_count": 2,
         "time_limit_seconds": 300,
         "neutral_time_seconds": 180,
@@ -246,8 +616,16 @@
         "team_completion_bonus": 40,
         "seed": 5312026
       },
-      "success_message": {"text": "Oba časové proudy drží! Kalibrace 5–3–1 je dokončena. Vyjděte ven na terasu u rybníka a najděte tam časovou kotvu s nočním obrazovým přenosem.", "mood": "success", "channel": "lost"},
-      "failure_message": {"text": "Kalibrační prostor se zahltil. Obnovte aktuální etapu a zkuste uzly rozložit úsporněji.", "mood": "error", "channel": "general"}
+      "success_message": {
+        "text": "Oba časové proudy drží! Kalibrace 5–3–1 je dokončena. Vyjděte ven na terasu u rybníka a najděte tam časovou kotvu s nočním obrazovým přenosem.",
+        "mood": "success",
+        "channel": "lost"
+      },
+      "failure_message": {
+        "text": "Kalibrační prostor se zahltil. Obnovte aktuální etapu a zkuste uzly rozložit úsporněji.",
+        "mood": "error",
+        "channel": "general"
+      }
     },
     "courtyard_karel": {
       "title": "Nestabilní nádvoří",
@@ -256,17 +634,518 @@
       "instructions": "Číselné sondy udávají počet nestabilních polí v osmi sousedních pozicích. Elara musí dojít ze startu S k východu X. Mřížku sleduje operátor terminálu, pohyby zadává navigátor v interkomu. Vstup na minu vrátí Elaru na start a odečte 20 bodů.",
       "admin_solution": "A: DOLŮ×4, VPRAVO×2, DOLŮ, VPRAVO×2, DOLŮ, VPRAVO×2. B: NAHORU×2, VPRAVO×2, NAHORU×2, VPRAVO×2, NAHORU×2, VPRAVO×2. C: DOLŮ×3, VPRAVO×2, NAHORU, VPRAVO×3, DOLŮ×3, VPRAVO×2, DOLŮ×2.",
       "game": {
-        "level_time_seconds": 180, "mine_penalty": 20, "points_per_level": 40,
-        "active_level_ids": ["field_a", "field_b", "field_c"],
+        "level_time_seconds": 180,
+        "mine_penalty": 20,
+        "points_per_level": 40,
+        "active_level_ids": [
+          "field_a",
+          "field_b",
+          "field_c"
+        ],
         "levels": [
-          {"id":"field_a","label":"Pole A","rows":7,"columns":7,"start":[0,0],"exit":[6,6],"mines":[[0,3],[1,1],[1,5],[2,3],[3,1],[3,5],[4,3],[5,1],[5,5],[6,3]],"revealed":[[0,1],[1,0],[2,2],[2,4],[3,3],[4,2],[4,4],[5,6],[6,5]]},
-          {"id":"field_b","label":"Pole B","rows":7,"columns":7,"start":[6,0],"exit":[0,6],"mines":[[6,3],[5,1],[5,5],[4,3],[3,1],[3,5],[2,5],[1,1],[1,3],[0,1]],"revealed":[[5,0],[4,1],[4,2],[3,2],[2,3],[2,4],[1,4],[0,5]]},
-          {"id":"field_c","label":"Pole C","rows":8,"columns":8,"start":[0,0],"exit":[7,7],"mines":[[0,2],[1,1],[1,3],[1,4],[2,6],[3,4],[3,7],[4,2],[4,6],[5,3],[6,1],[6,5],[7,3]],"revealed":[[1,0],[2,1],[3,2],[2,2],[2,4],[3,5],[5,5],[5,6],[6,7]]},
-          {"id":"reserve_d","label":"Rezervní pole D","rows":7,"columns":7,"start":[0,6],"exit":[6,0],"mines":[[0,3],[1,1],[1,5],[2,3],[3,1],[3,5],[4,3],[5,1],[5,5],[6,3]],"revealed":[[0,5],[1,6],[2,4],[3,3],[4,2],[5,0],[6,1]]},
-          {"id":"reserve_e","label":"Rezervní pole E","rows":8,"columns":8,"start":[7,0],"exit":[0,7],"mines":[[0,2],[1,1],[1,5],[2,3],[2,6],[3,1],[3,5],[4,3],[5,1],[5,6],[6,2],[6,5],[7,4]],"revealed":[[6,0],[5,2],[4,2],[3,3],[2,4],[1,4],[0,6]]}
+          {
+            "id": "field_a",
+            "label": "Pole A",
+            "rows": 7,
+            "columns": 7,
+            "start": [
+              0,
+              0
+            ],
+            "exit": [
+              6,
+              6
+            ],
+            "mines": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                3
+              ]
+            ],
+            "revealed": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                5
+              ]
+            ]
+          },
+          {
+            "id": "field_b",
+            "label": "Pole B",
+            "rows": 7,
+            "columns": 7,
+            "start": [
+              6,
+              0
+            ],
+            "exit": [
+              0,
+              6
+            ],
+            "mines": [
+              [
+                6,
+                3
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "revealed": [
+              [
+                5,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                0,
+                5
+              ]
+            ]
+          },
+          {
+            "id": "field_c",
+            "label": "Pole C",
+            "rows": 8,
+            "columns": 8,
+            "start": [
+              0,
+              0
+            ],
+            "exit": [
+              7,
+              7
+            ],
+            "mines": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                6,
+                5
+              ],
+              [
+                7,
+                3
+              ]
+            ],
+            "revealed": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                7
+              ]
+            ]
+          },
+          {
+            "id": "reserve_d",
+            "label": "Rezervní pole D",
+            "rows": 7,
+            "columns": 7,
+            "start": [
+              0,
+              6
+            ],
+            "exit": [
+              6,
+              0
+            ],
+            "mines": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                3
+              ]
+            ],
+            "revealed": [
+              [
+                0,
+                5
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                1
+              ]
+            ]
+          },
+          {
+            "id": "reserve_e",
+            "label": "Rezervní pole E",
+            "rows": 8,
+            "columns": 8,
+            "start": [
+              7,
+              0
+            ],
+            "exit": [
+              0,
+              7
+            ],
+            "mines": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                6,
+                5
+              ],
+              [
+                7,
+                4
+              ]
+            ],
+            "revealed": [
+              [
+                6,
+                0
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                0,
+                6
+              ]
+            ]
+          }
         ]
       },
-      "success_message": {"text": "Jsem na druhé straně. Trasa je stabilní a přístup k dalšímu hotelovému uzlu se otevřel.", "mood": "relieved", "channel": "lost"}
+      "success_message": {
+        "text": "Jsem na druhé straně. Trasa je stabilní a přístup k dalšímu hotelovému uzlu se otevřel.",
+        "mood": "relieved",
+        "channel": "lost"
+      },
+      "feedback": {
+        "channel": "lost",
+        "messages": {
+          "command_ack": "Rozumím sekvenci: {understood}. Provádím.",
+          "hit_mine": "Pozor! Narazila jsem na nestabilní pole a nouzový systém mě vrátil na začátek.",
+          "blocked": "Tudy cesta nevede. Poslední povel by mě vyvedl mimo stabilní oblast.",
+          "clue_clear": "Okolí je čisté, sonda nehlásí žádnou anomálii.",
+          "clue_revisited": "Toto pole už znám. Sonda stále hlásí {clue} okolních anomálií.",
+          "clue_high": "Silné rušení. V osmi okolních polích jsou {clue} anomálie.",
+          "clue_near": "Sonda hlásí {clue} okolní anomálie. Postupuji opatrně.",
+          "speaker_warning": "Počkejte! Teď na mě mluví někdo jiný než před chvílí. V téhle tmě se podle překřikujících hlasů opravdu orientovat nedá — domluvte si jednoho navigátora!",
+          "summary_blocked": "Provedla jsem {executed} z {requested} kroků. Další pohyb blokuje stěna nebo energetický článek.",
+          "summary_success": "Sekvence potvrzena: {executed} kroků, přesunuté články: {pushes}.",
+          "level_complete": " Úroveň je stabilní; přepínám na další servisní sektor.",
+          "undo": "Vrátila jsem poslední krok.",
+          "undo_empty": "Nemám žádný krok, ke kterému se mohu vrátit.",
+          "reset": "Vracíme se k poslední stabilní časové kotvě. Mřížka je znovu v počáteční poloze."
+        },
+        "voices": {
+          "hit_mine": "elara_anomaly_hit"
+        }
+      }
     },
     "temporal_triad": {
       "title": "Zarovnání časových uzlů",
@@ -274,8 +1153,23 @@
       "checkpoint_id": "courtyard_alignment",
       "instructions": "Každý hráč zarovnává vlastní pole. Vytvořte trojice stejné barvy ve 2 ze 3 směrů: vodorovně, svisle nebo diagonálně. V týmu musí být společně pokryté všechny tři směry; sólo hráči dokončí hru vlastními dvěma. Automat po každém tahu pokládá červený rušivý uzel.",
       "admin_solution": "Hra reaguje na každý tah, proto nemá jedinou pevnou sekvenci. Vytvářejte současně dvě hrozby, mezi nimiž si automat musí vybrat; hráč může v každém tahu změnit barvu. Dokončené směry zůstávají započítané.",
-      "game": {"size":6,"symbols":["cyan","amber"],"blocked":[],"required_orientation_count":2,"time_limit_seconds":180,"individual_completion_bonus":20,"team_completion_bonus":60},
-      "success_message": {"text":"Tři osy jsou zarovnané. Časové uzly vytvořily stabilní průchod ke sportovnímu archivu.","mood":"success","channel":"lost"}
+      "game": {
+        "size": 6,
+        "symbols": [
+          "cyan",
+          "amber"
+        ],
+        "blocked": [],
+        "required_orientation_count": 2,
+        "time_limit_seconds": 180,
+        "individual_completion_bonus": 20,
+        "team_completion_bonus": 60
+      },
+      "success_message": {
+        "text": "Tři osy jsou zarovnané. Časové uzly vytvořily stabilní průchod ke sportovnímu archivu.",
+        "mood": "success",
+        "channel": "lost"
+      }
     },
     "sports_sokoban": {
       "title": "Servisní mřížka sportovního archivu",
@@ -286,37 +1180,116 @@
       "game": {
         "level_time_seconds": 120,
         "points_per_level": 30,
-        "active_level_ids": ["sector_a", "sector_b", "sector_c"],
+        "active_level_ids": [
+          "sector_a",
+          "sector_b",
+          "sector_c"
+        ],
         "levels": [
           {
             "id": "sector_a",
             "label": "Servisní sektor A",
-            "map": ["########", "##  #  #", "#    $ #", "###    #", "#   .  #", "#  . $@#", "#      #", "########"]
+            "map": [
+              "########",
+              "##  #  #",
+              "#    $ #",
+              "###    #",
+              "#   .  #",
+              "#  . $@#",
+              "#      #",
+              "########"
+            ]
           },
           {
             "id": "sector_b",
             "label": "Servisní sektor B",
-            "map": ["########", "# ##   #", "## $  ##", "# @ $. #", "###    #", "# .  # #", "#      #", "########"]
+            "map": [
+              "########",
+              "# ##   #",
+              "## $  ##",
+              "# @ $. #",
+              "###    #",
+              "# .  # #",
+              "#      #",
+              "########"
+            ]
           },
           {
             "id": "sector_c",
             "label": "Servisní sektor C",
-            "map": ["########", "##     #", "# @ $  #", "#.   # #", "#    . #", "##  $  #", "### #  #", "########"]
+            "map": [
+              "########",
+              "##     #",
+              "# @ $  #",
+              "#.   # #",
+              "#    . #",
+              "##  $  #",
+              "### #  #",
+              "########"
+            ]
           },
           {
             "id": "reserve_d",
             "label": "Rezervní sektor D",
-            "map": ["########", "##  ##@#", "#      #", "#   $  #", "#   # .#", "#   $. #", "#      #", "########"]
+            "map": [
+              "########",
+              "##  ##@#",
+              "#      #",
+              "#   $  #",
+              "#   # .#",
+              "#   $. #",
+              "#      #",
+              "########"
+            ]
           },
           {
             "id": "reserve_e",
             "label": "Rezervní sektor E",
-            "map": ["########", "#####  #", "#  @ ..#", "#      #", "#  $# ##", "#  $ # #", "#      #", "########"]
+            "map": [
+              "########",
+              "#####  #",
+              "#  @ ..#",
+              "#      #",
+              "#  $# ##",
+              "#  $ # #",
+              "#      #",
+              "########"
+            ]
           }
         ]
       },
-      "success_message": {"text": "Všechny tři servisní sektory jsou stabilní. Síť se rozběhla a archiv vydal obě části šifrovací tabulky. Pokračujte ke sportovní šifrovací kotvě, kde lze obnovený otisk prozkoumat.", "mood": "success", "channel": "lost"},
-      "failure_message": {"text": "Článek se v této poloze nepohne. Potřebuji se k němu dostat z jiné strany.", "mood": "error", "channel": "lost"}
+      "success_message": {
+        "text": "Všechny tři servisní sektory jsou stabilní. Síť se rozběhla a archiv vydal obě části šifrovací tabulky. Pokračujte ke sportovní šifrovací kotvě, kde lze obnovený otisk prozkoumat.",
+        "mood": "success",
+        "channel": "lost"
+      },
+      "failure_message": {
+        "text": "Článek se v této poloze nepohne. Potřebuji se k němu dostat z jiné strany.",
+        "mood": "error",
+        "channel": "lost"
+      },
+      "feedback": {
+        "channel": "lost",
+        "messages": {
+          "command_ack": "Rozumím sekvenci: {understood}. Provádím.",
+          "hit_mine": "Pozor! Narazila jsem na nestabilní pole a nouzový systém mě vrátil na začátek.",
+          "blocked": "Tudy cesta nevede. Poslední povel by mě vyvedl mimo stabilní oblast.",
+          "clue_clear": "Okolí je čisté, sonda nehlásí žádnou anomálii.",
+          "clue_revisited": "Toto pole už znám. Sonda stále hlásí {clue} okolních anomálií.",
+          "clue_high": "Silné rušení. V osmi okolních polích jsou {clue} anomálie.",
+          "clue_near": "Sonda hlásí {clue} okolní anomálie. Postupuji opatrně.",
+          "speaker_warning": "Počkejte! Teď na mě mluví někdo jiný než před chvílí. V téhle tmě se podle překřikujících hlasů opravdu orientovat nedá — domluvte si jednoho navigátora!",
+          "summary_blocked": "Provedla jsem {executed} z {requested} kroků. Další pohyb blokuje stěna nebo energetický článek.",
+          "summary_success": "Sekvence potvrzena: {executed} kroků, přesunuté články: {pushes}.",
+          "level_complete": " Úroveň je stabilní; přepínám na další servisní sektor.",
+          "undo": "Vrátila jsem poslední krok.",
+          "undo_empty": "Nemám žádný krok, ke kterému se mohu vrátit.",
+          "reset": "Vracíme se k poslední stabilní časové kotvě. Mřížka je znovu v počáteční poloze."
+        },
+        "voices": {
+          "hit_mine": "elara_anomaly_hit"
+        }
+      }
     },
     "sports_pigpen": {
       "title": "Poškozený otisk sportovního archivu",
@@ -325,14 +1298,37 @@
       "instructions": "Terminál obnovil šest neznámých znaků z poškozeného archivního otisku. Určete jejich význam a zadejte výsledné české slovo.",
       "image": "assets/puzzles/sports-pigpen-hodiny.svg",
       "answer": "HODINY",
-      "answers": ["HODINY", "HODINY V LOBBY", "LOBBY HODINY"],
+      "answers": [
+        "HODINY",
+        "HODINY V LOBBY",
+        "LOBBY HODINY"
+      ],
       "admin_solution": "HODINY – obě poloviny tabulky polského kříže společně určují šest znaků H–O–D–I–N–Y.",
-      "success_message": {"text": "Zpráva potvrzena: HODINY. V jejich servisním pouzdře je třetí díl stroje – KRYSTAL ČASOVÉ KOTVY – a přístupový otisk Archivu budoucnosti.", "mood": "success", "channel": "captain", "voice_id": "captain_crystal_recovered", "audio_url": "/assets/voices/captain_crystal_recovered.mp3"},
-      "failure_message": {"text": "Archivní otisk tuto odpověď nepotvrzuje.", "mood": "error", "channel": "general"},
+      "success_message": {
+        "text": "Zpráva potvrzena: HODINY. V jejich servisním pouzdře je třetí díl stroje – KRYSTAL ČASOVÉ KOTVY – a přístupový otisk Archivu budoucnosti.",
+        "mood": "success",
+        "channel": "captain",
+        "voice_id": "captain_crystal_recovered",
+        "audio_url": "/assets/voices/captain_crystal_recovered.mp3"
+      },
+      "failure_message": {
+        "text": "Archivní otisk tuto odpověď nepotvrzuje.",
+        "mood": "error",
+        "channel": "general"
+      },
       "hints": [
-        {"text": "V Šifrovacích pomůckách je grafická tabulka používající stejné rohy, kříže a klíny.", "penalty": 15},
-        {"text": "Jde o malý polský kříž. Čtěte znaky zleva doprava; výsledkem je objekt v hotelu, který ukazuje čas.", "penalty": 30},
-        {"text": "Poškozený otisk ukrývá slovo HODINY.", "penalty": 45}
+        {
+          "text": "V Šifrovacích pomůckách je grafická tabulka používající stejné rohy, kříže a klíny.",
+          "penalty": 15
+        },
+        {
+          "text": "Jde o malý polský kříž. Čtěte znaky zleva doprava; výsledkem je objekt v hotelu, který ukazuje čas.",
+          "penalty": 30
+        },
+        {
+          "text": "Poškozený otisk ukrývá slovo HODINY.",
+          "penalty": 45
+        }
       ]
     },
     "future_archive_cipher": {
@@ -342,64 +1338,254 @@
       "instructions": "Poškozený obraz stroje času se rozpadl na šestnáct částí. Výběrem dvou dílků je prohoďte a obnovte celý obraz. Až se archiv stabilizuje, použijte odhalený klíč k přečtení zachyceného přenosu a zadejte celý dešifrovaný text.",
       "ciphertext": "TVBRI OFWSR HEWKG KDQNG VXHAS QBSEA PFVBM NHGCE OVKTF HBFKV HSWYW RCAFF XFQUA RZ",
       "answer": "ROKDVANULATRISEDMCASDVAJEDNACTYRINULAPORADIMOTORSTABILIZATORKRYSTAL",
-      "answers": ["ROKDVANULATRISEDMCASDVAJEDNACTYRINULAPORADIMOTORSTABILIZATORKRYSTAL", "ROK DVA NULA TRI SEDM CAS DVA JEDNA CTYRI NULA PORADI MOTOR STABILIZATOR KRYSTAL"],
+      "answers": [
+        "ROKDVANULATRISEDMCASDVAJEDNACTYRINULAPORADIMOTORSTABILIZATORKRYSTAL",
+        "ROK DVA NULA TRI SEDM CAS DVA JEDNA CTYRI NULA PORADI MOTOR STABILIZATOR KRYSTAL"
+      ],
       "admin_solution": "Vigenère, klíč CHRONOS. Text: ROK DVA NULA TŘI SEDM / ČAS DVA JEDNA ČTYŘI NULA / POŘADÍ MOTOR STABILIZÁTOR KRYSTAL, tedy 2037, 21:40, MOTOR → STABILIZÁTOR → KRYSTAL.",
       "assembly": {
         "mode": "jigsaw",
         "image": "assets/puzzles/time-machine-jigsaw.png",
         "grid_size": 4,
         "cards": [
-          {"id": "tile_1", "label": "DÍLEK", "source_index": 0},
-          {"id": "tile_2", "label": "DÍLEK", "source_index": 1},
-          {"id": "tile_3", "label": "DÍLEK", "source_index": 2},
-          {"id": "tile_4", "label": "DÍLEK", "source_index": 3},
-          {"id": "tile_5", "label": "DÍLEK", "source_index": 4},
-          {"id": "tile_6", "label": "DÍLEK", "source_index": 5},
-          {"id": "tile_7", "label": "DÍLEK", "source_index": 6},
-          {"id": "tile_8", "label": "DÍLEK", "source_index": 7},
-          {"id": "tile_9", "label": "DÍLEK", "source_index": 8},
-          {"id": "tile_10", "label": "DÍLEK", "source_index": 9},
-          {"id": "tile_11", "label": "DÍLEK", "source_index": 10},
-          {"id": "tile_12", "label": "DÍLEK", "source_index": 11},
-          {"id": "tile_13", "label": "DÍLEK", "source_index": 12},
-          {"id": "tile_14", "label": "DÍLEK", "source_index": 13},
-          {"id": "tile_15", "label": "DÍLEK", "source_index": 14},
-          {"id": "tile_16", "label": "DÍLEK", "source_index": 15}
+          {
+            "id": "tile_1",
+            "label": "DÍLEK",
+            "source_index": 0
+          },
+          {
+            "id": "tile_2",
+            "label": "DÍLEK",
+            "source_index": 1
+          },
+          {
+            "id": "tile_3",
+            "label": "DÍLEK",
+            "source_index": 2
+          },
+          {
+            "id": "tile_4",
+            "label": "DÍLEK",
+            "source_index": 3
+          },
+          {
+            "id": "tile_5",
+            "label": "DÍLEK",
+            "source_index": 4
+          },
+          {
+            "id": "tile_6",
+            "label": "DÍLEK",
+            "source_index": 5
+          },
+          {
+            "id": "tile_7",
+            "label": "DÍLEK",
+            "source_index": 6
+          },
+          {
+            "id": "tile_8",
+            "label": "DÍLEK",
+            "source_index": 7
+          },
+          {
+            "id": "tile_9",
+            "label": "DÍLEK",
+            "source_index": 8
+          },
+          {
+            "id": "tile_10",
+            "label": "DÍLEK",
+            "source_index": 9
+          },
+          {
+            "id": "tile_11",
+            "label": "DÍLEK",
+            "source_index": 10
+          },
+          {
+            "id": "tile_12",
+            "label": "DÍLEK",
+            "source_index": 11
+          },
+          {
+            "id": "tile_13",
+            "label": "DÍLEK",
+            "source_index": 12
+          },
+          {
+            "id": "tile_14",
+            "label": "DÍLEK",
+            "source_index": 13
+          },
+          {
+            "id": "tile_15",
+            "label": "DÍLEK",
+            "source_index": 14
+          },
+          {
+            "id": "tile_16",
+            "label": "DÍLEK",
+            "source_index": 15
+          }
         ],
-        "initial_order": ["tile_11", "tile_4", "tile_15", "tile_1", "tile_8", "tile_13", "tile_6", "tile_16", "tile_3", "tile_10", "tile_2", "tile_12", "tile_7", "tile_14", "tile_5", "tile_9"],
-        "correct_order": ["tile_1", "tile_2", "tile_3", "tile_4", "tile_5", "tile_6", "tile_7", "tile_8", "tile_9", "tile_10", "tile_11", "tile_12", "tile_13", "tile_14", "tile_15", "tile_16"],
+        "initial_order": [
+          "tile_11",
+          "tile_4",
+          "tile_15",
+          "tile_1",
+          "tile_8",
+          "tile_13",
+          "tile_6",
+          "tile_16",
+          "tile_3",
+          "tile_10",
+          "tile_2",
+          "tile_12",
+          "tile_7",
+          "tile_14",
+          "tile_5",
+          "tile_9"
+        ],
+        "correct_order": [
+          "tile_1",
+          "tile_2",
+          "tile_3",
+          "tile_4",
+          "tile_5",
+          "tile_6",
+          "tile_7",
+          "tile_8",
+          "tile_9",
+          "tile_10",
+          "tile_11",
+          "tile_12",
+          "tile_13",
+          "tile_14",
+          "tile_15",
+          "tile_16"
+        ],
         "revealed_key": "CHRONOS",
-        "module_order": ["TEMPORÁLNÍ MOTOR", "FÁZOVÝ STABILIZÁTOR", "KRYSTAL ČASOVÉ KOTVY"]
+        "module_order": [
+          "TEMPORÁLNÍ MOTOR",
+          "FÁZOVÝ STABILIZÁTOR",
+          "KRYSTAL ČASOVÉ KOTVY"
+        ]
       },
-      "success_message": {"text": "Návratový vektor obnoven: rok 2037, čas 21:40, pořadí MOTOR → STABILIZÁTOR → KRYSTAL. Vraťte se k základně stroje času.", "mood": "relieved", "channel": "lost", "voice_id": "elara_return_vector", "audio_url": "/assets/voices/elara_return_vector.mp3"},
-      "failure_message": {"text": "Archiv vektor odmítl. Ověřte rok, čas i pořadí všech tří modulů.", "mood": "error", "channel": "general"},
+      "success_message": {
+        "text": "Návratový vektor obnoven: rok 2037, čas 21:40, pořadí MOTOR → STABILIZÁTOR → KRYSTAL. Vraťte se k základně stroje času.",
+        "mood": "relieved",
+        "channel": "lost",
+        "voice_id": "elara_return_vector",
+        "audio_url": "/assets/voices/elara_return_vector.mp3"
+      },
+      "failure_message": {
+        "text": "Archiv vektor odmítl. Ověřte rok, čas i pořadí všech tří modulů.",
+        "mood": "error",
+        "channel": "general"
+      },
       "hints": [
-        {"text": "Sledujte výrazné kabely, kruhové konstrukce a barevné světelné stopy přes okraje dílků.", "penalty": 15},
-        {"text": "Azurový motor patří doprostřed, jantarový systém vlevo a fialový krystal vpravo. Správný obraz odhalí sedmipísmenný klíč.", "penalty": 25},
-        {"text": "Použijte Vigenèrovu tabulku. Klíč CHRONOS opakujte nad celým archivním záznamem.", "penalty": 40}
+        {
+          "text": "Sledujte výrazné kabely, kruhové konstrukce a barevné světelné stopy přes okraje dílků.",
+          "penalty": 15
+        },
+        {
+          "text": "Azurový motor patří doprostřed, jantarový systém vlevo a fialový krystal vpravo. Správný obraz odhalí sedmipísmenný klíč.",
+          "penalty": 25
+        },
+        {
+          "text": "Použijte Vigenèrovu tabulku. Klíč CHRONOS opakujte nad celým archivním záznamem.",
+          "penalty": 40
+        }
       ]
     },
     "time_machine_finale": {
       "title": "Finální konzole stroje času",
       "type": "finale",
       "checkpoint_id": "time_machine_console",
-      "terminal": {"mode": "exclusive", "label": "Finální konzole stroje času"},
+      "terminal": {
+        "mode": "exclusive",
+        "label": "Finální konzole stroje času"
+      },
       "instructions": "Vložte všechny tři fyzické moduly do základny. Potom zadejte návratový rok, čas a přesné pořadí modulů získané v Archivu budoucnosti.",
       "year": "2037",
       "time": "21:40",
-      "module_order": ["TEMPORÁLNÍ MOTOR", "FÁZOVÝ STABILIZÁTOR", "KRYSTAL ČASOVÉ KOTVY"],
-      "module_labels": ["TEMPORÁLNÍ MOTOR", "FÁZOVÝ STABILIZÁTOR", "KRYSTAL ČASOVÉ KOTVY"],
-      "requires_checkpoints": ["reception_archive", "staircase_signal", "courtyard_minefield", "bowling_diagnostics", "timeline_calibration", "terrace_echo", "courtyard_alignment", "sports_archive", "sports_cipher", "future_archive"],
-      "requires_inventory": ["TEMPORÁLNÍ MOTOR", "FÁZOVÝ STABILIZÁTOR", "KRYSTAL ČASOVÉ KOTVY"],
-      "requires_flags": ["room_108_unlocked"],
+      "module_order": [
+        "TEMPORÁLNÍ MOTOR",
+        "FÁZOVÝ STABILIZÁTOR",
+        "KRYSTAL ČASOVÉ KOTVY"
+      ],
+      "module_labels": [
+        "TEMPORÁLNÍ MOTOR",
+        "FÁZOVÝ STABILIZÁTOR",
+        "KRYSTAL ČASOVÉ KOTVY"
+      ],
+      "requires_checkpoints": [
+        "reception_archive",
+        "staircase_signal",
+        "courtyard_minefield",
+        "bowling_diagnostics",
+        "timeline_calibration",
+        "terrace_echo",
+        "courtyard_alignment",
+        "sports_archive",
+        "sports_cipher",
+        "future_archive"
+      ],
+      "requires_inventory": [
+        "TEMPORÁLNÍ MOTOR",
+        "FÁZOVÝ STABILIZÁTOR",
+        "KRYSTAL ČASOVÉ KOTVY"
+      ],
+      "requires_flags": [
+        "room_108_unlocked"
+      ],
       "countdown_seconds": 10,
-      "rating_thresholds": {"1200": "CHRONOMISTR", "1000": "VÝZKUMNÝ TÝM", "0": "STABILIZOVÁNO"},
+      "rating_thresholds": {
+        "1200": "CHRONOMISTR",
+        "1000": "VÝZKUMNÝ TÝM",
+        "0": "STABILIZOVÁNO"
+      },
       "admin_solution": "2037 · 21:40 · TEMPORÁLNÍ MOTOR → FÁZOVÝ STABILIZÁTOR → KRYSTAL ČASOVÉ KOTVY",
-      "failure_message": {"text": "Synchronizace se rozpadá! Zadaný návratový vektor nesouhlasí s archivem budoucnosti.", "mood": "error", "channel": "lost"},
+      "failure_message": {
+        "text": "Synchronizace se rozpadá! Zadaný návratový vektor nesouhlasí s archivem budoucnosti.",
+        "mood": "error",
+        "channel": "lost"
+      },
       "success_messages": [
-        {"text": "Vektor přijat. Spouštím desetisekundovou stabilizační sekvenci. Držte se dál od kotvy!", "mood": "alert", "channel": "captain", "voice_id": "captain_final_countdown", "audio_url": "/assets/voices/captain_final_countdown.mp3"},
-        {"text": "Vidím vás! Časové vrstvy se překrývají… motor drží… jsem zpátky v Kraskově!", "mood": "relieved", "channel": "lost", "voice_id": "elara_returned", "audio_url": "/assets/voices/elara_returned.mp3"}
-      ]
+        {
+          "text": "Vektor přijat. Spouštím desetisekundovou stabilizační sekvenci. Držte se dál od kotvy!",
+          "mood": "alert",
+          "channel": "captain",
+          "voice_id": "captain_final_countdown",
+          "audio_url": "/assets/voices/captain_final_countdown.mp3"
+        },
+        {
+          "text": "Vidím vás! Časové vrstvy se překrývají… motor drží… jsem zpátky v Kraskově!",
+          "mood": "relieved",
+          "channel": "lost",
+          "voice_id": "elara_returned",
+          "audio_url": "/assets/voices/elara_returned.mp3"
+        }
+      ],
+      "presentation": {
+        "title": "NÁVRATOVÝ VEKTOR",
+        "launch_label": "SPUSTIT STROJ ČASU",
+        "solved_label": "ELARA ZACHRÁNĚNA · ČASOVÁ OSA STABILNÍ",
+        "module_image": "/assets/puzzles/time-machine-jigsaw.png",
+        "module_image_positions": {
+          "STABILIZÁTOR": "0%",
+          "MOTOR": "50%",
+          "KOTVA": "100%"
+        },
+        "completion": {
+          "title": "ELARA JE ZPÁTKY",
+          "text": "ČASOVÉ VRSTVY STABILIZOVÁNY · MISE SPLNĚNA",
+          "image": "/assets/characters/elara-outro.png",
+          "image_alt": "Doktorka Elara se vrací z časového portálu",
+          "audio": "/assets/voices/elara_returned.mp3"
+        }
+      }
     }
   },
   "checkpoints": {
@@ -410,111 +1596,288 @@
       "requires_phase": "navigating",
       "puzzle_id": "reception_deduction",
       "next_checkpoint": "staircase_signal",
-      "navigation_message": {"text": "Než opustíte recepci, použijte obnovený servisní otisk k odemčení virtuálního pokoje 108. Potom pokračujte ke schodišti; tam leží další časová kotva.", "mood": "focused", "channel": "captain"},
-      "rewards": {"flags": ["reception_archive_unlocked"]},
-      "message": {"text": "Časová kotva na recepci potvrzena. CHRONOMAPA obnovila recepční archiv.", "mood": "focused", "channel": "captain"}
+      "navigation_message": {
+        "text": "Než opustíte recepci, použijte obnovený servisní otisk k odemčení virtuálního pokoje 108. Potom pokračujte ke schodišti; tam leží další časová kotva.",
+        "mood": "focused",
+        "channel": "captain"
+      },
+      "rewards": {
+        "flags": [
+          "reception_archive_unlocked"
+        ]
+      },
+      "message": {
+        "text": "Časová kotva na recepci potvrzena. CHRONOMAPA obnovila recepční archiv.",
+        "mood": "focused",
+        "channel": "captain"
+      }
     },
     "staircase_signal": {
       "label": "Signál na schodišti",
       "token": "74c67eaf38ef4b72b22f5c971b7bb7bd",
-      "requires": ["reception_archive"],
+      "requires": [
+        "reception_archive"
+      ],
       "puzzle_id": "staircase_semaphore",
       "next_checkpoint": "courtyard_minefield",
-      "navigation_message": {"text": "Záznam skutečně ukazuje na bowling, ale přímá trasa je přerušená. Nejdřív aktivujte nestabilní kotvu na nádvoří a proveďte Elaru minovým polem.", "mood": "alert", "channel": "captain"},
-      "warning_if_missing_flag": {"flag": "room_108_unlocked", "message": {"text": "Schodišťová kotva reaguje, ale pokoj 108 jste nechali zamčený. Než se dostanete k finále, vraťte se k virtuálnímu panelu a použijte servisní otisk z recepce.", "mood": "tense", "channel": "lost"}},
-      "found_rewards": {"cipher_tools": ["semaphore"]},
-      "rewards": {"flags": ["bowling_route_unlocked"]},
-      "message": {"text": "Další časová kotva drží. Z trosek se podařilo obnovit poškozený obrazový záznam; jeho význam ale nedokážu z této vrstvy spolehlivě určit.", "mood": "relieved", "channel": "lost"}
+      "navigation_message": {
+        "text": "Záznam skutečně ukazuje na bowling, ale přímá trasa je přerušená. Nejdřív aktivujte nestabilní kotvu na nádvoří a proveďte Elaru minovým polem.",
+        "mood": "alert",
+        "channel": "captain"
+      },
+      "warning_if_missing_flag": {
+        "flag": "room_108_unlocked",
+        "message": {
+          "text": "Schodišťová kotva reaguje, ale pokoj 108 jste nechali zamčený. Než se dostanete k finále, vraťte se k virtuálnímu panelu a použijte servisní otisk z recepce.",
+          "mood": "tense",
+          "channel": "lost"
+        }
+      },
+      "found_rewards": {
+        "cipher_tools": [
+          "semaphore"
+        ]
+      },
+      "rewards": {
+        "flags": [
+          "bowling_route_unlocked"
+        ]
+      },
+      "message": {
+        "text": "Další časová kotva drží. Z trosek se podařilo obnovit poškozený obrazový záznam; jeho význam ale nedokážu z této vrstvy spolehlivě určit.",
+        "mood": "relieved",
+        "channel": "lost"
+      }
     },
     "bowling_diagnostics": {
       "label": "Binární diagnostika bowlingu",
       "token": "a9dc930b787a4be6a5344e524d56073b",
-      "requires": ["courtyard_minefield"],
+      "requires": [
+        "courtyard_minefield"
+      ],
       "puzzle_id": "bowling_binary",
       "next_checkpoint": "timeline_calibration",
-      "navigation_message": {"text": "Motor máme. Zůstaňte v prostoru bowlingu a přesuňte se ke křesílkům u drah. Najděte tam QR štítek označený KALIBRACE ČASOVÉ OSY, načtěte jej a potom otevřete záložku HÁDANKY.", "mood": "focused", "channel": "captain"},
-      "found_rewards": {"cipher_tools": ["binary_ascii"]},
-      "rewards": {"inventory": ["TEMPORÁLNÍ MOTOR"], "flags": ["temporal_motor_recovered"]},
-      "message": {"text": "Bowlingová kotva aktivní. Terminál obnovil binární diagnostický záznam a referenci ASCII.", "mood": "focused", "channel": "captain"}
+      "navigation_message": {
+        "text": "Motor máme. Zůstaňte v prostoru bowlingu a přesuňte se ke křesílkům u drah. Najděte tam QR štítek označený KALIBRACE ČASOVÉ OSY, načtěte jej a potom otevřete záložku HÁDANKY.",
+        "mood": "focused",
+        "channel": "captain"
+      },
+      "found_rewards": {
+        "cipher_tools": [
+          "binary_ascii"
+        ]
+      },
+      "rewards": {
+        "inventory": [
+          "TEMPORÁLNÍ MOTOR"
+        ],
+        "flags": [
+          "temporal_motor_recovered"
+        ]
+      },
+      "message": {
+        "text": "Bowlingová kotva aktivní. Terminál obnovil binární diagnostický záznam a referenci ASCII.",
+        "mood": "focused",
+        "channel": "captain"
+      }
     },
     "terrace_echo": {
       "label": "Chronální ozvěna u terasy",
       "token": "8fd7cd0a5c844702bc384665e864d335",
-      "requires": ["timeline_calibration"],
+      "requires": [
+        "timeline_calibration"
+      ],
       "puzzle_id": "terrace_morse",
       "next_checkpoint": "courtyard_alignment",
-      "navigation_message": {"text": "HŘIŠTĚ potvrzeno. Ve sportovním areálu přejděte na dětské hřiště a najděte tam QR kotvu Zarovnání časových uzlů; až potom půjde otevřít samotný sportovní archiv.", "mood": "focused", "channel": "captain"},
-      "rewards": {"inventory": ["FÁZOVÝ STABILIZÁTOR"], "flags": ["phase_stabilizer_recovered"]},
-      "message": {"text": "Kotva u terasy zachytila noční světelný přenos. Obrazový záznam byl uložen do archivu hádanek.", "mood": "alert", "channel": "lost"}
+      "navigation_message": {
+        "text": "HŘIŠTĚ potvrzeno. Ve sportovním areálu přejděte na dětské hřiště a najděte tam QR kotvu Zarovnání časových uzlů; až potom půjde otevřít samotný sportovní archiv.",
+        "mood": "focused",
+        "channel": "captain"
+      },
+      "rewards": {
+        "inventory": [
+          "FÁZOVÝ STABILIZÁTOR"
+        ],
+        "flags": [
+          "phase_stabilizer_recovered"
+        ]
+      },
+      "message": {
+        "text": "Kotva u terasy zachytila noční světelný přenos. Obrazový záznam byl uložen do archivu hádanek.",
+        "mood": "alert",
+        "channel": "lost"
+      }
     },
     "timeline_calibration": {
       "label": "Kalibrační terminál u křesílek bowlingu",
       "token": "9c6fa028b7614a669c9c43def9df1ba8",
-      "requires": ["bowling_diagnostics"],
+      "requires": [
+        "bowling_diagnostics"
+      ],
       "puzzle_id": "timeline_lines",
       "next_checkpoint": "terrace_echo",
-      "navigation_message": {"text": "Kalibrace odhalila další ozvěnu venku u terasy a rybníka. Hledejte tam časovou kotvu s nočním obrazovým přenosem.", "mood": "alert", "channel": "lost"},
-      "rewards": {"flags": ["timeline_calibrated"]},
-      "message": {"text": "Kalibrační terminál je aktivní. Dva časové proudy se rozpadají; srovnejte jejich uzly do stabilních řad.", "mood": "focused", "channel": "captain"}
+      "navigation_message": {
+        "text": "Kalibrace odhalila další ozvěnu venku u terasy a rybníka. Hledejte tam časovou kotvu s nočním obrazovým přenosem.",
+        "mood": "alert",
+        "channel": "lost"
+      },
+      "rewards": {
+        "flags": [
+          "timeline_calibrated"
+        ]
+      },
+      "message": {
+        "text": "Kalibrační terminál je aktivní. Dva časové proudy se rozpadají; srovnejte jejich uzly do stabilních řad.",
+        "mood": "focused",
+        "channel": "captain"
+      }
     },
     "sports_archive": {
       "label": "Archiv sportovního areálu",
       "token": "de724be50829411287a0536095cc9148",
-      "requires": ["courtyard_alignment"],
+      "requires": [
+        "courtyard_alignment"
+      ],
       "puzzle_id": "sports_sokoban",
       "next_checkpoint": "sports_cipher",
-      "navigation_message": {"text": "Napájení archivu drží. V jeho výstupu se objevily dvě části tabulky; přesuňte se ke sportovní šifrovací kotvě a složte je dohromady.", "mood": "focused", "channel": "captain"},
-      "rewards": {"cipher_tools": ["pigpen"]},
-      "message": {"text": "Sportovní archiv je nalezen, ale jeho servisní síť nemá napájení. Elara je v úplné tmě a mřížku vidíte jen vy na terminálu. Jeden z vás musí sledovat mapu a druhý ji navigovat přes interkom.", "mood": "focused", "channel": "captain"}
+      "navigation_message": {
+        "text": "Napájení archivu drží. V jeho výstupu se objevily dvě části tabulky; přesuňte se ke sportovní šifrovací kotvě a složte je dohromady.",
+        "mood": "focused",
+        "channel": "captain"
+      },
+      "rewards": {
+        "cipher_tools": [
+          "pigpen"
+        ]
+      },
+      "message": {
+        "text": "Sportovní archiv je nalezen, ale jeho servisní síť nemá napájení. Elara je v úplné tmě a mřížku vidíte jen vy na terminálu. Jeden z vás musí sledovat mapu a druhý ji navigovat přes interkom.",
+        "mood": "focused",
+        "channel": "captain"
+      }
     },
     "sports_cipher": {
       "label": "Sportovní šifrovací kotva",
       "token": "fbc646e76f0247d69589de21ea645f95",
-      "requires": ["sports_archive"],
+      "requires": [
+        "sports_archive"
+      ],
       "puzzle_id": "sports_pigpen",
       "next_checkpoint": "future_archive",
-      "navigation_message": {"text": "Máme všechny tři součásti. Chronomapa zpřístupnila Archiv budoucnosti; otevřete jeho kotvu a obnovte návratový vektor.", "mood": "relieved", "channel": "lost"},
-      "rewards": {"inventory": ["KRYSTAL ČASOVÉ KOTVY"], "flags": ["anchor_crystal_recovered", "future_archive_unlocked"]},
-      "message": {"text": "Obě části archivního otisku reagují. Spojte obnovená data a určete, jaké slovo ukrývají.", "mood": "focused", "channel": "captain"}
+      "navigation_message": {
+        "text": "Máme všechny tři součásti. Chronomapa zpřístupnila Archiv budoucnosti; otevřete jeho kotvu a obnovte návratový vektor.",
+        "mood": "relieved",
+        "channel": "lost"
+      },
+      "rewards": {
+        "inventory": [
+          "KRYSTAL ČASOVÉ KOTVY"
+        ],
+        "flags": [
+          "anchor_crystal_recovered",
+          "future_archive_unlocked"
+        ]
+      },
+      "message": {
+        "text": "Obě části archivního otisku reagují. Spojte obnovená data a určete, jaké slovo ukrývají.",
+        "mood": "focused",
+        "channel": "captain"
+      }
     },
     "future_archive": {
       "label": "Archiv budoucnosti",
       "token": "4dc33e89b217a3a439dbb96e31c59ea4",
-      "requires": ["sports_cipher"],
+      "requires": [
+        "sports_cipher"
+      ],
       "puzzle_id": "future_archive_cipher",
       "next_checkpoint": "time_machine_console",
-      "navigation_message": {"text": "Vektor je kompletní. Vraťte se do startovní konferenční místnosti k finální konzoli stroje času.", "mood": "alert", "channel": "captain"},
-      "found_rewards": {"cipher_tools": ["classical"]},
-      "rewards": {"flags": ["return_vector_recovered"]},
-      "message": {"text": "Archiv budoucnosti je otevřený. Poškozený obraz stroje času ukrývá návratový vektor pro Elaru.", "mood": "alert", "channel": "lost"}
+      "navigation_message": {
+        "text": "Vektor je kompletní. Vraťte se do startovní konferenční místnosti k finální konzoli stroje času.",
+        "mood": "alert",
+        "channel": "captain"
+      },
+      "found_rewards": {
+        "cipher_tools": [
+          "classical"
+        ]
+      },
+      "rewards": {
+        "flags": [
+          "return_vector_recovered"
+        ]
+      },
+      "message": {
+        "text": "Archiv budoucnosti je otevřený. Poškozený obraz stroje času ukrývá návratový vektor pro Elaru.",
+        "mood": "alert",
+        "channel": "lost"
+      }
     },
     "time_machine_console": {
       "label": "Finální konzole stroje času",
       "token": "b9ae752e80e5d4d85965e805bbc4b62f",
-      "requires": ["future_archive"],
+      "requires": [
+        "future_archive"
+      ],
       "puzzle_id": "time_machine_finale",
-      "rewards": {"flags": ["elara_rescued"]},
-      "message": {"text": "Základna stroje času je online. Terminál čeká na tři moduly a návratový vektor.", "mood": "alert", "channel": "captain"}
+      "rewards": {
+        "flags": [
+          "elara_rescued"
+        ]
+      },
+      "message": {
+        "text": "Základna stroje času je online. Terminál čeká na tři moduly a návratový vektor.",
+        "mood": "alert",
+        "channel": "captain"
+      }
     },
     "courtyard_alignment": {
       "label": "Zarovnání časových uzlů",
       "token": "cb2ee52d5ae74fa6b68f94f59db75d63",
-      "requires": ["terrace_echo"],
+      "requires": [
+        "terrace_echo"
+      ],
       "puzzle_id": "temporal_triad",
       "next_checkpoint": "sports_archive",
-      "navigation_message": {"text": "Uzly drží. Teď můžete pokračovat k Archivu sportovního areálu a obnovit jeho servisní síť.", "mood": "relieved", "channel": "lost"},
-      "rewards": {"flags": ["temporal_nodes_aligned"]},
-      "message": {"text":"Trojice nestabilních os čeká na zarovnání. Zvolte barvy uzlů a propojte všechny směry.","mood":"focused","channel":"captain"}
+      "navigation_message": {
+        "text": "Uzly drží. Teď můžete pokračovat k Archivu sportovního areálu a obnovit jeho servisní síť.",
+        "mood": "relieved",
+        "channel": "lost"
+      },
+      "rewards": {
+        "flags": [
+          "temporal_nodes_aligned"
+        ]
+      },
+      "message": {
+        "text": "Trojice nestabilních os čeká na zarovnání. Zvolte barvy uzlů a propojte všechny směry.",
+        "mood": "focused",
+        "channel": "captain"
+      }
     },
     "courtyard_minefield": {
       "label": "Nestabilní nádvoří",
       "token": "6b0f716a2a264cc783d182b93f99a531",
-      "requires": ["staircase_signal"],
+      "requires": [
+        "staircase_signal"
+      ],
       "puzzle_id": "courtyard_karel",
       "next_checkpoint": "bowling_diagnostics",
-      "navigation_message": {"text": "Nádvoří je průchodné. Teď už můžete bezpečně pokračovat na bowling a aktivovat diagnostickou kotvu u kuželek.", "mood": "relieved", "channel": "lost"},
-      "rewards": {"flags": ["courtyard_route_stable"]},
-      "message": {"text": "Sonda zachytila nestabilní časová pole. Elara vidí jen tmu; rozdělte si mapu a navigaci.", "mood": "tense", "channel": "captain"}
+      "navigation_message": {
+        "text": "Nádvoří je průchodné. Teď už můžete bezpečně pokračovat na bowling a aktivovat diagnostickou kotvu u kuželek.",
+        "mood": "relieved",
+        "channel": "lost"
+      },
+      "rewards": {
+        "flags": [
+          "courtyard_route_stable"
+        ]
+      },
+      "message": {
+        "text": "Sonda zachytila nestabilní časová pole. Elara vidí jen tmu; rozdělte si mapu a navigaci.",
+        "mood": "tense",
+        "channel": "captain"
+      }
     }
   },
   "room_defaults": {
@@ -540,5 +1903,683 @@
       "mood": "alert",
       "channel": "lost"
     }
-  }
+  },
+  "phase_engine": {
+    "initial_phase": "comms_offline",
+    "completion_phase": "portal_open",
+    "transitions": {
+      "comms_offline": {
+        "event": "player.message",
+        "match": "any",
+        "next_phase": "searching_lost"
+      },
+      "searching_lost": {
+        "event": "player.message",
+        "match": "contains",
+        "value": "734",
+        "next_phase": "navigating",
+        "set_flags": {
+          "chronomap_unlocked": true
+        }
+      }
+    },
+    "restore_phase_aliases": {
+      "lost_connected": "navigating",
+      "connection_lost": "navigating"
+    },
+    "restore_flags_by_phase": {
+      "navigating": {
+        "chronomap_unlocked": true
+      },
+      "portal_open": {
+        "chronomap_unlocked": true
+      }
+    }
+  },
+  "puzzle_components": {
+    "logic_grid": {
+      "adapter": "answer"
+    },
+    "semaphore": {
+      "adapter": "answer"
+    },
+    "binary_image": {
+      "adapter": "answer"
+    },
+    "morse_image": {
+      "adapter": "answer"
+    },
+    "pigpen": {
+      "adapter": "answer"
+    },
+    "line_game": {
+      "adapter": "line_game"
+    },
+    "mine_karel": {
+      "adapter": "mine_karel"
+    },
+    "triad": {
+      "adapter": "triad"
+    },
+    "sokoban": {
+      "adapter": "sokoban"
+    },
+    "archive_vector": {
+      "adapter": "archive_vector"
+    },
+    "finale": {
+      "adapter": "finale"
+    }
+  },
+  "presentation": {
+    "initial_tab": "intercom",
+    "labels": {
+      "intercom": "INTERKOM",
+      "map": "CHRONOMAPA",
+      "heading": "INTERKOM — SEKTOR 4",
+      "lobby": "CHRONOTERMINÁL: NOVÁ MISE"
+    },
+    "show_solved": false,
+    "onboarding": false,
+    "map_layout": {
+      "rows": [
+        [
+          "Pokoj 101",
+          "Pokoj 102",
+          "Pokoj 103"
+        ],
+        [
+          "Východní chodba"
+        ],
+        [
+          "Sklad",
+          "Pokoj 104",
+          "Schodiště"
+        ]
+      ],
+      "description": "Cíl mise: aktivujte časové kotvy a získejte tři součásti stroje času. Neověřené oblasti mapy budou doplněny po průzkumu hotelu."
+    }
+  },
+  "components": {
+    "intercom": {
+      "enabled": true,
+      "channels": [
+        {
+          "id": "general",
+          "label": "sys_log",
+          "sender": "Systém",
+          "role": "system",
+          "avatar_initials": "SYS",
+          "voice": {
+            "rate": 0.9,
+            "pitch": 1.08
+          }
+        },
+        {
+          "id": "captain",
+          "label": "kapitánka",
+          "sender": "Kapitánka",
+          "avatar_initials": "KAP",
+          "voice": {
+            "rate": 0.96,
+            "pitch": 0.92
+          }
+        },
+        {
+          "id": "lost",
+          "label": "ztracená_sig",
+          "sender": "Ztracená",
+          "command_adapters": [
+            "sokoban",
+            "mine_karel"
+          ],
+          "avatar_initials": "ZTR",
+          "voice": {
+            "rate": 0.9,
+            "pitch": 1.08
+          }
+        },
+        {
+          "id": "support",
+          "label": "podpora",
+          "sender": "Game Master",
+          "role": "support",
+          "avatar_initials": "GM",
+          "voice": {
+            "rate": 0.9,
+            "pitch": 1.08
+          }
+        }
+      ]
+    },
+    "map": {
+      "enabled": true
+    },
+    "puzzles": {
+      "enabled": true
+    },
+    "scanner": {
+      "enabled": true
+    },
+    "leaderboard": {
+      "enabled": true
+    },
+    "world_2d": {
+      "enabled": true
+    },
+    "world_3d": {
+      "enabled": true,
+      "url": "chronos-webgl/dist/index.html?world=./worlds/chronos-institute.json"
+    },
+    "device_roles": {
+      "enabled": true
+    },
+    "voice": {
+      "enabled": true
+    },
+    "sound": {
+      "enabled": true
+    },
+    "avatars": {
+      "enabled": true
+    },
+    "cipher_tools": {
+      "enabled": true
+    },
+    "selfie": {
+      "enabled": true
+    },
+    "visual_effects": {
+      "enabled": true
+    }
+  },
+  "spatial_fallback": {
+    "floor_names": {
+      "0": "PŘÍZEMÍ · VEŘEJNÝ AREÁL",
+      "1": "1. PATRO · UBIKACE",
+      "-1": "PODZEMÍ · LABORATOŘE"
+    },
+    "checkpoints": [
+      {
+        "id": "reception_archive",
+        "name": "Recepční archiv",
+        "x": 0,
+        "y": 17,
+        "floor": 0
+      },
+      {
+        "id": "staircase_signal",
+        "name": "Signál na schodišti",
+        "x": 0,
+        "y": -5,
+        "floor": 1
+      },
+      {
+        "id": "courtyard_minefield",
+        "name": "Nestabilní nádvoří",
+        "x": 18,
+        "y": 11,
+        "floor": 0
+      },
+      {
+        "id": "bowling_diagnostics",
+        "name": "Binární diagnostika bowlingu",
+        "x": -23,
+        "y": -7,
+        "floor": 0
+      },
+      {
+        "id": "timeline_calibration",
+        "name": "Kalibrační terminál u křesílek bowlingu",
+        "x": -17,
+        "y": -15,
+        "floor": 0
+      },
+      {
+        "id": "terrace_echo",
+        "name": "Chronální ozvěna u terasy",
+        "x": 25,
+        "y": 16,
+        "floor": 0
+      },
+      {
+        "id": "courtyard_alignment",
+        "name": "Zarovnání časových uzlů",
+        "x": 15,
+        "y": -6,
+        "floor": 0
+      },
+      {
+        "id": "sports_archive",
+        "name": "Archiv sportovního areálu",
+        "x": 25,
+        "y": -8,
+        "floor": 0
+      },
+      {
+        "id": "sports_cipher",
+        "name": "Sportovní šifrovací kotva",
+        "x": 17,
+        "y": -17,
+        "floor": 0
+      },
+      {
+        "id": "future_archive",
+        "name": "Archiv budoucnosti",
+        "x": -14,
+        "y": -11,
+        "floor": -1
+      },
+      {
+        "id": "time_machine_console",
+        "name": "Finální konzole stroje času",
+        "x": 14,
+        "y": -11,
+        "floor": -1
+      }
+    ],
+    "rooms": [
+      {
+        "floor": 0,
+        "name": "RECEPCE",
+        "x1": -11,
+        "y1": 8,
+        "x2": 11,
+        "y2": 23,
+        "color": "#87959c"
+      },
+      {
+        "floor": 0,
+        "name": "BOWLING",
+        "x1": -33,
+        "y1": -20,
+        "x2": -10,
+        "y2": 5,
+        "color": "#765c4b"
+      },
+      {
+        "floor": 0,
+        "name": "SPORTOVNÍ AREÁL",
+        "x1": 10,
+        "y1": -21,
+        "x2": 33,
+        "y2": 8,
+        "color": "#416d4d"
+      },
+      {
+        "floor": 0,
+        "name": "TERASA",
+        "x1": 12,
+        "y1": 9,
+        "x2": 33,
+        "y2": 23,
+        "color": "#6d7652"
+      },
+      {
+        "floor": 0,
+        "name": "CENTRÁLNÍ HALA",
+        "x1": -9,
+        "y1": -20,
+        "x2": 9,
+        "y2": 7,
+        "color": "#54636a"
+      },
+      {
+        "floor": -1,
+        "name": "BIOLOGICKÁ LABORATOŘ",
+        "x1": -23,
+        "y1": -18,
+        "x2": -5,
+        "y2": 8,
+        "color": "#507c78"
+      },
+      {
+        "floor": -1,
+        "name": "CHRONÁLNÍ LABORATOŘ",
+        "x1": 5,
+        "y1": -18,
+        "x2": 23,
+        "y2": 8,
+        "color": "#527b91"
+      },
+      {
+        "floor": -1,
+        "name": "PODZEMNÍ KORIDOR",
+        "x1": -23,
+        "y1": 9,
+        "x2": 23,
+        "y2": 18,
+        "color": "#46575d"
+      },
+      {
+        "floor": 1,
+        "name": "UBIKACE A",
+        "x1": -23,
+        "y1": -17,
+        "x2": -5,
+        "y2": 15,
+        "color": "#8c765e"
+      },
+      {
+        "floor": 1,
+        "name": "UBIKACE B",
+        "x1": 5,
+        "y1": -17,
+        "x2": 23,
+        "y2": 15,
+        "color": "#806b59"
+      },
+      {
+        "floor": 1,
+        "name": "SPOLEČENSKÁ HALA",
+        "x1": -4,
+        "y1": -17,
+        "x2": 4,
+        "y2": 15,
+        "color": "#62696b"
+      }
+    ],
+    "walls": [
+      {
+        "x1": -34,
+        "y1": -22,
+        "x2": 34,
+        "y2": -22,
+        "zone": "PLÁŠŤ",
+        "color": "#65747b",
+        "floor": 0
+      },
+      {
+        "x1": 34,
+        "y1": -22,
+        "x2": 34,
+        "y2": 24,
+        "zone": "PLÁŠŤ",
+        "color": "#65747b",
+        "floor": 0
+      },
+      {
+        "x1": 34,
+        "y1": 24,
+        "x2": -34,
+        "y2": 24,
+        "zone": "PLÁŠŤ",
+        "color": "#65747b",
+        "floor": 0
+      },
+      {
+        "x1": -34,
+        "y1": 24,
+        "x2": -34,
+        "y2": -22,
+        "zone": "PLÁŠŤ",
+        "color": "#65747b",
+        "floor": 0
+      },
+      {
+        "x1": -10,
+        "y1": -22,
+        "x2": -10,
+        "y2": -3,
+        "zone": "BOWLING",
+        "color": "#91735d",
+        "floor": 0
+      },
+      {
+        "x1": -10,
+        "y1": 3,
+        "x2": -10,
+        "y2": 24,
+        "zone": "RECEPCE",
+        "color": "#91735d",
+        "floor": 0
+      },
+      {
+        "x1": 10,
+        "y1": -22,
+        "x2": 10,
+        "y2": -3,
+        "zone": "SPORT",
+        "color": "#56885d",
+        "floor": 0
+      },
+      {
+        "x1": 10,
+        "y1": 3,
+        "x2": 10,
+        "y2": 24,
+        "zone": "TERASA",
+        "color": "#56885d",
+        "floor": 0
+      },
+      {
+        "x1": -10,
+        "y1": 7,
+        "x2": -3,
+        "y2": 7,
+        "zone": "RECEPCE",
+        "color": "#9ca7aa",
+        "floor": 0
+      },
+      {
+        "x1": 3,
+        "y1": 7,
+        "x2": 10,
+        "y2": 7,
+        "zone": "RECEPCE",
+        "color": "#9ca7aa",
+        "floor": 0
+      },
+      {
+        "x1": -24,
+        "y1": -19,
+        "x2": 24,
+        "y2": -19,
+        "zone": "PLÁŠŤ",
+        "color": "#547079",
+        "floor": -1
+      },
+      {
+        "x1": 24,
+        "y1": -19,
+        "x2": 24,
+        "y2": 19,
+        "zone": "PLÁŠŤ",
+        "color": "#547079",
+        "floor": -1
+      },
+      {
+        "x1": 24,
+        "y1": 19,
+        "x2": -24,
+        "y2": 19,
+        "zone": "PLÁŠŤ",
+        "color": "#547079",
+        "floor": -1
+      },
+      {
+        "x1": -24,
+        "y1": 19,
+        "x2": -24,
+        "y2": -19,
+        "zone": "PLÁŠŤ",
+        "color": "#547079",
+        "floor": -1
+      },
+      {
+        "x1": -5,
+        "y1": -19,
+        "x2": -5,
+        "y2": 7,
+        "zone": "LAB A",
+        "color": "#60918b",
+        "floor": -1
+      },
+      {
+        "x1": -5,
+        "y1": 11,
+        "x2": -5,
+        "y2": 19,
+        "zone": "LAB A",
+        "color": "#60918b",
+        "floor": -1
+      },
+      {
+        "x1": 5,
+        "y1": -19,
+        "x2": 5,
+        "y2": 7,
+        "zone": "LAB B",
+        "color": "#608ca0",
+        "floor": -1
+      },
+      {
+        "x1": 5,
+        "y1": 11,
+        "x2": 5,
+        "y2": 19,
+        "zone": "LAB B",
+        "color": "#608ca0",
+        "floor": -1
+      },
+      {
+        "x1": -24,
+        "y1": -18,
+        "x2": 24,
+        "y2": -18,
+        "zone": "PLÁŠŤ",
+        "color": "#796b61",
+        "floor": 1
+      },
+      {
+        "x1": 24,
+        "y1": -18,
+        "x2": 24,
+        "y2": 16,
+        "zone": "PLÁŠŤ",
+        "color": "#796b61",
+        "floor": 1
+      },
+      {
+        "x1": 24,
+        "y1": 16,
+        "x2": -24,
+        "y2": 16,
+        "zone": "PLÁŠŤ",
+        "color": "#796b61",
+        "floor": 1
+      },
+      {
+        "x1": -24,
+        "y1": 16,
+        "x2": -24,
+        "y2": -18,
+        "zone": "PLÁŠŤ",
+        "color": "#796b61",
+        "floor": 1
+      },
+      {
+        "x1": -5,
+        "y1": -18,
+        "x2": -5,
+        "y2": -4,
+        "zone": "UBIKACE A",
+        "color": "#917960",
+        "floor": 1
+      },
+      {
+        "x1": -5,
+        "y1": 2,
+        "x2": -5,
+        "y2": 16,
+        "zone": "UBIKACE A",
+        "color": "#917960",
+        "floor": 1
+      },
+      {
+        "x1": 5,
+        "y1": -18,
+        "x2": 5,
+        "y2": -4,
+        "zone": "UBIKACE B",
+        "color": "#917960",
+        "floor": 1
+      },
+      {
+        "x1": 5,
+        "y1": 2,
+        "x2": 5,
+        "y2": 16,
+        "zone": "UBIKACE B",
+        "color": "#917960",
+        "floor": 1
+      }
+    ],
+    "portals": [
+      {
+        "floor": 0,
+        "x": 0,
+        "y": 1,
+        "to": 1,
+        "toX": 0,
+        "toY": 1,
+        "label": "SCHODIŠTĚ NA UBIKACE"
+      },
+      {
+        "floor": 1,
+        "x": 0,
+        "y": 1,
+        "to": 0,
+        "toX": 0,
+        "toY": 1,
+        "label": "SCHODIŠTĚ DO PŘÍZEMÍ"
+      },
+      {
+        "floor": 0,
+        "x": 0,
+        "y": -8,
+        "to": -1,
+        "toX": 0,
+        "toY": 13,
+        "label": "VÝTAH DO LABORATOŘÍ"
+      },
+      {
+        "floor": -1,
+        "x": 0,
+        "y": 13,
+        "to": 0,
+        "toX": 0,
+        "toY": -8,
+        "label": "VÝTAH DO PŘÍZEMÍ"
+      }
+    ],
+    "spawn": {
+      "x": 0,
+      "y": 19,
+      "floor": 0,
+      "heading": -1.5707963267948966
+    }
+  },
+  "assets": [
+    "assets/branding/mensa-cesko-logo.png",
+    "assets/characters/elara-outro.png",
+    "assets/puzzles/elara-clock-gallery.png",
+    "assets/puzzles/bowling-binary-motor-v3.png",
+    "assets/puzzles/terrace-morse-cats-hriste-v2.png",
+    "assets/puzzles/sports-pigpen-hodiny.svg",
+    "assets/puzzles/time-machine-jigsaw.png",
+    "assets/textures/pardubice/facades.json",
+    "assets/textures/pardubice/zelenabrana-facade-v2.png",
+    "assets/textures/pardubice/zelenabrana-tower-east-v1.png",
+    "assets/textures/pardubice/pernstynske-se-frontage-v1.png",
+    "assets/voices/captain_crystal_recovered.mp3",
+    "assets/voices/captain_final_countdown.mp3",
+    "assets/voices/captain_first_contact.mp3",
+    "assets/voices/captain_motor_recovered.mp3",
+    "assets/voices/elara_first_contact.mp3",
+    "assets/voices/elara_return_vector.mp3",
+    "assets/voices/elara_returned.mp3",
+    "assets/voices/elara_stabilizer_recovered.mp3",
+    "assets/voices/elara_temporal_reveal.mp3"
+  ]
 }

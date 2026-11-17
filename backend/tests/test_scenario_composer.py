@@ -22,8 +22,8 @@ class ScenarioComposerTest(unittest.TestCase):
         compiled = compose_files(TEMPLATE_PATH, REALIZATION_PATH)
         legacy = json.loads(LEGACY_PATH.read_text(encoding="utf-8"))
 
-        phase_engine = compiled.data.pop("phase_engine")
-        puzzle_components = compiled.data.pop("puzzle_components")
+        phase_engine = compiled.data["phase_engine"]
+        puzzle_components = compiled.data["puzzle_components"]
         self.assertEqual(compiled.data, legacy)
         self.assertEqual(phase_engine["initial_phase"], "comms_offline")
         self.assertEqual(phase_engine["transitions"]["searching_lost"]["next_phase"], "navigating")

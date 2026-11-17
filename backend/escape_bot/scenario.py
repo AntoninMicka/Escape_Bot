@@ -275,10 +275,24 @@ def build_scenario_progress(scenario: Scenario, state: dict[str, Any]) -> dict[s
         "total_nodes": len(nodes),
         "world": scenario.data.get("world", {}),
         "testing": scenario.data.get("testing", {}),
+        "presentation": scenario.data.get("presentation", {}),
+        "components": scenario.data.get("components", {}),
+        "spatial_fallback": scenario.data.get("spatial_fallback"),
     }
 
 
 def validate_execution_settings(scenario: Scenario) -> None:
+    components = scenario.data.get("components", {})
+    for name, component in components.items():
+        if not isinstance(component, dict) or not isinstance(component.get("enabled"), bool):
+            raise ValueError(f"Komponenta {name} musí mít přepínač enabled.")
+    intercom = components.get("intercom", {})
+    if intercom.get("enabled"):
+        import re
+        channels = intercom.get("channels", [])
+        ids = [channel.get("id", "") for channel in channels]
+        if not channels or len(ids) != len(set(ids)) or any(not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,63}", id) for id in ids) or any(not channel.get("label") or not channel.get("sender") for channel in channels):
+            raise ValueError("Neplatní adresáti interkomu.")
     execution = scenario.data.get("execution", {})
     policy = execution.get("offline_engine", "disabled")
     if policy not in {"disabled", "optional", "required"}:
@@ -291,7 +305,7 @@ def validate_execution_settings(scenario: Scenario) -> None:
     draft = scenario.data.get("publication_status") == "draft"
     for checkpoint_id, checkpoint in scenario.data.get("checkpoints", {}).items():
         puzzle = scenario.data.get("puzzles", {}).get(checkpoint.get("puzzle_id"), {})
-        if puzzle.get("type") != "answer" or puzzle.get("checkpoint_id") != checkpoint_id:
+        if scenario.data.get("puzzle_components", {}).get(puzzle.get("type"), {}).get("adapter", puzzle.get("type")) != "answer" or puzzle.get("checkpoint_id") != checkpoint_id:
             raise ValueError("Neplatná vazba úlohy na checkpoint.")
         if checkpoint.get("activation") not in {"position", "automatic"}:
             raise ValueError("Neplatná aktivace checkpointu.")

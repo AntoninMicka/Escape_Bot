@@ -161,6 +161,59 @@
     },
     "world": {
       "type": "object"
+    },
+    "components.intercom.enabled": {
+      "type": "boolean"
+    },
+    "components.map.enabled": {
+      "type": "boolean"
+    },
+    "components.puzzles.enabled": {
+      "type": "boolean"
+    },
+    "components.scanner.enabled": {
+      "type": "boolean"
+    },
+    "components.leaderboard.enabled": {
+      "type": "boolean"
+    },
+    "components.world_2d.enabled": {
+      "type": "boolean"
+    },
+    "components.world_3d.enabled": {
+      "type": "boolean"
+    },
+    "components.device_roles.enabled": {
+      "type": "boolean"
+    },
+    "components.voice.enabled": {
+      "type": "boolean"
+    },
+    "components.sound.enabled": {
+      "type": "boolean"
+    },
+    "components.avatars.enabled": {
+      "type": "boolean"
+    },
+    "components.cipher_tools.enabled": {
+      "type": "boolean"
+    },
+    "components.selfie.enabled": {
+      "type": "boolean"
+    },
+    "components.visual_effects.enabled": {
+      "type": "boolean"
+    },
+    "components.intercom.channels": {
+      "type": "array"
+    },
+    "components.world_3d.url": {
+      "type": "string",
+      "required": false
+    },
+    "components.map.available_from_start": {
+      "type": "boolean",
+      "required": false
     }
   },
   "node_contracts": {
@@ -1329,6 +1382,28 @@
           "text": "Jsem na druhé straně. Trasa je stabilní a přístup k dalšímu hotelovému uzlu se otevřel.",
           "mood": "relieved",
           "channel": "lost"
+        },
+        "feedback": {
+          "channel": "lost",
+          "messages": {
+            "command_ack": "Rozumím sekvenci: {understood}. Provádím.",
+            "hit_mine": "Pozor! Narazila jsem na nestabilní pole a nouzový systém mě vrátil na začátek.",
+            "blocked": "Tudy cesta nevede. Poslední povel by mě vyvedl mimo stabilní oblast.",
+            "clue_clear": "Okolí je čisté, sonda nehlásí žádnou anomálii.",
+            "clue_revisited": "Toto pole už znám. Sonda stále hlásí {clue} okolních anomálií.",
+            "clue_high": "Silné rušení. V osmi okolních polích jsou {clue} anomálie.",
+            "clue_near": "Sonda hlásí {clue} okolní anomálie. Postupuji opatrně.",
+            "speaker_warning": "Počkejte! Teď na mě mluví někdo jiný než před chvílí. V téhle tmě se podle překřikujících hlasů opravdu orientovat nedá — domluvte si jednoho navigátora!",
+            "summary_blocked": "Provedla jsem {executed} z {requested} kroků. Další pohyb blokuje stěna nebo energetický článek.",
+            "summary_success": "Sekvence potvrzena: {executed} kroků, přesunuté články: {pushes}.",
+            "level_complete": " Úroveň je stabilní; přepínám na další servisní sektor.",
+            "undo": "Vrátila jsem poslední krok.",
+            "undo_empty": "Nemám žádný krok, ke kterému se mohu vrátit.",
+            "reset": "Vracíme se k poslední stabilní časové kotvě. Mřížka je znovu v počáteční poloze."
+          },
+          "voices": {
+            "hit_mine": "elara_anomaly_hit"
+          }
         }
       },
       "temporal_triad": {
@@ -1451,6 +1526,28 @@
           "text": "Článek se v této poloze nepohne. Potřebuji se k němu dostat z jiné strany.",
           "mood": "error",
           "channel": "lost"
+        },
+        "feedback": {
+          "channel": "lost",
+          "messages": {
+            "command_ack": "Rozumím sekvenci: {understood}. Provádím.",
+            "hit_mine": "Pozor! Narazila jsem na nestabilní pole a nouzový systém mě vrátil na začátek.",
+            "blocked": "Tudy cesta nevede. Poslední povel by mě vyvedl mimo stabilní oblast.",
+            "clue_clear": "Okolí je čisté, sonda nehlásí žádnou anomálii.",
+            "clue_revisited": "Toto pole už znám. Sonda stále hlásí {clue} okolních anomálií.",
+            "clue_high": "Silné rušení. V osmi okolních polích jsou {clue} anomálie.",
+            "clue_near": "Sonda hlásí {clue} okolní anomálie. Postupuji opatrně.",
+            "speaker_warning": "Počkejte! Teď na mě mluví někdo jiný než před chvílí. V téhle tmě se podle překřikujících hlasů opravdu orientovat nedá — domluvte si jednoho navigátora!",
+            "summary_blocked": "Provedla jsem {executed} z {requested} kroků. Další pohyb blokuje stěna nebo energetický článek.",
+            "summary_success": "Sekvence potvrzena: {executed} kroků, přesunuté články: {pushes}.",
+            "level_complete": " Úroveň je stabilní; přepínám na další servisní sektor.",
+            "undo": "Vrátila jsem poslední krok.",
+            "undo_empty": "Nemám žádný krok, ke kterému se mohu vrátit.",
+            "reset": "Vracíme se k poslední stabilní časové kotvě. Mřížka je znovu v počáteční poloze."
+          },
+          "voices": {
+            "hit_mine": "elara_anomaly_hit"
+          }
         }
       },
       "sports_pigpen": {
@@ -1557,7 +1654,25 @@
             "voice_id": "elara_returned",
             "audio_url": "/assets/voices/elara_returned.mp3"
           }
-        ]
+        ],
+        "presentation": {
+          "title": "NÁVRATOVÝ VEKTOR",
+          "launch_label": "SPUSTIT STROJ ČASU",
+          "solved_label": "ELARA ZACHRÁNĚNA · ČASOVÁ OSA STABILNÍ",
+          "module_image": "/assets/puzzles/time-machine-jigsaw.png",
+          "module_image_positions": {
+            "STABILIZÁTOR": "0%",
+            "MOTOR": "50%",
+            "KOTVA": "100%"
+          },
+          "completion": {
+            "title": "ELARA JE ZPÁTKY",
+            "text": "ČASOVÉ VRSTVY STABILIZOVÁNY · MISE SPLNĚNA",
+            "image": "/assets/characters/elara-outro.png",
+            "image_alt": "Doktorka Elara se vrací z časového portálu",
+            "audio": "/assets/voices/elara_returned.mp3"
+          }
+        }
       }
     },
     "checkpoints": {
@@ -1936,6 +2051,60 @@
     },
     "world": {
       "$var": "world"
-    }
+    },
+    "presentation": {
+      "initial_tab": "intercom",
+      "labels": {
+        "intercom": "INTERKOM",
+        "map": "CHRONOMAPA",
+        "heading": "INTERKOM — SEKTOR 4",
+        "lobby": "CHRONOTERMINÁL: NOVÁ MISE"
+      },
+      "show_solved": false,
+      "onboarding": false,
+      "map_layout": {
+        "rows": [
+          [
+            "Pokoj 101",
+            "Pokoj 102",
+            "Pokoj 103"
+          ],
+          [
+            "Východní chodba"
+          ],
+          [
+            "Sklad",
+            "Pokoj 104",
+            "Schodiště"
+          ]
+        ],
+        "description": "Cíl mise: aktivujte časové kotvy a získejte tři součásti stroje času. Neověřené oblasti mapy budou doplněny po průzkumu hotelu."
+      }
+    },
+    "components": {
+      "$var": "components"
+    },
+    "assets": [
+      "assets/branding/mensa-cesko-logo.png",
+      "assets/characters/elara-outro.png",
+      "assets/puzzles/elara-clock-gallery.png",
+      "assets/puzzles/bowling-binary-motor-v3.png",
+      "assets/puzzles/terrace-morse-cats-hriste-v2.png",
+      "assets/puzzles/sports-pigpen-hodiny.svg",
+      "assets/puzzles/time-machine-jigsaw.png",
+      "assets/textures/pardubice/facades.json",
+      "assets/textures/pardubice/zelenabrana-facade-v2.png",
+      "assets/textures/pardubice/zelenabrana-tower-east-v1.png",
+      "assets/textures/pardubice/pernstynske-se-frontage-v1.png",
+      "assets/voices/captain_crystal_recovered.mp3",
+      "assets/voices/captain_final_countdown.mp3",
+      "assets/voices/captain_first_contact.mp3",
+      "assets/voices/captain_motor_recovered.mp3",
+      "assets/voices/elara_first_contact.mp3",
+      "assets/voices/elara_return_vector.mp3",
+      "assets/voices/elara_returned.mp3",
+      "assets/voices/elara_stabilizer_recovered.mp3",
+      "assets/voices/elara_temporal_reveal.mp3"
+    ]
   }
 }
