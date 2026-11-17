@@ -78,7 +78,11 @@
     "archive_games": {},
     "event_history": [],
     "game_exclusions": {},
-    "game_results": {}
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   },
   "9b7f096a-977b-4d11-bbf8-a356625baf2e": {
     "phase": "searching_lost",
@@ -318,7 +322,11 @@
     "archive_games": {},
     "event_history": [],
     "game_exclusions": {},
-    "game_results": {}
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   },
   "qzqaj5twdc": {
     "phase": "searching_lost",
@@ -384,7 +392,11 @@
     "archive_games": {},
     "event_history": [],
     "game_exclusions": {},
-    "game_results": {}
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   },
   "srxexaafxbg": {
     "phase": "comms_offline",
@@ -415,7 +427,11 @@
     "archive_games": {},
     "event_history": [],
     "game_exclusions": {},
-    "game_results": {}
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   },
   "90431b0b-0031-4de1-8b05-6e0455a8b4ae": {
     "phase": "searching_lost",
@@ -478,7 +494,11 @@
     "archive_games": {},
     "event_history": [],
     "game_exclusions": {},
-    "game_results": {}
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   },
   "fbb8aa23-4fb1-4ef1-ab28-a545fc0faa61": {
     "phase": "searching_lost",
@@ -646,7 +666,11 @@
     "archive_games": {},
     "event_history": [],
     "game_exclusions": {},
-    "game_results": {}
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   },
   "5eda3e51-e7e8-4705-855d-907bb69e5ad2": {
     "phase": "comms_offline",
@@ -677,7 +701,11 @@
     "archive_games": {},
     "event_history": [],
     "game_exclusions": {},
-    "game_results": {}
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   },
   "0806baf4-129c-4bd8-b2a1-491ffc761ba7": {
     "phase": "navigating",
@@ -920,7 +948,11 @@
     "archive_games": {},
     "event_history": [],
     "game_exclusions": {},
-    "game_results": {}
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   },
   "14b68524-4cc6-4d02-9eaf-e57406fda902": {
     "phase": "navigating",
@@ -1111,7 +1143,11 @@
     "archive_games": {},
     "event_history": [],
     "game_exclusions": {},
-    "game_results": {}
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   },
   "1ed8ffe1-548e-421b-b923-979e706dc3dc": {
     "phase": "navigating",
@@ -1466,7 +1502,11 @@
     "archive_games": {},
     "event_history": [],
     "game_exclusions": {},
-    "game_results": {}
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   },
   "80b713b4-824f-450e-be49-476835e84285": {
     "phase": "navigating",
@@ -1921,7 +1961,11 @@
     "archive_games": {},
     "event_history": [],
     "game_exclusions": {},
-    "game_results": {}
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   },
   "714d9f4d-7e54-49b4-881e-8cd8f2affade": {
     "phase": "navigating",
@@ -2707,7 +2751,11 @@
     "archive_games": {},
     "event_history": [],
     "game_exclusions": {},
-    "game_results": {}
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   },
   "ece8f78f40a84897b7d3487ff7fd02c3": {
     "phase": "portal_open",
@@ -3833,6 +3881,93 @@
       }
     ],
     "game_exclusions": {},
-    "game_results": {}
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
+  },
+  "f820358c3d7c4654b824190bb4c29a75": {
+    "phase": "comms_offline",
+    "unlocked_discoveries": [],
+    "inventory": [],
+    "flags": {
+      "operations_started_at": "2026-11-17T08:42:05.098611+00:00",
+      "administratively_ended": true,
+      "administratively_ended_at": "2026-11-17T08:42:29.813268+00:00",
+      "administratively_ended_reason": "abandoned",
+      "deadline_choice_pending": false,
+      "outcome_score_applied_abandoned": true,
+      "admin_score_adjustments": [
+        {
+          "delta": -100,
+          "amount": 100,
+          "reason": "Postih za opuštění hry",
+          "at": "2026-11-17T08:42:29.813302+00:00",
+          "score_before": 1020,
+          "score_after": 920,
+          "automatic": true
+        }
+      ],
+      "admin_penalties": [
+        {
+          "delta": -100,
+          "amount": 100,
+          "reason": "Postih za opuštění hry",
+          "at": "2026-11-17T08:42:29.813302+00:00",
+          "score_before": 1020,
+          "score_after": 920,
+          "automatic": true
+        }
+      ],
+      "admin_actions": [
+        {
+          "action": "session_end",
+          "label": "Poslední aktivní hráč opustil hru; relace byla ukončena jako opuštěná.",
+          "reason": "abandoned",
+          "at": "2026-11-17T08:42:29.813268+00:00"
+        }
+      ]
+    },
+    "chat_history": [
+      {
+        "role": "bot",
+        "channel": "captain",
+        "text": "Tady předsedkyně senátu. Porada byla přerušena: jeden hlas odmítá rychlý verdikt. Potvrďte příjem a otevřeme zapečetěný spis.",
+        "voice_id": "captain_first_contact",
+        "audio_url": "/assets/voices/captain_first_contact.mp3"
+      }
+    ],
+    "score": 920,
+    "hints_used": {},
+    "checkpoint_states": {},
+    "unlocked_cipher_tools": [
+      "a1z26",
+      "morse"
+    ],
+    "paid_cipher_tools": [],
+    "puzzle_attempts": {},
+    "interactive_games": {},
+    "sokoban_games": {},
+    "karel_games": {},
+    "last_activity_at": "2026-11-17T08:42:05.102471+00:00",
+    "triad_games": {},
+    "archive_games": {},
+    "event_history": [
+      {
+        "at": "2026-11-17T08:42:29.813268+00:00",
+        "type": "lobby.leave",
+        "details": {
+          "player_id": "46c4b312-8a98-4aea-abca-527300ba58e5",
+          "remaining_players": "0"
+        }
+      }
+    ],
+    "game_exclusions": {},
+    "game_results": {},
+    "_game_engine": {
+      "schema_version": 1,
+      "operation_receipts": {}
+    }
   }
 }

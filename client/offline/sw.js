@@ -1,4 +1,4 @@
-const CACHE = 'escape-local-shell-SOURCE_VERSION';
+const CACHE = 'escape-local-shell-SOURCE_VERSION-simulation-v1';
 const FILES = ['./', './index.html', './player.mjs', './style.css', './manifest.json', '../checkpoint-engine.mjs', '../icon-180.png', '../icon-192.png', '../icon-512.png'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))));
 self.addEventListener('activate', event => event.waitUntil((async () => {

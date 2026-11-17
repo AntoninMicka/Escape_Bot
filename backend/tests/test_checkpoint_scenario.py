@@ -11,14 +11,18 @@ def scenario():
     return ScenarioLoader.load_composed(str(ROOT / 'content/templates/geo_riddles.json'), str(ROOT / 'content/realizations/podhura.json'))
 
 class CheckpointDefinitionTests(unittest.TestCase):
-    def test_draft_is_editable_with_game_level_offline_setting(self):
+    def test_published_test_game_retains_draft_validation(self):
         game = scenario()
         self.assertEqual(game.data['execution']['offline_engine'], 'required')
         self.assertEqual(len(game.data['world']['checkpoints']), 6)
         self.assertTrue(all(not point['requires'] for id, point in game.data['checkpoints'].items() if id != 'final'))
         self.assertEqual(len(game.data['checkpoints']['final']['requires']), 6)
-        game.data['publication_status'] = 'published'
+        self.assertEqual(game.data['publication_status'], 'published')
+        validate_execution_settings(game)
+        game.data['puzzles']['riddle_1']['content_pending'] = True
         with self.assertRaises(ValueError): validate_execution_settings(game)
+        game.data['publication_status'] = 'draft'
+        validate_execution_settings(game)
     def test_settings_and_graph_reject_invalid_values(self):
         game = scenario(); game.data['execution']['offline_engine'] = 'typo'
         with self.assertRaises(ValueError): validate_execution_settings(game)

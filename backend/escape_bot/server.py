@@ -733,10 +733,9 @@ def load_runtime_settings():
 def save_runtime_settings():
     storage.save_runtime_settings(runtime_settings)
 
-scenario_catalog = load_scenario_catalog(
-    os.getenv("ESCAPEBOT_TEMPLATE_DIR", os.path.join(BASE_DIR, "backend", "content", "templates")),
-    os.getenv("ESCAPEBOT_REALIZATION_DIR", os.path.join(BASE_DIR, "backend", "content", "realizations")),
-)
+TEMPLATE_DIR = os.getenv("ESCAPEBOT_TEMPLATE_DIR", os.path.join(BASE_DIR, "backend", "content", "templates"))
+REALIZATION_DIR = os.getenv("ESCAPEBOT_REALIZATION_DIR", os.path.join(BASE_DIR, "backend", "content", "realizations"))
+scenario_catalog = load_scenario_catalog(TEMPLATE_DIR, REALIZATION_DIR)
 selected_scenario_id = os.getenv("ESCAPEBOT_SCENARIO_ID", "hotel_kraskov")
 selected_scenario = scenario_catalog.entries.get(selected_scenario_id)
 if selected_scenario is None and scenario_catalog.entries:
@@ -2582,6 +2581,28 @@ async def websocket_endpoint(websocket: WebSocket):
         logger.info(f"Klient odpojen (Relace: {session_id}).")
 
 # Servírování statických souborů (klienta) napřímo pod stejným portem
+@app.get("/runtime-catalog.json")
+async def local_runtime_catalog():
+    # Use the same composed data as the ordinary catalog; source edits do not
+    # require a separate application build for local offline preparation.
+    catalog = load_scenario_catalog(TEMPLATE_DIR, REALIZATION_DIR)
+    disabled = set(runtime_settings.get("disabled_scenario_ids", []))
+    return JSONResponse([
+        {**entry.public(), "lobby_types": [kind for kind in ("online_doom", "on_site_qr", "geo") if scenario_supports_lobby(entry, kind)]}
+        for entry in catalog.entries.values()
+        if entry.scenario.data.get("publication_status") != "draft" and entry.id not in disabled and event_allows_scenario(entry.id)
+    ], headers={"Cache-Control": "no-store"})
+
+
+@app.get("/scenarios/{scenario_id}.json")
+async def local_scenario_document(scenario_id: str):
+    catalog = load_scenario_catalog(TEMPLATE_DIR, REALIZATION_DIR)
+    entry = catalog.entries.get(scenario_id)
+    if entry is None or entry.scenario.data.get("publication_status") == "draft" or scenario_id in set(runtime_settings.get("disabled_scenario_ids", [])) or not event_allows_scenario(scenario_id):
+        return JSONResponse({"error": "scenario_unavailable"}, status_code=404)
+    return JSONResponse(entry.scenario.data, headers={"Cache-Control": "no-store"})
+
+
 app.mount("/", StaticFiles(directory=CLIENT_DIR, html=True), name="client")
 
 def generate_ssl_certs(cert_path, key_path):

@@ -27,8 +27,9 @@ function visit(game, state, id) {
     return run(game, result.state, 'geo.position', { ...point, accuracy: 5 });
 }
 test('draft loads for authoring but cannot run; missing setting defaults to disabled', () => {
-    validateCheckpointScenario(draft);
-    assert.throws(() => newCheckpointState(draft));
+    const unpublished = structuredClone(draft); unpublished.publication_status = 'draft';
+    validateCheckpointScenario(unpublished);
+    assert.throws(() => newCheckpointState(unpublished));
     assert.equal(offlinePolicy({}), 'disabled');
     assert.throws(() => offlinePolicy({ execution: { offline_engine: 'typo' } }));
 });

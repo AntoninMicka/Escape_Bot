@@ -2,7 +2,11 @@
   "online_mode": true,
   "gameplay_enabled": true,
   "max_active_teams": 1,
+  "launch_mode": "free",
+  "start_queue": [],
   "start_interval_minutes": 15,
+  "soft_start_interval_minutes": 15,
+  "hard_start_interval_minutes": 5,
   "game_duration_minutes": 165,
   "deadline_penalty": 100,
   "abandonment_penalty": 100,
@@ -10,9 +14,10 @@
   "opening_time": "00:00",
   "closing_time": "23:00",
   "timezone": "Europe/Prague",
+  "display_announcements": [],
+  "display_leaderboard": true,
   "leaderboard_finalized": true,
   "leaderboard_finalized_at": "2026-08-25T20:51:44.135590+00:00",
-  "display_announcements": [],
   "event": {
     "id": "",
     "name": "",
@@ -21,5 +26,6 @@
     "scenario_ids": [],
     "leaderboard_finalized": false,
     "leaderboard_finalized_at": ""
-  }
+  },
+  "disabled_scenario_ids": []
 }

@@ -49,6 +49,11 @@ async function openScenario(document, savedState) {
     if (!saved) { try { saved = JSON.parse(localStorage.getItem(key())); } catch {} }
     state = restoreCheckpointState(scenario, saved);
     state.geo_presence = {}; state.last_position_timestamp = 0;
+    $('simulation').hidden = !scenario.testing?.allow_position_simulation;
+    $('simulation-point').replaceChildren(...(scenario.world.checkpoints || []).map(point => {
+        const option = node('option', `${point.name || point.node_id} (${point.lat}, ${point.lon})`);
+        option.value = point.node_id; return option;
+    }));
     render();
 }
 async function download(id) {
@@ -83,6 +88,14 @@ $('gps').onclick = () => {
         const messages = command('geo.position', { lat: position.coords.latitude, lon: position.coords.longitude, accuracy: position.coords.accuracy, timestamp: position.timestamp });
         $('position').textContent = messages.find(message => message.type === 'geo.result')?.payload.reason || 'Stanoviště odemčeno.';
     }, error => { stop(); $('position').textContent = error.message; }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+};
+$('simulate-position').onclick = () => {
+    if (!scenario?.testing?.allow_position_simulation) return;
+    if (watch !== null) stop();
+    const point = scenario.world.checkpoints.find(point => point.node_id === $('simulation-point').value);
+    if (!point) return;
+    const messages = command('geo.position', {lat: point.lat, lon: point.lon, accuracy: 5, timestamp: Date.now()});
+    $('simulation-result').textContent = messages.find(message => message.type === 'geo.result')?.payload.reason || 'Testovací stanoviště odemčeno.';
 };
 $('backup').onclick = () => { const url = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: 'application/json' })); const link = node('a', ''); link.href = url; link.download = `${scenario.id}-postup.json`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
 $('restore').onchange = async event => {

@@ -52,6 +52,9 @@
     },
     "final": {
       "type": "object"
+    },
+    "settings.allow_position_simulation": {
+      "type": "boolean"
     }
   },
   "node_contracts": {},
@@ -330,6 +333,11 @@
         "success_message": {
           "$var": "final.success_message"
         }
+      }
+    },
+    "testing": {
+      "allow_position_simulation": {
+        "$var": "settings.allow_position_simulation"
       }
     }
   }

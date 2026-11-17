@@ -43,9 +43,11 @@ svůj dosavadní engine.
   všech šesti checkpointů. Není to další místo k návštěvě.
 - Uzel `puzzles.final.completes_game` určuje dokončení hry správnou odpovědí.
 
-Výchozí nastavení Podhůry je `required`. Hra je v `draft`, bez vymyšlených poloh
-nebo obsahu. Návrh je dostupný ve zdrojovém katalogu pro editaci, ale nevstupuje
-do hráčské nabídky a nelze jej spustit ani přímým odkazem v lokálním enginu.
+Výchozí nastavení Podhůry je `required`. Hra je nyní publikovaná jako **Podhůra — TEST GPS**, verze `0.2.1`. Obsahuje
+výslovně testovací zadání a simulované body; nejde o skutečná stanoviště Podhůry.
+Polohovou simulaci povoluje datové nastavení `settings.allow_position_simulation`.
+Společný lokální přehrávač při tomto nastavení nabídne panel TEST; produkční
+hra má mít tuto volbu vypnutou.
 
 Kolegové doplní `variables.tasks.riddle_1` až `riddle_6`: `title`, `instructions`,
 `answers` (pole alternativ), `fragment` (získaný díl) a `content_pending: false`.
@@ -100,3 +102,18 @@ všechny tři politiky, finální závislosti, GPS měření, zálohu a shodné 
 telefonu a cloudového enginu. Katalogové testy ověřují skrytí konceptu a zachování
 stávajících her. Před přijetím je potřeba skutečný Android/iPhone: instalace,
 stažení hry, restart offline, GPS na skutečném stanovišti a dokončení finále.
+
+
+## Aktuální testovací průchod na localhost
+
+Otevřete `https://localhost:8088/offline/?scenario=podhura` a počkejte na stažení.
+V panelu **TEST · simulace polohy** vyberte stanoviště a stiskněte odeslání polohy.
+Po alespoň třech sekundách, ale dříve než za patnáct sekund, stiskněte odeslání
+znovu. Úloha se odemkne stejnými pravidly jako při skutečném GNSS měření; poloha
+zařízení ani oprávnění k ní nejsou pro tento panel potřeba. Postup opakujte
+v libovolném pořadí. Odpověď na úlohu je její číslo (1 až 6), finální kód `123456`.
+
+Simulované body mají délku `15.000000` a šířky `50.000000`, `50.001000`,
+`50.002000`, `50.003000`, `50.004000`, `50.005000`. Nejde o návrh trasy v Podhůře.
+Pro další pokus lze použít **Začít znovu**. Po doplnění skutečných zadání vypněte
+simulaci a zvyšte verzi, aby testovací postup neovlivnil ostrou hru.

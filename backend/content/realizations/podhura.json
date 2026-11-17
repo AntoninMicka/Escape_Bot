@@ -2,8 +2,8 @@
   "schema_version": 1,
   "kind": "realization",
   "id": "podhura",
-  "version": "0.1.0",
-  "title": "Podhůra — šest hádanek",
+  "version": "0.2.1",
+  "title": "Podhůra — TEST GPS",
   "template": {
     "id": "geo_riddles",
     "version": "1.0.0"
@@ -14,55 +14,68 @@
   "variables": {
     "game": {
       "id": "podhura",
-      "title": "Podhůra — šest hádanek",
-      "version": "0.1.0"
+      "title": "Podhůra — TEST GPS",
+      "version": "0.2.1"
     },
     "settings": {
       "offline_engine": "required",
-      "publication_status": "draft"
+      "publication_status": "published",
+      "allow_position_simulation": true
     },
     "tasks": {
       "riddle_1": {
-        "title": "Hádanka 1",
-        "instructions": "",
-        "answers": [],
-        "fragment": "",
-        "content_pending": true
+        "title": "TEST 1: kontrolní hádanka",
+        "instructions": "TESTOVACÍ ZADÁNÍ — bude nahrazeno podklady od kolegů.\nPro ověření této úlohy zadej číslo 1. Po správné odpovědi získáš díl finálního kódu. Stanoviště lze řešit v libovolném pořadí.",
+        "answers": [
+          "1"
+        ],
+        "fragment": "1",
+        "content_pending": false
       },
       "riddle_2": {
-        "title": "Hádanka 2",
-        "instructions": "",
-        "answers": [],
-        "fragment": "",
-        "content_pending": true
+        "title": "TEST 2: kontrolní hádanka",
+        "instructions": "TESTOVACÍ ZADÁNÍ — bude nahrazeno podklady od kolegů.\nPro ověření této úlohy zadej číslo 2. Po správné odpovědi získáš díl finálního kódu. Stanoviště lze řešit v libovolném pořadí.",
+        "answers": [
+          "2"
+        ],
+        "fragment": "2",
+        "content_pending": false
       },
       "riddle_3": {
-        "title": "Hádanka 3",
-        "instructions": "",
-        "answers": [],
-        "fragment": "",
-        "content_pending": true
+        "title": "TEST 3: kontrolní hádanka",
+        "instructions": "TESTOVACÍ ZADÁNÍ — bude nahrazeno podklady od kolegů.\nPro ověření této úlohy zadej číslo 3. Po správné odpovědi získáš díl finálního kódu. Stanoviště lze řešit v libovolném pořadí.",
+        "answers": [
+          "3"
+        ],
+        "fragment": "3",
+        "content_pending": false
       },
       "riddle_4": {
-        "title": "Hádanka 4",
-        "instructions": "",
-        "answers": [],
-        "fragment": "",
-        "content_pending": true
+        "title": "TEST 4: kontrolní hádanka",
+        "instructions": "TESTOVACÍ ZADÁNÍ — bude nahrazeno podklady od kolegů.\nPro ověření této úlohy zadej číslo 4. Po správné odpovědi získáš díl finálního kódu. Stanoviště lze řešit v libovolném pořadí.",
+        "answers": [
+          "4"
+        ],
+        "fragment": "4",
+        "content_pending": false
       },
       "riddle_5": {
-        "title": "Hádanka 5",
-        "instructions": "",
-        "answers": [],
-        "fragment": "",
-        "content_pending": true
+        "title": "TEST 5: kontrolní hádanka",
+        "instructions": "TESTOVACÍ ZADÁNÍ — bude nahrazeno podklady od kolegů.\nPro ověření této úlohy zadej číslo 5. Po správné odpovědi získáš díl finálního kódu. Stanoviště lze řešit v libovolném pořadí.",
+        "answers": [
+          "5"
+        ],
+        "fragment": "5",
+        "content_pending": false
       },
       "riddle_6": {
-        "title": "Hádanka 6",
-        "instructions": "",
-        "answers": [],
-        "fragment": "",
-        "content_pending": true
+        "title": "TEST 6: kontrolní hádanka",
+        "instructions": "TESTOVACÍ ZADÁNÍ — bude nahrazeno podklady od kolegů.\nPro ověření této úlohy zadej číslo 6. Po správné odpovědi získáš díl finálního kódu. Stanoviště lze řešit v libovolném pořadí.",
+        "answers": [
+          "6"
+        ],
+        "fragment": "6",
+        "content_pending": false
       }
     },
     "world": {
@@ -75,48 +88,53 @@
       "checkpoints": [
         {
           "node_id": "riddle_1",
-          "name": "Stanoviště 1",
-          "lat": null,
-          "lon": null,
+          "name": "TEST GPS 1 — simulovaný bod",
+          "lat": 50.0,
+          "lon": 15.0,
           "radius_m": 25
         },
         {
           "node_id": "riddle_2",
-          "name": "Stanoviště 2",
-          "lat": null,
-          "lon": null,
+          "name": "TEST GPS 2 — simulovaný bod",
+          "lat": 50.001,
+          "lon": 15.0,
           "radius_m": 25
         },
         {
           "node_id": "riddle_3",
-          "name": "Stanoviště 3",
-          "lat": null,
-          "lon": null,
+          "name": "TEST GPS 3 — simulovaný bod",
+          "lat": 50.002,
+          "lon": 15.0,
           "radius_m": 25
         },
         {
           "node_id": "riddle_4",
-          "name": "Stanoviště 4",
-          "lat": null,
-          "lon": null,
+          "name": "TEST GPS 4 — simulovaný bod",
+          "lat": 50.003,
+          "lon": 15.0,
           "radius_m": 25
         },
         {
           "node_id": "riddle_5",
-          "name": "Stanoviště 5",
-          "lat": null,
-          "lon": null,
+          "name": "TEST GPS 5 — simulovaný bod",
+          "lat": 50.004,
+          "lon": 15.0,
           "radius_m": 25
         },
         {
           "node_id": "riddle_6",
-          "name": "Stanoviště 6",
-          "lat": null,
-          "lon": null,
+          "name": "TEST GPS 6 — simulovaný bod",
+          "lat": 50.005,
+          "lon": 15.0,
           "radius_m": 25
         }
       ],
-      "bounds": null,
+      "bounds": {
+        "south": 49.999,
+        "north": 50.006,
+        "west": 14.999,
+        "east": 15.001
+      },
       "map_source": {
         "name": "OpenStreetMap",
         "url": "https://www.openstreetmap.org/copyright",
@@ -124,12 +142,14 @@
       }
     },
     "final": {
-      "title": "Společné řešení",
-      "instructions": "",
-      "answers": [],
-      "content_pending": true,
+      "title": "TEST: společný kód",
+      "instructions": "Seřaď získané číslice podle čísel hádanek 1 až 6, nikoli podle pořadí návštěv. Výsledný šestimístný kód zadej jako odpověď. Jde pouze o testovací finále.",
+      "answers": [
+        "123456"
+      ],
+      "content_pending": false,
       "success_message": {
-        "text": "Hra je dokončena.",
+        "text": "Test dokončen: všech šest dílů tvoří kód 123456.",
         "channel": "general"
       }
     }

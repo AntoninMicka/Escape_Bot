@@ -16,6 +16,40 @@
     "max_players": 1,
     "applied_score_adjustment": 20,
     "lobby_type": "online_doom",
-    "scenario_id": "chronos_online"
+    "scenario_id": "chronos_online",
+    "leave_receipts": {}
+  },
+  {
+    "session_id": "f820358c3d7c4654b824190bb4c29a75",
+    "mode": "solo",
+    "creator_id": "46c4b312-8a98-4aea-abca-527300ba58e5",
+    "team_name": "Pokus4",
+    "join_code": null,
+    "started": true,
+    "players": {
+      "46c4b312-8a98-4aea-abca-527300ba58e5": {
+        "id": "46c4b312-8a98-4aea-abca-527300ba58e5",
+        "name": "PC",
+        "joined_at": "2026-11-17T08:42:05.098590+00:00",
+        "left_at": "2026-11-17T08:42:29.813268+00:00"
+      }
+    },
+    "max_players": 1,
+    "applied_score_adjustment": 20,
+    "lobby_type": "geo",
+    "scenario_id": "pardubice_jury_geo",
+    "leave_receipts": {
+      "46c4b312-8a98-4aea-abca-527300ba58e5:b59cd1ae-2ed5-4245-acd8-efc05992b2a9": {
+        "success": true,
+        "changed": true,
+        "session_id": "f820358c3d7c4654b824190bb4c29a75",
+        "player_id": "46c4b312-8a98-4aea-abca-527300ba58e5",
+        "left_at": "2026-11-17T08:42:29.813268+00:00",
+        "remaining_players": 0,
+        "creator_id": "",
+        "creator_transferred": false,
+        "game_ended": true
+      }
+    }
   }
 ]
