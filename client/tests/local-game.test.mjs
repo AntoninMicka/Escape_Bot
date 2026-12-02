@@ -24,3 +24,14 @@ test('map is mandatory, covered, packaged and styled by game data',()=>{
 test('failed local persistence cannot acknowledge an unsaved puzzle result',()=>{
  const {game,storage,messages}=runtime();game.record.state.checkpoint_states.riddle_1={status:'found'};storage.setItem=()=>{throw Error('storage full')};assert.throws(()=>game.handle('puzzle.submit',{puzzle_id:'riddle_1',answer:'1'}));assert.equal(game.record.state.checkpoint_states.riddle_1.status,'found');assert.equal(game.pending.length,0);assert.equal(messages.length,0);
 });
+
+test('server progress refreshes GPS simulation availability in an already prepared offline session',()=>{
+ const {game,storage}=runtime();
+ game.record.scenario=structuredClone(game.record.scenario);
+ game.record.scenario.testing.allow_position_simulation=false;
+ game.receive({type:'scenario.progress',payload:{scenario_id:scenario.id,testing:{allow_position_simulation:true}}});
+ assert.equal(game.record.scenario.testing.allow_position_simulation,true);
+ assert.equal(JSON.parse(storage.getItem(game.key('local-test'))).scenario.testing.allow_position_simulation,true);
+ game.receive({type:'scenario.progress',payload:{scenario_id:'another-game',testing:{allow_position_simulation:false}}});
+ assert.equal(game.record.scenario.testing.allow_position_simulation,true);
+});

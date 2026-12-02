@@ -1,16 +1,16 @@
 [
   {
-    "session_id": "30f3a149644e484a921e356cb411a308",
+    "session_id": "90fe138a1cad402583f20b6d6627a111",
     "mode": "solo",
-    "creator_id": "46c4b312-8a98-4aea-abca-527300ba58e5",
-    "team_name": "Pokus4",
+    "creator_id": "5785acbb-6f28-4369-8b35-62622bffecc2",
+    "team_name": "test",
     "join_code": null,
     "started": true,
     "players": {
-      "46c4b312-8a98-4aea-abca-527300ba58e5": {
-        "id": "46c4b312-8a98-4aea-abca-527300ba58e5",
-        "name": "PC",
-        "joined_at": "2026-12-02T18:22:45.247815+00:00"
+      "5785acbb-6f28-4369-8b35-62622bffecc2": {
+        "id": "5785acbb-6f28-4369-8b35-62622bffecc2",
+        "name": "tester",
+        "joined_at": "2026-12-02T18:25:04.981812+00:00"
       }
     },
     "max_players": 1,

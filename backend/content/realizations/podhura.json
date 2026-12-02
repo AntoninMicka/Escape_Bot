@@ -21,7 +21,7 @@
     "settings": {
       "offline_engine": "required",
       "publication_status": "published",
-      "allow_position_simulation": false
+      "allow_position_simulation": true
     },
     "tasks": {
       "riddle_1": {

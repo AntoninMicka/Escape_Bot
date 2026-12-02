@@ -158,7 +158,7 @@ test('recovered Podhura puzzle images are revealed after unlocking and cached as
 test('complete Podhura solves its six real ciphers and derives the final password from the book', async () => {
     const {checkpointView} = await import('../checkpoint-engine.mjs');
     assert.equal(draft.publication_status, 'published');
-    assert.equal(draft.testing.allow_position_simulation, false);
+    assert.equal(draft.testing.allow_position_simulation, true);
     let state = newCheckpointState(draft, now);
     assert.equal(checkpointView(draft, state).puzzles.find(p => p.id === 'final').reference_book, undefined);
     for (const point of [...draft.world.checkpoints].reverse()) {
@@ -177,4 +177,44 @@ test('complete Podhura solves its six real ciphers and derives the final passwor
     state = run(draft, state, 'puzzle.submit', {puzzle_id:'final', answer:password}).state;
     assert.equal(state.flags.game_completed, true);
     assert.equal(restoreCheckpointState(draft, state).flags.game_completed, true);
+});
+
+test('one GPS test click unlocks a real checkpoint after dwell and switching targets cancels the old confirmation', async () => {
+    const {runInNewContext} = await import('node:vm');
+    const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+    const source = html.slice(html.indexOf('        function simulateGeoPosition(index) {'), html.indexOf('        function startGeoTracking()'));
+    const game = structuredClone(draft);
+    let at = 100000;
+    let state = newCheckpointState(game, at);
+    const timers = new Map();
+    let sequence = 0;
+    const context = {
+        latestScenarioProgress:{scenario_id:game.id, world:game.world, testing:game.testing},
+        localMap:null,
+        geoWatchId:42,
+        navigator:{geolocation:{clearWatch:id=>assert.equal(id,42)}},
+        Date:{now:()=>at},
+        setTimeout:(callback,delay)=>{timers.set(++sequence,{callback,delay});return sequence;},
+        clearTimeout:id=>timers.delete(id),
+        sendGameCommand:(type,payload)=>{state=checkpointCommand(game,state,type,payload,at).state;},
+    };
+    runInNewContext(source, context);
+    context.simulateGeoPosition(0);
+    assert.equal(context.geoWatchId, null);
+    assert.equal(state.checkpoint_states.riddle_1, undefined);
+    const first = [...timers.values()][0];
+    at += first.delay; first.callback(); timers.clear();
+    assert.equal(state.checkpoint_states.riddle_1.status, 'found');
+    at += 100;
+    context.simulateGeoPosition(1);
+    at += 100;
+    context.simulateGeoPosition(2);
+    assert.equal(timers.size, 1);
+    const last = [...timers.values()][0];
+    at += last.delay; last.callback(); timers.clear();
+    assert.equal(state.checkpoint_states.riddle_2, undefined);
+    assert.equal(state.checkpoint_states.riddle_3.status, 'found');
+    context.latestScenarioProgress.testing = {allow_position_simulation:false};
+    context.simulateGeoPosition(4);
+    assert.equal(timers.size, 0);
 });

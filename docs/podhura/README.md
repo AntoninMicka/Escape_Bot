@@ -3,7 +3,8 @@
 Verze **0.6.1** obsahuje šest nezávislých šifer, skutečné GPS checkpointy,
 offline mapu a dokončené finále. Pořadí návštěv je libovolné. Krmelec č. 6 je
 vyřazen; interní `riddle_6` představuje Přístřešek č. 7.
-Scénář je `published` a lze jej spustit běžným způsobem. Simulace polohy je vypnutá.
+Scénář je `published` a lze jej spustit běžným způsobem. Simulace polohy je zapnutá pro testování: tlačítko TEST u stanoviště
+odešle polohu a po požadované výdrži ji potvrdí druhým vzorkem.
 
 | Stanoviště | Podklad ve hře | Výsledek |
 | --- | --- | --- |

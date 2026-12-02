@@ -97,4 +97,4 @@ class PodhuraContentTests(unittest.TestCase):
             self.assertEqual((point['lat'], point['lon']), (source['lat'], source['lon']))
             self.assertTrue(coverage['south'] < point['lat'] < coverage['north'])
             self.assertTrue(coverage['west'] < point['lon'] < coverage['east'])
-        self.assertFalse(self.game['testing']['allow_position_simulation'])
+        self.assertTrue(self.game['testing']['allow_position_simulation'])

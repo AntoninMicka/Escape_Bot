@@ -5789,11 +5789,27 @@
         }
 
         function simulateGeoPosition(index) {
+            clearTimeout(simulateGeoPosition.timer);
             if (!latestScenarioProgress?.testing?.allow_position_simulation) return;
-            const point = latestScenarioProgress.world?.checkpoints?.[index];
+            const progress = latestScenarioProgress;
+            const point = progress.world?.checkpoints?.[index];
             if (!point) return;
-            localMap?.update(latestScenarioProgress,{lat:point.lat,lon:point.lon});
-            sendGameCommand('geo.position', {lat:point.lat,lon:point.lon,accuracy:5,timestamp:Date.now()});
+            if (geoWatchId !== null) {
+                navigator.geolocation.clearWatch(geoWatchId);
+                geoWatchId = null;
+            }
+            const sendPosition = () => {
+                localMap?.update(latestScenarioProgress, {lat:point.lat, lon:point.lon});
+                sendGameCommand('geo.position', {lat:point.lat, lon:point.lon, accuracy:5, timestamp:Date.now()});
+            };
+            sendPosition();
+            const dwell = Math.max(0, Number(progress.world.position_unlock?.dwell_seconds) || 0);
+            simulateGeoPosition.timer = setTimeout(() => {
+                if (latestScenarioProgress?.scenario_id !== progress.scenario_id || !latestScenarioProgress?.testing?.allow_position_simulation) return;
+                const current = latestScenarioProgress.world?.checkpoints?.[index];
+                if (current?.node_id !== point.node_id || current?.lat !== point.lat || current?.lon !== point.lon) return;
+                sendPosition();
+            }, dwell * 1000 + 100);
         }
 
         function startGeoTracking() {
