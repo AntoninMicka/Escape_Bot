@@ -8,6 +8,8 @@ ROOT=Path(__file__).resolve().parents[1]
 class OfflineReplayTests(unittest.IsolatedAsyncioTestCase):
     async def test_delayed_offline_answers_complete_on_server_once(self):
         scenario=ScenarioLoader.load_composed(str(ROOT/'content/templates/geo_riddles.json'),str(ROOT/'content/realizations/podhura.json'))
+        scenario.data['publication_status']='published'
+        for id,puzzle in scenario.data['puzzles'].items(): puzzle.update(content_pending=False,instructions=id,answers=['123456' if id=='final' else id.split('_')[1]],fragment=id)
         engine=GameEngine(scenario);actor=ActorContext(client_id='tester',participant_ids=('tester',),team_mode='solo');base=datetime(2026,11,17,10,tzinfo=UTC)
         started=await engine.apply(None,GameCommand('client.hello',{},operation_id='start'),actor,base)
         snapshot=started.snapshot;sequence=0;at=base

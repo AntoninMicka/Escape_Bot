@@ -34,6 +34,8 @@ describe('data-defined checkpoint games', () => {
 
 it('replays delayed offline events using original time and guards their sequence', async () => {
   const game=await (await env.ASSETS.fetch('https://example.test/scenarios/podhura.json')).json<ScenarioDocument>();
+  game.publication_status='published';
+  for(const [id,puzzle] of Object.entries(game.puzzles) as Array<[string,any]>) Object.assign(puzzle,{content_pending:false,instructions:id,answers:[id==='final'?'123456':id.split('_')[1]],fragment:id});
   const base=Date.parse('2026-11-17T10:00:00.000Z');let state=startScenario(game,0,new Date(base).toISOString()).state;
   const actor={clientId:'offline-phone',participantIds:['offline-phone'],teamMode:'solo' as const,participantNames:{'offline-phone':'Tester'}};
   let seq=0,at=base;

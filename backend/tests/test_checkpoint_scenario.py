@@ -11,15 +11,15 @@ def scenario():
     return ScenarioLoader.load_composed(str(ROOT / 'content/templates/geo_riddles.json'), str(ROOT / 'content/realizations/podhura.json'))
 
 class CheckpointDefinitionTests(unittest.TestCase):
-    def test_published_test_game_retains_draft_validation(self):
+    def test_podhura_draft_blocks_publishing_incomplete_content(self):
         game = scenario()
         self.assertEqual(game.data['execution']['offline_engine'], 'required')
         self.assertEqual(len(game.data['world']['checkpoints']), 6)
         self.assertTrue(all(not point['requires'] for id, point in game.data['checkpoints'].items() if id != 'final'))
         self.assertEqual(len(game.data['checkpoints']['final']['requires']), 6)
-        self.assertEqual(game.data['publication_status'], 'published')
+        self.assertEqual(game.data['publication_status'], 'draft')
         validate_execution_settings(game)
-        game.data['puzzles']['riddle_1']['content_pending'] = True
+        game.data['publication_status'] = 'published'
         with self.assertRaises(ValueError): validate_execution_settings(game)
         game.data['publication_status'] = 'draft'
         validate_execution_settings(game)
@@ -60,11 +60,12 @@ class GameComponentTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_disabled_intercom_rejects_messages_and_does_not_block_puzzles(self):
         game=scenario();game.data['components']['intercom']['enabled']=False
+        game.data['puzzles']['riddle_1']['content_pending']=False
         machine=EscapeBotStateMachine(game,clock=lambda:datetime(2026,11,17,10,tzinfo=UTC))
         reply=await machine.handle(Message('player.message',{'channel':'general','text':'test'}))
         self.assertEqual(reply[0].type,'command.rejected')
         machine.state.checkpoint_states['riddle_1']={'status':'found'}
-        await machine.handle(Message('puzzle.submit',{'puzzle_id':'riddle_1','answer':'1'}))
+        await machine.handle(Message('puzzle.submit',{'puzzle_id':'riddle_1','answer':'7318'}))
         self.assertEqual(machine.state.checkpoint_states['riddle_1']['status'],'solved')
 
     async def test_custom_intercom_recipient_is_not_tied_to_a_story_character(self):

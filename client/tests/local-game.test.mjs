@@ -5,6 +5,8 @@ import {LocalGame} from '../local-game.mjs';
 import {newCheckpointState} from '../checkpoint-engine.mjs';
 import {validateOfflineEvent,validateOfflineMap} from '../offline-contract.mjs';
 const scenario=JSON.parse(await readFile(new URL('../../cloudflare/dist/scenarios/podhura.json',import.meta.url)));
+scenario.publication_status='published';
+for(const [id,puzzle] of Object.entries(scenario.puzzles)) Object.assign(puzzle,{content_pending:false,instructions:id,answers:[id==='final'?'123456':id.split('_')[1]],fragment:id});
 function runtime(){const values=new Map(),messages=[],sent=[];const storage={getItem:key=>values.get(key)||null,setItem:(key,value)=>values.set(key,value)};const game=new LocalGame({storage,clientId:'tester',emit:message=>messages.push(message),send:message=>{sent.push(message);return false}});game.record={session:{session_id:'local-test',scenario_id:scenario.id},scenario,state:newCheckpointState(scenario),pending:[],nextSequence:1,prepared:true};return{game,storage,messages,sent}}
 test('offline event survives reload and is removed only by server acknowledgement',()=>{
  const {game,storage,messages}=runtime();game.record.state.checkpoint_states.riddle_1={status:'found'};assert.equal(game.handle('puzzle.submit',{puzzle_id:'riddle_1',answer:'1'}),true);assert.equal(game.record.state.checkpoint_states.riddle_1.status,'solved');assert.equal(game.pending.length,1);const saved=JSON.parse(storage.getItem(game.key('local-test')));assert.equal(saved.pending[0].message.payload.type,'puzzle.submit');assert.equal(messages.some(message=>message.type==='game.complete'),false);game.receive({type:'offline.accepted',operation_id:saved.pending[0].message.operation_id,payload:{sequence:1}});assert.equal(game.pending.length,0);

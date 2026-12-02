@@ -2,8 +2,8 @@
   "schema_version": 1,
   "kind": "realization",
   "id": "podhura",
-  "version": "0.4.0",
-  "title": "Podhůra — TEST GPS",
+  "version": "0.5.0",
+  "title": "Podhůra — DevilAI",
   "template": {
     "id": "geo_riddles",
     "version": "1.0.0"
@@ -14,69 +14,65 @@
   "variables": {
     "game": {
       "id": "podhura",
-      "title": "Podhůra — TEST GPS",
-      "version": "0.4.0",
-      "introduction": "koukni do mapy a hledej"
+      "title": "Podhůra — DevilAI",
+      "version": "0.5.0",
+      "introduction": "AI se nevyhnulo ani peklu. Lucifer zjistil, že čerti jsou líní a efektivita pekla klesá. Proto se rozhodl, že zvýší produktivitu digitalizací a zavede v pekle AI. Najít programátory mezi čerty nebylo lehké. Ani pekelně rychlé servery nejsou zadarmo. Ale podařilo se a leta páně 2025 peklo zavedlo první AI model s názvem DevilAI… Vše fungovalo hezky až do chvíle, kdy AI bylo tak efektivní, že do pekla stahovalo i čisté duše. Jasně, produktivita stoupla o 300 %, ale nebe zelo prázdnotou. \n\nTak první reakce čertů byla: „Tak to vypneme, ne?“ \n\nJenže Lucifer to měl vymyšlené tak, aby nikdo nemohl jeho plán zastavit. Proto HellServer zabezpečil tajným heslem. Získat heslo ale není jednoduché. Heslo se skládá z šesti částí, a každou část chránil jiný pekelník. Přístup k serveru tak měli jen společně. \n\nTo se zdálo být bezpečné až do chvíle, než AI začala tyto vyvolené čerty pronásledovat, aby získala všechny části hesla a nemohl ji tak nikdo vypnout. \n\nČerti nejsou blbí – každou část hesla zašifrovali a uložili na jiné místo… \n\n…podaří se vám heslo k serveru získat a HellServer se zlou DevilAI vypnout?\n\nSTART: U trojúhelníkové lavičky vedle rozhledny si prohlédněte mapu. Šest stanovišť můžete řešit v libovolném pořadí. Výsledky si uschovejte; využijete je v cíli u Čertovy skály v Knize hříšníků."
     },
     "settings": {
       "offline_engine": "required",
-      "publication_status": "published",
+      "publication_status": "draft",
       "allow_position_simulation": true
     },
     "tasks": {
       "riddle_1": {
-        "title": "TEST 1: kontrolní hádanka",
-        "instructions": "TESTOVACÍ ZADÁNÍ — bude nahrazeno podklady od kolegů.\nPro ověření této úlohy zadej číslo 1. Po správné odpovědi získáš díl finálního kódu. Stanoviště lze řešit v libovolném pořadí.",
+        "title": "1 — Kámen hříšníků: Strážce brány Železných hor",
+        "instructions": "Legenda říká, že pokud položíte najednou na všechny otisky dlaní své dlaně, tak se otevře brána pekla. Zkoušet to ale nemusíte – dnes už se brána otevírá pouze online pomocí kódu. Část kódu k HellServeru obsahuje právě tento kód.\n\nRozluštěte polský kříž na pekelné bráně. Zapište získaný číselný kód.\n[K DOPLNĚNÍ: grafika brány a tabulka polského kříže.]",
         "answers": [
-          "1"
+          "7318"
         ],
-        "fragment": "1",
-        "content_pending": false
+        "fragment": "7318",
+        "content_pending": true
       },
       "riddle_2": {
-        "title": "TEST 2: kontrolní hádanka",
-        "instructions": "TESTOVACÍ ZADÁNÍ — bude nahrazeno podklady od kolegů.\nPro ověření této úlohy zadej číslo 2. Po správné odpovědi získáš díl finálního kódu. Stanoviště lze řešit v libovolném pořadí.",
+        "title": "2 — Palouček hříšníků",
+        "instructions": "Některým duším se povedlo z pekla uniknout – když utíkali, AI je zastavila proměnou ve stromy. Zakořenila je na věky do země. Některé z těch stromů však již pokáceli neznalí dřevorubci. Každý pařez je jedním z hříšníků… Ale jeden strom (hříšník) pokácen zatím nebyl, a právě tento sebou nesl při útěku část kódu, který byl zašifrovaný. Je možné, že kód přežil i přes sílu toho kouzla…\n\n[K DOPLNĚNÍ: zadání šifry u nepokáceného stromu.]",
         "answers": [
-          "2"
+          "45938"
         ],
-        "fragment": "2",
-        "content_pending": false
+        "fragment": "45938",
+        "content_pending": true
       },
       "riddle_3": {
-        "title": "TEST 3: kontrolní hádanka",
-        "instructions": "TESTOVACÍ ZADÁNÍ — bude nahrazeno podklady od kolegů.\nPro ověření této úlohy zadej číslo 3. Po správné odpovědi získáš díl finálního kódu. Stanoviště lze řešit v libovolném pořadí.",
-        "answers": [
-          "3"
-        ],
-        "fragment": "3",
-        "content_pending": false
+        "title": "3 — Obřadní vrch",
+        "instructions": "Nacházíte se na místě, kde probíhaly ďábelské obřady. Po generace je čerti prováděli sami, po digitalizaci pekla se všechny obřady přesunuly na Streamovací platformu DevilStream© a toto místo je od té doby opuštěné… \n\n…AI ale neví, že v tomto místě byly ukryty tajné šifry, které ukrývají část hesla k HellServeru… \n\n\n[K DOPLNĚNÍ: co hledat a jak rozluštit ukrytou šifru.]",
+        "answers": [],
+        "fragment": "",
+        "content_pending": true
       },
       "riddle_4": {
-        "title": "TEST 4: kontrolní hádanka",
-        "instructions": "TESTOVACÍ ZADÁNÍ — bude nahrazeno podklady od kolegů.\nPro ověření této úlohy zadej číslo 4. Po správné odpovědi získáš díl finálního kódu. Stanoviště lze řešit v libovolném pořadí.",
-        "answers": [
-          "4"
-        ],
-        "fragment": "4",
-        "content_pending": false
+        "title": "4 — Pekelná posilovna",
+        "instructions": "Každý čert musí být nejen lstivý a zrádný, ale také silný a zdatný, aby zadanou dušičku stáhl do pekla. Na tomto místě čerti posilovali a cvičili. Dnes je ale i tomuto konec – vše se automatizovalo a čerti se jen válí v pekle u televize. V tělocvičně na zdi však visí hodiny, které ukazovaly různé světové časy. Jedné půlnoci se všechny hodiny zastavily a tedy zůstaly ukazovat každé jinou celou hodinu 1:00, 2:00 …  \n\nAle i zde zůstalo něco bez povšimnutí. Pokud to nenajdete, tak to zůstane v zapomnění a už to nikdo nikdy neodhalí. V okolí se skrývá tajná informace. Klíčem k ní může být nápověda dřevěné hlavy…\n\n[K DOPLNĚNÍ: zadání HODINY a nápověda dřevěné hlavy z Excelu. Zadání bude za trámkem pod stříškou.]",
+        "answers": [],
+        "fragment": "",
+        "content_pending": true
       },
       "riddle_5": {
-        "title": "TEST 5: kontrolní hádanka",
-        "instructions": "TESTOVACÍ ZADÁNÍ — bude nahrazeno podklady od kolegů.\nPro ověření této úlohy zadej číslo 5. Po správné odpovědi získáš díl finálního kódu. Stanoviště lze řešit v libovolném pořadí.",
+        "title": "5 — Rozcestí hříšníků",
+        "instructions": "Jeden z čertů, který uchovával svůj kód byl hrozně zapomětlivý, tak si ho raději psal kudy chodil. To by ale bylo dost nezodpovědné, proto kód zašifroval.\n\nNa stromech najděte zápis zapomnětlivého čerta.\n\nPekelná počítadla mají čtyři uhlíky s hodnotami 8, 4, 2, 1. ● žhne, ○ vyhasl.\n3: ○○●●\nA: ●○●○\n5: ○●○●\n\nU každého řádku sečtěte hodnoty žhnoucích uhlíků. Výsledky zapište za sebe v pořadí znaků nalezeného zápisu.",
         "answers": [
-          "5"
+          "3105"
         ],
-        "fragment": "5",
+        "fragment": "3105",
         "content_pending": false
       },
       "riddle_6": {
-        "title": "TEST 6: kontrolní hádanka",
-        "instructions": "TESTOVACÍ ZADÁNÍ — bude nahrazeno podklady od kolegů.\nPro ověření této úlohy zadej číslo 6. Po správné odpovědi získáš díl finálního kódu. Stanoviště lze řešit v libovolném pořadí.",
+        "title": "7 — Přístřešek: Luciferovy šachy",
+        "instructions": "Lucifer se snažil vyhrát šachy proti AI. Ale nejsou to obyčejné šachy, mají zcela jiná pravidla, protože tahy lze dělat pomocí různých figurek. Tvým úkolem je zjistit, z jakého pole Lucifer startoval než se dostal do vyznačeného cíle.\n\n[K DOPLNĚNÍ: šachovnice, cíl, tahy a pravidla z Excelu.]",
         "answers": [
-          "6"
+          "B5"
         ],
-        "fragment": "6",
-        "content_pending": false
+        "fragment": "B5",
+        "content_pending": true
       }
     },
     "world": {
@@ -89,42 +85,42 @@
       "checkpoints": [
         {
           "node_id": "riddle_1",
-          "name": "TEST GPS 1 — simulovaný bod",
+          "name": "1 — Kámen hříšníků: Strážce brány Železných hor (GPS k doplnění)",
           "lat": 50.0,
           "lon": 15.0,
           "radius_m": 25
         },
         {
           "node_id": "riddle_2",
-          "name": "TEST GPS 2 — simulovaný bod",
+          "name": "2 — Palouček hříšníků (GPS k doplnění)",
           "lat": 50.001,
           "lon": 15.0,
           "radius_m": 25
         },
         {
           "node_id": "riddle_3",
-          "name": "TEST GPS 3 — simulovaný bod",
+          "name": "3 — Obřadní vrch (GPS k doplnění)",
           "lat": 50.002,
           "lon": 15.0,
           "radius_m": 25
         },
         {
           "node_id": "riddle_4",
-          "name": "TEST GPS 4 — simulovaný bod",
+          "name": "4 — Pekelná posilovna (GPS k doplnění)",
           "lat": 50.003,
           "lon": 15.0,
           "radius_m": 25
         },
         {
           "node_id": "riddle_5",
-          "name": "TEST GPS 5 — simulovaný bod",
+          "name": "5 — Rozcestí hříšníků (GPS k doplnění)",
           "lat": 50.004,
           "lon": 15.0,
           "radius_m": 25
         },
         {
           "node_id": "riddle_6",
-          "name": "TEST GPS 6 — simulovaný bod",
+          "name": "7 — Přístřešek: Luciferovy šachy (GPS k doplnění)",
           "lat": 50.005,
           "lon": 15.0,
           "radius_m": 25
@@ -143,14 +139,12 @@
       }
     },
     "final": {
-      "title": "TEST: společný kód",
-      "instructions": "Seřaď získané číslice podle čísel hádanek 1 až 6, nikoli podle pořadí návštěv. Výsledný šestimístný kód zadej jako odpověď. Jde pouze o testovací finále.",
-      "answers": [
-        "123456"
-      ],
-      "content_pending": false,
+      "title": "8 — Čertova skála: vypnutí HellServeru",
+      "instructions": "Skála pukla, vyvalil se pekelný dým a v puklině bylo vidět červené světlo. Právě jste našli ukrytý HellServer, na kterém běží DevilAI. Server lze vypnout pouze správným heslem.\n\nV Knize hříšníků vyhledejte evidenční čísla získaná na stanovištích. Z příslušných jmen opište zvýrazněná písmena v pořadí stanovišť 1, 2, 3, 4, 5, 7. Ta tvoří heslo k HellServeru.\n\n[K DOPLNĚNÍ: výsledky stanovišť 3 a 4, přiřazení záznamů, zvýrazněná písmena a výsledné heslo.]",
+      "answers": [],
+      "content_pending": true,
       "success_message": {
-        "text": "Test dokončen: všech šest dílů tvoří kód 123456.",
+        "text": "HellServer je vypnutý! DevilAI už nestahuje čisté duše do pekla. Nebe i peklo vám děkují.",
         "channel": "general"
       }
     },
@@ -161,7 +155,7 @@
         "map": "MAPA",
         "heading": "ZPRÁVY ZE HRY",
         "lobby": "PODHŮRA",
-        "ready": "koukni do mapy a hledej"
+        "ready": "Získejte šest částí hesla a vypněte DevilAI."
       },
       "show_solved": true,
       "onboarding": false
