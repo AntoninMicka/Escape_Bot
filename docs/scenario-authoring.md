@@ -224,3 +224,12 @@ povinné u každé zapnuté mapy. Pro offline GEO mapu jsou povinné také
 `components.map.package` (GeoJSON URL a SHA-256) a pokrytí všech stanovišť.
 Vzhled každé mapy definuje `components.map.style`; žádné herní téma není v rendereru.
 Podrobnosti jsou v [kontraktu lokálního enginu](local-engine.md).
+
+## Rozpracovaná spustitelná GEO hra
+
+`settings.publication_status: "preview"` v šabloně `geo_riddles` 1.1.0
+zařadí hru do běžné nabídky a dovolí automatickou offline přípravu.
+Pouze úlohy výslovně označené `content_pending: true` mohou mít chybějící
+řešení či fragment; odpovědi na ně engine odmítá bez započítání pokusu.
+Zadání, vazby uzlů, GPS souřadnice i mapové pokrytí se stále ověřují.
+`draft` zůstává skrytý a nespustitelný, `published` vyžaduje kompletní obsah.

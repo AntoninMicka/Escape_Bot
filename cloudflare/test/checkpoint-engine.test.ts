@@ -47,3 +47,30 @@ it('replays delayed offline events using original time and guards their sequence
   expect(state.flags.game_completed).toBe(true);expect(state.flags.completed_at).toBe(new Date(at).toISOString());expect(state.flags.offline_sequences['offline-phone'].sequence).toBe(19);
   const duplicate=applyScenarioCommand(game,state,'offline.event',final,new Date(base+7200000).toISOString(),actor);expect(duplicate.messages[0].type).toBe('command.rejected');
 });
+
+it('starts the real Podhura preview and keeps unfinished answers pending on server and phone', async () => {
+  const game = await (await env.ASSETS.fetch('https://example.test/scenarios/podhura.json')).json<ScenarioDocument>();
+  expect(game.publication_status).toBe('preview');
+  let at = Date.parse('2026-12-02T10:00:00Z');
+  let server = startScenario(game, 0, new Date(at).toISOString()).state;
+  let phone = newCheckpointState(game, at);
+  const command = (type: string, payload: Record<string, unknown>) => {
+    at += 5000;
+    const result = applyScenarioCommand(game, server, type, payload, new Date(at).toISOString());
+    const local = checkpointCommand(game, phone, type, payload, at);
+    server = result.state; phone = local.state;
+    expect(server.checkpoint_states).toEqual(phone.checkpoint_states);
+    return result;
+  };
+  for (const point of game.world.checkpoints) {
+    command('geo.position', {lat: point.lat, lon: point.lon, accuracy:5});
+    command('geo.position', {lat: point.lat, lon: point.lon, accuracy:5});
+  }
+  expect(server.checkpoint_states.riddle_3.status).toBe('found');
+  const pending = command('puzzle.submit', {puzzle_id:'riddle_1', answer:'7318'});
+  expect(pending.messages.some(m => m.type === 'puzzle.result' && m.payload.correct === false)).toBe(true);
+  expect(server.checkpoint_states.riddle_1.status).toBe('found');
+  command('puzzle.submit', {puzzle_id:'riddle_5', answer:'3105'});
+  expect(server.checkpoint_states.riddle_5.status).toBe('solved');
+  expect(server.flags.game_completed).not.toBe(true);
+});

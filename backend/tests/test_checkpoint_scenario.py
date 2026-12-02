@@ -11,13 +11,13 @@ def scenario():
     return ScenarioLoader.load_composed(str(ROOT / 'content/templates/geo_riddles.json'), str(ROOT / 'content/realizations/podhura.json'))
 
 class CheckpointDefinitionTests(unittest.TestCase):
-    def test_podhura_draft_blocks_publishing_incomplete_content(self):
+    def test_podhura_preview_starts_but_cannot_be_published_incomplete(self):
         game = scenario()
         self.assertEqual(game.data['execution']['offline_engine'], 'required')
         self.assertEqual(len(game.data['world']['checkpoints']), 6)
         self.assertTrue(all(not point['requires'] for id, point in game.data['checkpoints'].items() if id != 'final'))
         self.assertEqual(len(game.data['checkpoints']['final']['requires']), 6)
-        self.assertEqual(game.data['publication_status'], 'draft')
+        self.assertEqual(game.data['publication_status'], 'preview')
         validate_execution_settings(game)
         game.data['publication_status'] = 'published'
         with self.assertRaises(ValueError): validate_execution_settings(game)
@@ -30,6 +30,24 @@ class CheckpointDefinitionTests(unittest.TestCase):
         with self.assertRaises(ValueError): validate_checkpoint_navigation(game)
 
 class CheckpointRuntimeTests(unittest.IsolatedAsyncioTestCase):
+    async def test_preview_starts_and_unlocks_without_accepting_pending_answers(self):
+        game = scenario()
+        current = datetime(2026, 12, 2, 10, tzinfo=UTC)
+        machine = EscapeBotStateMachine(game, clock=lambda: current)
+        await machine.handle(Message('client.hello', {}))
+        for point in game.data['world']['checkpoints']:
+            for _ in range(2):
+                current += timedelta(seconds=5)
+                await machine.handle(Message('geo.position', {**point, 'accuracy':5}))
+            self.assertEqual(machine.state.checkpoint_states[point['node_id']]['status'], 'found')
+        pending = await machine.handle(Message('puzzle.submit', {'puzzle_id':'riddle_1', 'answer':'7318'}))
+        self.assertFalse(pending[0].payload['correct'])
+        self.assertIn('doplnění', pending[0].payload['reason'])
+        self.assertEqual(machine.state.checkpoint_states['riddle_1']['status'], 'found')
+        await machine.handle(Message('puzzle.submit', {'puzzle_id':'riddle_5', 'answer':'3105'}))
+        self.assertEqual(machine.state.checkpoint_states['riddle_5']['status'], 'solved')
+        self.assertFalse(machine.state.flags.get('game_completed', False))
+
     async def test_online_python_runtime_uses_the_same_data_contract(self):
         game = scenario(); game.data['publication_status'] = 'published'; game.data['execution']['offline_engine'] = 'optional'; game.data['components']['map']['coverage']={'south':49.99,'north':50.07,'west':14.99,'east':15.01}
         for i, point in enumerate(game.data['world']['checkpoints']): point.update(lat=50+i/100, lon=15)

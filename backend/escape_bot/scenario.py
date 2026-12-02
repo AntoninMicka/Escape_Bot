@@ -317,7 +317,10 @@ def validate_execution_settings(scenario: Scenario) -> None:
     if execution.get("ruleset") != "checkpoints-v1":
         return
     import math
-    draft = scenario.data.get("publication_status") == "draft"
+    status = scenario.data.get("publication_status", "published")
+    if status not in {"draft", "preview", "published"}:
+        raise ValueError("Neplatný stav publikace.")
+    draft = status == "draft"
     for checkpoint_id, checkpoint in scenario.data.get("checkpoints", {}).items():
         puzzle = scenario.data.get("puzzles", {}).get(checkpoint.get("puzzle_id"), {})
         if scenario.data.get("puzzle_components", {}).get(puzzle.get("type"), {}).get("adapter", puzzle.get("type")) != "answer" or puzzle.get("checkpoint_id") != checkpoint_id:
@@ -326,9 +329,10 @@ def validate_execution_settings(scenario: Scenario) -> None:
             raise ValueError("Neplatná aktivace checkpointu.")
         if draft:
             continue
-        if puzzle.get("content_pending") or not str(puzzle.get("instructions", "")).strip() or not puzzle.get("answers") or any(not str(answer).strip() for answer in puzzle["answers"]):
+        pending_preview = status == "preview" and puzzle.get("content_pending")
+        if not str(puzzle.get("instructions", "")).strip() or (not pending_preview and (puzzle.get("content_pending") or not puzzle.get("answers") or any(not str(answer).strip() for answer in puzzle["answers"]))):
             raise ValueError("Publikované hře chybí zadání nebo odpověď.")
-        if puzzle.get("fragment_required") and not str(puzzle.get("fragment", "")).strip():
+        if not pending_preview and puzzle.get("fragment_required") and not str(puzzle.get("fragment", "")).strip():
             raise ValueError("Publikované hře chybí díl společného řešení.")
         if checkpoint.get("activation") == "position":
             point = next((point for point in scenario.data.get("world", {}).get("checkpoints", []) if point.get("node_id") == checkpoint_id), {})

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "story_template",
   "id": "geo_riddles",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Nezávislá GEO stanoviště a společné finále",
   "variable_schema": {
     "game.id": {
@@ -26,6 +26,7 @@
       "type": "string",
       "enum": [
         "draft",
+        "preview",
         "published"
       ]
     },

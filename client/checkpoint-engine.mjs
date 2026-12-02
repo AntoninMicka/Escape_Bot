@@ -13,7 +13,7 @@ export function validateCheckpointScenario(scenario, { playable = false } = {}) 
     validateGameComponents(scenario);
     if (scenario.execution?.ruleset !== 'checkpoints-v1') throw Error('Nepodporovaná pravidla lokálního enginu.');
     if (!scenario.id || !scenario.version || !scenario.checkpoints || !scenario.puzzles) throw Error('Scénáři chybí identita, verze nebo uzly.');
-    if (!['draft', 'published'].includes(scenario.publication_status ?? 'published')) throw Error('Neplatný stav publikace.');
+    if (!['draft', 'preview', 'published'].includes(scenario.publication_status ?? 'published')) throw Error('Neplatný stav publikace.');
     const draft = scenario.publication_status === 'draft';
     if (playable && draft) throw Error('Hra čeká na doplnění zadání a poloh.');
     const pending = new Set(), visited = new Set();
@@ -31,8 +31,9 @@ export function validateCheckpointScenario(scenario, { playable = false } = {}) 
         if (!puzzle || puzzle.checkpoint_id !== id || (scenario.puzzle_components?.[puzzle.type]?.adapter || puzzle.type) !== 'answer') throw Error(`Neplatná hádanka stanoviště ${id}.`);
         const point = (scenario.world?.checkpoints || []).find(point => point.node_id === id);
         if (!draft || playable) {
-            if (puzzle.content_pending || !puzzle.instructions?.trim() || !puzzle.answers?.length || puzzle.answers.some(answer => !normalize(answer))) throw Error(`Stanovišti ${id} chybí zadání nebo řešení.`);
-            if (puzzle.fragment_required && !puzzle.fragment?.trim()) throw Error(`Stanovišti ${id} chybí díl společného řešení.`);
+            const pendingPreview = scenario.publication_status === 'preview' && puzzle.content_pending;
+            if (!puzzle.instructions?.trim() || (!pendingPreview && (puzzle.content_pending || !puzzle.answers?.length || puzzle.answers.some(answer => !normalize(answer))))) throw Error(`Stanovišti ${id} chybí zadání nebo řešení.`);
+            if (!pendingPreview && puzzle.fragment_required && !puzzle.fragment?.trim()) throw Error(`Stanovišti ${id} chybí díl společného řešení.`);
             if (checkpoint.activation === 'position' && (!point || !Number.isFinite(point.lat) || Math.abs(point.lat) > 90 || !Number.isFinite(point.lon) || Math.abs(point.lon) > 180 || !Number.isFinite(point.radius_m) || point.radius_m <= 0)) throw Error(`Stanovišti ${id} chybí platná poloha.`);
         }
         if (!['position', 'automatic'].includes(checkpoint.activation)) throw Error(`Neplatná aktivace ${id}.`);
@@ -103,7 +104,8 @@ export function checkpointCommand(scenario, previous, type, payload = {}, now = 
     } else if (type === 'puzzle.submit') {
         const puzzle = scenario.puzzles[payload.puzzle_id];
         const checkpoint = puzzle && state.checkpoint_states[puzzle.checkpoint_id];
-        if (!checkpoint || !(scenario.checkpoints[puzzle.checkpoint_id].requires || []).every(id => state.checkpoint_states[id]?.status === 'solved')) result('puzzle.result', { correct: false, reason: 'Úloha zatím není odemčená.' });
+        if (puzzle?.content_pending) result('puzzle.result', { correct: false, puzzle_id: payload.puzzle_id, reason: 'Zadání čeká na doplnění.' });
+        else if (!checkpoint || !(scenario.checkpoints[puzzle.checkpoint_id].requires || []).every(id => state.checkpoint_states[id]?.status === 'solved')) result('puzzle.result', { correct: false, reason: 'Úloha zatím není odemčená.' });
         else if (checkpoint.status === 'solved') result('puzzle.result', { correct: true, puzzle_id: payload.puzzle_id, already_solved: true });
         else {
             state.puzzle_attempts[payload.puzzle_id] = (state.puzzle_attempts[payload.puzzle_id] || 0) + 1;

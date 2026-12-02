@@ -1,10 +1,13 @@
 # Podhůra — DevilAI
 
-Verze 0.5.0 přenáší dodaný příběh a šest nezávislých stanovišť do aplikace.
+Verze 0.5.1 přenáší dodaný příběh a šest nezávislých stanovišť do aplikace.
 Krmelec (č. 6) je vyřazen. Interní `riddle_6` představuje Přístřešek (č. 7),
 aby zůstala zachována šablona šesti úloh. Finále je Čertova skála (č. 8).
 
-Scénář je **draft** a nenabízí se hráčům, dokud nebudou doplněné šifry a polohy.
+Scénář je **preview** a lze jej běžně spustit včetně offline přípravy.
+Nehotové šifry jsou viditelné po odemčení stanoviště, ale nepřijímají odpovědi.
+Finále zůstává nedokončené; hra se nesmí tvářit jako úspěšně dohraná.
+Stav **published** nadále vyžaduje všechna zadání a řešení.
 Offline engine, volné pořadí a pekelný vzhled mapy zůstávají zachované.
 Původní mapový balík a souřadnice jsou pouze simulované; simulace zůstává
 zapnutá pro vývoj. Odkaz na trasu: https://mapy.com/s/ratoferufo

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "kind": "realization",
   "id": "podhura",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "title": "Podhůra — DevilAI",
   "template": {
     "id": "geo_riddles",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "modes": [
     "geo"
@@ -15,12 +15,12 @@
     "game": {
       "id": "podhura",
       "title": "Podhůra — DevilAI",
-      "version": "0.5.0",
-      "introduction": "AI se nevyhnulo ani peklu. Lucifer zjistil, že čerti jsou líní a efektivita pekla klesá. Proto se rozhodl, že zvýší produktivitu digitalizací a zavede v pekle AI. Najít programátory mezi čerty nebylo lehké. Ani pekelně rychlé servery nejsou zadarmo. Ale podařilo se a leta páně 2025 peklo zavedlo první AI model s názvem DevilAI… Vše fungovalo hezky až do chvíle, kdy AI bylo tak efektivní, že do pekla stahovalo i čisté duše. Jasně, produktivita stoupla o 300 %, ale nebe zelo prázdnotou. \n\nTak první reakce čertů byla: „Tak to vypneme, ne?“ \n\nJenže Lucifer to měl vymyšlené tak, aby nikdo nemohl jeho plán zastavit. Proto HellServer zabezpečil tajným heslem. Získat heslo ale není jednoduché. Heslo se skládá z šesti částí, a každou část chránil jiný pekelník. Přístup k serveru tak měli jen společně. \n\nTo se zdálo být bezpečné až do chvíle, než AI začala tyto vyvolené čerty pronásledovat, aby získala všechny části hesla a nemohl ji tak nikdo vypnout. \n\nČerti nejsou blbí – každou část hesla zašifrovali a uložili na jiné místo… \n\n…podaří se vám heslo k serveru získat a HellServer se zlou DevilAI vypnout?\n\nSTART: U trojúhelníkové lavičky vedle rozhledny si prohlédněte mapu. Šest stanovišť můžete řešit v libovolném pořadí. Výsledky si uschovejte; využijete je v cíli u Čertovy skály v Knize hříšníků."
+      "version": "0.5.1",
+      "introduction": "ROZPRACOVANÁ HRA: Některé šifry a finální heslo čekají na doplnění. Můžete si projít mapu a stanoviště a vyzkoušet dokončené úlohy. GPS body jsou zatím simulované.\n\nAI se nevyhnulo ani peklu. Lucifer zjistil, že čerti jsou líní a efektivita pekla klesá. Proto se rozhodl, že zvýší produktivitu digitalizací a zavede v pekle AI. Najít programátory mezi čerty nebylo lehké. Ani pekelně rychlé servery nejsou zadarmo. Ale podařilo se a leta páně 2025 peklo zavedlo první AI model s názvem DevilAI… Vše fungovalo hezky až do chvíle, kdy AI bylo tak efektivní, že do pekla stahovalo i čisté duše. Jasně, produktivita stoupla o 300 %, ale nebe zelo prázdnotou. \n\nTak první reakce čertů byla: „Tak to vypneme, ne?“ \n\nJenže Lucifer to měl vymyšlené tak, aby nikdo nemohl jeho plán zastavit. Proto HellServer zabezpečil tajným heslem. Získat heslo ale není jednoduché. Heslo se skládá z šesti částí, a každou část chránil jiný pekelník. Přístup k serveru tak měli jen společně. \n\nTo se zdálo být bezpečné až do chvíle, než AI začala tyto vyvolené čerty pronásledovat, aby získala všechny části hesla a nemohl ji tak nikdo vypnout. \n\nČerti nejsou blbí – každou část hesla zašifrovali a uložili na jiné místo… \n\n…podaří se vám heslo k serveru získat a HellServer se zlou DevilAI vypnout?\n\nSTART: U trojúhelníkové lavičky vedle rozhledny si prohlédněte mapu. Šest stanovišť můžete řešit v libovolném pořadí. Výsledky si uschovejte; využijete je v cíli u Čertovy skály v Knize hříšníků."
     },
     "settings": {
       "offline_engine": "required",
-      "publication_status": "draft",
+      "publication_status": "preview",
       "allow_position_simulation": true
     },
     "tasks": {

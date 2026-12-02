@@ -101,3 +101,26 @@ test('game component names map to generic adapters without hardcoded puzzle IDs'
     state=visit(game,state,'riddle_1').state;
     assert.equal(run(game,state,'puzzle.submit',{puzzle_id:'riddle_1',answer:'reseni riddle_1'}).messages[0].payload.correct,true);
 });
+
+test('Podhura preview starts, unlocks locations and only accepts finished puzzles', () => {
+    assert.equal(draft.publication_status, 'preview');
+    const game = structuredClone(draft);
+    let state = newCheckpointState(game, now);
+    for (const point of game.world.checkpoints) state = visit(game, state, point.node_id).state;
+    assert.equal(state.checkpoint_states.riddle_3.status, 'found');
+    for (const id of ['riddle_1', 'riddle_3', 'final']) {
+        const result = run(game, state, 'puzzle.submit', {puzzle_id:id, answer:game.puzzles[id].answers[0] || ''});
+        assert.equal(result.messages[0].payload.correct, false);
+        assert.match(result.messages[0].payload.reason, /doplnění/);
+        assert.deepEqual(result.state.puzzle_attempts, state.puzzle_attempts);
+        assert.ok(!result.state.flags.game_completed);
+    }
+    state = run(game, state, 'puzzle.submit', {puzzle_id:'riddle_5', answer:'3105'}).state;
+    assert.equal(state.checkpoint_states.riddle_5.status, 'solved');
+    const published = structuredClone(game); published.publication_status = 'published';
+    assert.throws(() => newCheckpointState(published));
+    const unmarked = structuredClone(game); unmarked.puzzles.riddle_3.content_pending = false;
+    assert.throws(() => newCheckpointState(unmarked));
+    const missingPosition = structuredClone(game); delete missingPosition.world.checkpoints[0].lat;
+    assert.throws(() => newCheckpointState(missingPosition));
+});

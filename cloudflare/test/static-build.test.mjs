@@ -194,7 +194,7 @@ test("local engine is a generic optional addon and Podhura is scenario data", as
   const engine = await readFile(join(outputDir, "checkpoint-engine.mjs"), "utf8");
   assert.doesNotMatch(engine, /podhura|riddle_1|length === 6/);
   const catalog = JSON.parse(await readFile(join(outputDir, "runtime-catalog.json"), "utf8"));
-  assert.ok(!catalog.some(game => game.id === "podhura"), "Incomplete Podhura must stay out of the player catalog");
+  assert.equal(catalog.find(game => game.id === "podhura")?.offline_engine, "required");
   assert.ok(catalog.every(game => ["disabled", "optional", "required"].includes(game.offline_engine)));
   const scenario=JSON.parse(await readFile(join(outputDir,"scenarios/podhura.json"),"utf8"));
   assert.ok(files.includes(scenario.components.map.package.url));
