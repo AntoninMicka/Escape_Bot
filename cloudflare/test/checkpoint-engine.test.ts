@@ -54,6 +54,7 @@ it('starts the real Podhura preview and keeps unfinished answers pending on serv
   let at = Date.parse('2026-12-02T10:00:00Z');
   let server = startScenario(game, 0, new Date(at).toISOString()).state;
   let phone = newCheckpointState(game, at);
+  expect(server.cipher_tools).toEqual([{id:'pigpen', label:'Polský kříž', status:'unlocked', unlock_cost:0}]);
   const command = (type: string, payload: Record<string, unknown>) => {
     at += 5000;
     const result = applyScenarioCommand(game, server, type, payload, new Date(at).toISOString());

@@ -69,6 +69,15 @@ class CheckpointRuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(machine.state.flags['game_completed'])
 
 class GameComponentTests(unittest.IsolatedAsyncioTestCase):
+    def test_podhura_pigpen_reference_is_available_without_points(self):
+        game = scenario()
+        machine = EscapeBotStateMachine(game, clock=lambda: datetime(2026, 12, 2, 10, tzinfo=UTC))
+        self.assertTrue(game.data['components']['cipher_tools']['enabled'])
+        self.assertEqual(machine._state_message().payload['cipher_tools'], [
+            {'id':'pigpen', 'label':'Polský kříž', 'status':'unlocked', 'unlock_cost':0}
+        ])
+        self.assertTrue(game.data['puzzles']['riddle_1']['content_pending'])
+
     def test_component_recipients_are_validated(self):
         game=scenario()
         game.data['components']['intercom']={'enabled':True,'channels':[{'id':'dispatcher','label':'Dispečer','sender':'Dispečer'}]}

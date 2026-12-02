@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "story_template",
   "id": "geo_riddles",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "title": "Nezávislá GEO stanoviště a společné finále",
   "variable_schema": {
     "game.id": {
@@ -125,6 +125,9 @@
     "components.map.style": {
       "type": "object",
       "required": false
+    },
+    "cipher_tools": {
+      "type": "object"
     }
   },
   "node_contracts": {},
@@ -421,6 +424,9 @@
     },
     "assets": {
       "$var": "assets"
+    },
+    "cipher_tools": {
+      "$var": "cipher_tools"
     }
   }
 }

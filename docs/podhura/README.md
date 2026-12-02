@@ -1,6 +1,6 @@
 # Podhůra — DevilAI
 
-Verze 0.5.1 přenáší dodaný příběh a šest nezávislých stanovišť do aplikace.
+Verze 0.5.2 přenáší dodaný příběh a šest nezávislých stanovišť do aplikace.
 Krmelec (č. 6) je vyřazen. Interní `riddle_6` představuje Přístřešek (č. 7),
 aby zůstala zachována šablona šesti úloh. Finále je Čertova skála (č. 8).
 
@@ -15,7 +15,7 @@ Odkaz se při zpracování nepodařilo načíst; skutečné polohy nebyly ověř
 
 | Stanoviště | Výsledek z podkladu | Zbývá doplnit |
 | --- | --- | --- |
-| 1 Kámen hříšníků | 7318 | Grafika pekelné brány, polský kříž a jeho tabulka |
+| 1 Kámen hříšníků | 7318 | Grafika zašifrovaného zadání pekelné brány; tabulka je v aplikaci |
 | 2 Palouček hříšníků | 45938 | Zadání šifry u stromu; LED duše na pařezech |
 | 3 Obřadní vrch | neuveden | Zadání a výsledek; řetězy mezi čtyřmi stromy |
 | 4 Pekelná posilovna | neuveden | Excel HODINY, výsledek a přesná skrýš/nápověda |
@@ -26,6 +26,9 @@ Odkaz se při zpracování nepodařilo načíst; skutečné polohy nebyly ověř
 Rozcestí obsahuje textové počítadlo žhnoucích/vyhaslých uhlíků s vahami 8, 4, 2, 1;
 zadání nepoužívá zkratky HEX, BIN ani DEC. Ostatní nehotová zadání jsou označená
 `content_pending`; známé výsledky jsou uložené v datech pro budoucí dokončení.
+
+Tabulka polského kříže je dostupná od začátku zdarma v **ŠIFROVACÍ POMŮCKY → Polský kříž**, také offline.
+Stanoviště 1 stále čeká na vlastní zašifrované zadání; referenční tabulku není potřeba doplňovat.
 
 ## Kniha hříšníků
 

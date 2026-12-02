@@ -57,6 +57,12 @@ function activateAutomatic(scenario, state) {
 export function checkpointView(scenario, state) {
     return {
         ...clone(state),
+        cipher_tools: Object.entries(scenario.cipher_tools || {}).map(([id, tool]) => ({
+            id,
+            label: tool.label || id,
+            status: scenario.cipher_tools_access === 'all' || tool.default_unlocked || (state.unlocked_cipher_tools || []).includes(id) ? 'unlocked' : 'available_for_points',
+            unlock_cost: Number(tool.unlock_cost || 0),
+        })),
         puzzles: Object.entries(scenario.puzzles).map(([id, puzzle]) => {
             const status = state.checkpoint_states[puzzle.checkpoint_id]?.status || 'locked';
             return { id, title: puzzle.title, type: puzzle.type, adapter: scenario.puzzle_components?.[puzzle.type]?.adapter || puzzle.type, status, ...(status !== 'locked' ? { instructions: puzzle.instructions } : {}), ...(status === 'solved' ? { fragment: puzzle.fragment || '' } : {}) };

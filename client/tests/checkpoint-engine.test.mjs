@@ -124,3 +124,13 @@ test('Podhura preview starts, unlocks locations and only accepts finished puzzle
     const missingPosition = structuredClone(game); delete missingPosition.world.checkpoints[0].lat;
     assert.throws(() => newCheckpointState(missingPosition));
 });
+
+test('Podhura offers its pigpen reference from the start and after offline restore', async () => {
+    const {checkpointView} = await import('../checkpoint-engine.mjs');
+    const initial = newCheckpointState(draft);
+    const expected = [{id:'pigpen', label:'Polský kříž', status:'unlocked', unlock_cost:0}];
+    assert.equal(draft.components.cipher_tools.enabled, true);
+    assert.deepEqual(checkpointView(draft, initial).cipher_tools, expected);
+    assert.deepEqual(checkpointView(draft, restoreCheckpointState(draft, initial)).cipher_tools, expected);
+    assert.equal(draft.puzzles.riddle_1.content_pending, true);
+});
