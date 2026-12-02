@@ -1,0 +1,53 @@
+{
+  "password": "BRANOU",
+  "mapping": [
+    {
+      "station": 1,
+      "answer": "7318",
+      "name": "Bonifác Šoupal",
+      "letter": "B",
+      "old_id": "4817",
+      "highlight_index": 0
+    },
+    {
+      "station": 2,
+      "answer": "45938",
+      "name": "Rozálie Kynclová",
+      "letter": "R",
+      "old_id": "6610",
+      "highlight_index": 0
+    },
+    {
+      "station": 3,
+      "answer": "3617",
+      "name": "Apolena Vrtichvostová",
+      "letter": "A",
+      "old_id": "2984",
+      "highlight_index": 0
+    },
+    {
+      "station": 4,
+      "answer": "7553",
+      "name": "Ignác Pivoňka",
+      "letter": "N",
+      "old_id": "715530",
+      "highlight_index": 2
+    },
+    {
+      "station": 5,
+      "answer": "3105",
+      "name": "Otýlie Plíhalová",
+      "letter": "O",
+      "old_id": "9472",
+      "highlight_index": 0
+    },
+    {
+      "station": 7,
+      "answer": "4875",
+      "name": "Kunhuta Peciválová",
+      "letter": "U",
+      "old_id": "203594",
+      "highlight_index": 1
+    }
+  ]
+}

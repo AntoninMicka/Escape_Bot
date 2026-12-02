@@ -103,12 +103,15 @@ test('game component names map to generic adapters without hardcoded puzzle IDs'
 });
 
 test('Podhura preview starts, unlocks locations and only accepts finished puzzles', () => {
-    assert.equal(draft.publication_status, 'preview');
     const game = structuredClone(draft);
+    game.publication_status = 'preview';
+    game.puzzles.riddle_1.content_pending = true;
+    game.puzzles.final.content_pending = true;
+    game.puzzles.final.answers = [];
     let state = newCheckpointState(game, now);
     for (const point of game.world.checkpoints) state = visit(game, state, point.node_id).state;
     assert.equal(state.checkpoint_states.riddle_3.status, 'found');
-    for (const id of ['riddle_1', 'riddle_3', 'final']) {
+    for (const id of ['riddle_1', 'final']) {
         const result = run(game, state, 'puzzle.submit', {puzzle_id:id, answer:game.puzzles[id].answers[0] || ''});
         assert.equal(result.messages[0].payload.correct, false);
         assert.match(result.messages[0].payload.reason, /doplnění/);
@@ -119,7 +122,7 @@ test('Podhura preview starts, unlocks locations and only accepts finished puzzle
     assert.equal(state.checkpoint_states.riddle_5.status, 'solved');
     const published = structuredClone(game); published.publication_status = 'published';
     assert.throws(() => newCheckpointState(published));
-    const unmarked = structuredClone(game); unmarked.puzzles.riddle_3.content_pending = false;
+    const unmarked = structuredClone(game); unmarked.puzzles.final.content_pending = false;
     assert.throws(() => newCheckpointState(unmarked));
     const missingPosition = structuredClone(game); delete missingPosition.world.checkpoints[0].lat;
     assert.throws(() => newCheckpointState(missingPosition));
@@ -132,7 +135,7 @@ test('Podhura offers its pigpen reference from the start and after offline resto
     assert.equal(draft.components.cipher_tools.enabled, true);
     assert.deepEqual(checkpointView(draft, initial).cipher_tools, expected);
     assert.deepEqual(checkpointView(draft, restoreCheckpointState(draft, initial)).cipher_tools, expected);
-    assert.equal(draft.puzzles.riddle_1.content_pending, true);
+    assert.equal(draft.puzzles.riddle_1.content_pending, false);
 });
 
 test('recovered Podhura puzzle images are revealed after unlocking and cached as game assets', async () => {
@@ -150,4 +153,28 @@ test('recovered Podhura puzzle images are revealed after unlocking and cached as
     }
     state = run(draft, state, 'puzzle.submit', {puzzle_id:'riddle_2', answer:'45938'}).state;
     assert.equal(state.checkpoint_states.riddle_2.status, 'solved');
+});
+
+test('complete Podhura solves its six real ciphers and derives the final password from the book', async () => {
+    const {checkpointView} = await import('../checkpoint-engine.mjs');
+    assert.equal(draft.publication_status, 'published');
+    assert.equal(draft.testing.allow_position_simulation, false);
+    let state = newCheckpointState(draft, now);
+    assert.equal(checkpointView(draft, state).puzzles.find(p => p.id === 'final').reference_book, undefined);
+    for (const point of [...draft.world.checkpoints].reverse()) {
+        state = visit(draft, state, point.node_id).state;
+        assert.ok(!draft.puzzles[point.node_id].content_pending);
+        state = run(draft, state, 'puzzle.submit', {puzzle_id:point.node_id, answer:draft.puzzles[point.node_id].answers[0]}).state;
+        assert.equal(state.checkpoint_states[point.node_id].status, 'solved');
+    }
+    const book = checkpointView(draft, state).puzzles.find(p => p.id === 'final').reference_book;
+    assert.equal(book.length, 50);
+    const password = draft.checkpoints.final.requires.map(id => {
+        const entry = book.find(row => row.id === draft.puzzles[id].fragment);
+        assert.ok(entry);
+        return entry.name[entry.highlight_index];
+    }).join('');
+    state = run(draft, state, 'puzzle.submit', {puzzle_id:'final', answer:password}).state;
+    assert.equal(state.flags.game_completed, true);
+    assert.equal(restoreCheckpointState(draft, state).flags.game_completed, true);
 });

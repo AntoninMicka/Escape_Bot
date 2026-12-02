@@ -40,17 +40,15 @@ T1–T30 jsou lomové body měření, nikoli čísla stanovišť.
 Podklad: © OpenStreetMap contributors, ODbL-1.0.
 Trasa: dodané veřejné měření Mapy.com `6afb5bf17a83a24dc3e21d6f`.
 
-## Dohledané orientační body
+## Přiřazení checkpointů
 
-- Stanoviště 1: menhir u T6, 49.9147922, 15.7794343 (OSM node 3659189697).
-- Stanoviště 4: dřevěná socha u T18, 49.9126781, 15.7808736 (OSM node 11405938571).
+Po dodání `_MENSA_BARA_.zip` byly všechny checkpointy přiřazeny podle původních
+fotografií z osnovy a jejich EXIF GPS. Zdejší čísla T1–T30 zůstávají čísly lomů
+trasy; nenahrazují herní čísla stanovišť.
 
-Přiřazení vychází z popisu v podkladech a z OSM, nebylo ověřeno v terénu.
-U stanovišť 2, 3, 5, 7 a cíle 8 zatím není známé přiřazení k trase.
-Přesné souřadnice startovní lavičky také nejsou součástí dodaného měření.
+Aktuální souřadnice včetně zdrojových snímků jsou v
+[checkpointy-gps.json](zdroje/checkpointy-gps.json). Scénář už používá tyto skutečné
+polohy a připravený offline balík `client/assets/maps/podhura.geojson`.
 
-`trasa.geojson` uchovává 30 bodů dodaného měření a dva dohledané orientační body.
-`../../client/assets/maps/podhura.geojson` je připravený skutečný OSM balík
-pro oblast 15.7755, 49.9105 až 15.7885, 49.9190 (168 prvků, ODbL-1.0).
-Zatím není připojen do scénáře: původní simulované body leží mimo tuto oblast
-a zbývající skutečné checkpointy je potřeba nejprve přiřadit.
+Poloha fotografujícího není přesně zaměřený objekt. Přístup ke skále a poloha
+startovní lavičky vyžadují kontrolu na místě; další podrobnosti jsou v [README](README.md).

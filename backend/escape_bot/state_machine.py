@@ -316,6 +316,7 @@ class EscapeBotStateMachine:
                     "presentation": puzzle.get("presentation", {}),
                     "fragment": puzzle.get("fragment", "") if checkpoint_state.get("status") == "solved" else "",
                     "image": puzzle.get("image"),
+                    "reference_book": puzzle.get("reference_book", []),
                     "categories": puzzle.get("categories", {}),
                     "clues": puzzle.get("clues", []),
                     "ciphertext": puzzle.get("ciphertext", ""),

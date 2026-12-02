@@ -3,300 +3,350 @@
     "id": "7318",
     "name": "Bonifác Šoupal",
     "sin": "Na pouti tajně vyměnil všechna perníková srdce za cihly natřené polevou.",
-    "punishment": "Rubat uhlí"
+    "punishment": "Údržba brány HellServeru",
+    "highlight_index": 0
   },
   {
-    "id": "203594",
+    "id": "4875",
     "name": "Kunhuta Peciválová",
     "sin": "Proležela celý půst v peřinách a tvrdila, že je to „duchovní cvičení horizontálním směrem“.",
-    "punishment": "Mytí záchodů"
+    "punishment": "Údržba napájení HellServeru",
+    "highlight_index": 1
   },
   {
     "id": "77120",
     "name": "Vavřinec Kropáček",
     "sin": "Naučil faráře papouška nadávat latinsky během kázání.",
-    "punishment": "Čistič bot"
+    "punishment": "Čistič bot",
+    "highlight_index": 0
   },
   {
     "id": "9031",
     "name": "Eustach Pazdera",
     "sin": "Prodal sousedovi zánovní mlhu z rybníka ve sklenici jako „vzácný ranní vzduch“.",
-    "punishment": "Počítání netopýrů"
+    "punishment": "Počítání netopýrů",
+    "highlight_index": 0
   },
   {
     "id": "512688",
     "name": "Ludmila Kvasničková",
     "sin": "Pekla buchty tak tvrdé, že jimi obec vydláždila náves.",
-    "punishment": "Zatápět pod kotlem"
+    "punishment": "Zatápět pod kotlem",
+    "highlight_index": 0
   },
   {
     "id": "36450",
     "name": "Hostivít Bramborák",
     "sin": "Ukradl ponocnému roh a troubil s ním na kozy, aby zkoušel, jestli umí zpívat.",
-    "punishment": "Pálit čertovici"
+    "punishment": "Pálit čertovici",
+    "highlight_index": 0
   },
   {
     "id": "1148",
     "name": "Dobromila Škvarková",
     "sin": "Pomlouvala sousedku tak rychle, že drby předběhly i poštovního holuba.",
-    "punishment": "Záloha pekelných dat"
+    "punishment": "Záloha pekelných dat",
+    "highlight_index": 0
   },
   {
     "id": "840273",
     "name": "Čeněk Mazánek",
     "sin": "Na svatbě svého bratra omylem oddal kozu s kantorem.",
-    "punishment": "Čištění serverů"
+    "punishment": "Čištění serverů",
+    "highlight_index": 0
   },
   {
     "id": "62915",
     "name": "Florián Drbohlav",
     "sin": "Hasil požár stodoly slivovicí, protože „voda by byla škoda“.",
-    "punishment": "Obsluha hořáků plynového kotle"
+    "punishment": "Obsluha hořáků plynového kotle",
+    "highlight_index": 0
   },
   {
     "id": "5702",
     "name": "Matylda Bábovková",
     "sin": "Do koláčů na hody zapekla obecní kroniku, aby nikdo nevěděl, kolik jí je let.",
-    "punishment": "Žehlení čertovských ocasů"
+    "punishment": "Žehlení čertovských ocasů",
+    "highlight_index": 0
   },
   {
     "id": "318466",
     "name": "Vendelín Chocholouš",
     "sin": "Přesvědčil celou vesnici, že kohout snesl zlaté vejce, a pak vybíral vstupné.",
-    "punishment": "Rubat uhlí"
+    "punishment": "Rubat uhlí",
+    "highlight_index": 0
   },
   {
     "id": "47009",
     "name": "Leopold Klobása",
     "sin": "Snědl na zabijačce celé prase dřív, než ho stihli zabít.",
-    "punishment": "Ochutnávač síry"
+    "punishment": "Ochutnávač síry",
+    "highlight_index": 0
   },
   {
-    "id": "2984",
+    "id": "3617",
     "name": "Apolena Vrtichvostová",
     "sin": "Tancovala na muzice tak divoce, že roztočila mlýnské kolo o dvě vsi dál.",
-    "punishment": "Pálit čertovici"
+    "punishment": "Rozmotávání kabelů HellServeru",
+    "highlight_index": 0
   },
   {
-    "id": "715530",
+    "id": "7553",
     "name": "Ignác Pivoňka",
     "sin": "Zalil kostelní zvon medem, aby přilákal včely na mši.",
-    "punishment": "Mytí záchodů"
+    "punishment": "Záloha pekelných dat",
+    "highlight_index": 2
   },
   {
     "id": "13377",
     "name": "Barnabáš Fousek",
     "sin": "Vousy si nestříhal čtyřicet let a v roce 1802 se v nich ztratila celá husa.",
-    "punishment": "Čistič bot"
+    "punishment": "Čistič bot",
+    "highlight_index": 0
   },
   {
-    "id": "6610",
+    "id": "45938",
     "name": "Rozálie Kynclová",
     "sin": "Učila slepice chodit po provaze a přijímala sázky.",
-    "punishment": "Počítání netopýrů"
+    "punishment": "Čištění serverů",
+    "highlight_index": 0
   },
   {
     "id": "924851",
     "name": "Prokop Švestka",
     "sin": "Vypálil tak silnou kořalku, že mu z ní zrezivěla dědečkova protéza.",
-    "punishment": "Obsluha hořáků plynového kotle"
+    "punishment": "Obsluha hořáků plynového kotle",
+    "highlight_index": 0
   },
   {
     "id": "38104",
     "name": "Bohumil Kotrba",
     "sin": "Prodal svou tchyni na jarmarku jako „mluvicí strašák do zelí“.",
-    "punishment": "Zatápět pod kotlem"
+    "punishment": "Zatápět pod kotlem",
+    "highlight_index": 0
   },
   {
     "id": "4459",
     "name": "Pankrác Zelenka",
     "sin": "Každé ráno zpíval pod okny sousedů – vždycky o půl čtvrté a vždycky falešně.",
-    "punishment": "Ladění pekelných varhan"
+    "punishment": "Ladění pekelných varhan",
+    "highlight_index": 0
   },
   {
     "id": "270318",
     "name": "Servác Mrázek",
     "sin": "Zamrazil obecní studnu, aby si mohl zabruslit v kostkovaných podvlékačkách.",
-    "punishment": "Čištění serverů"
+    "punishment": "Čištění serverů",
+    "highlight_index": 0
   },
   {
     "id": "85226",
     "name": "Žofie Křupavá",
     "sin": "Ve mlýně vyměnila mouku za vápno a pekař pak pekl jen sochy.",
-    "punishment": "Záloha pekelných dat"
+    "punishment": "Záloha pekelných dat",
+    "highlight_index": 0
   },
   {
     "id": "7093",
     "name": "Jeroným Pecka",
     "sin": "Při hádce o třešně spolkl pecku z broskve a tvrdil, že je to talisman.",
-    "punishment": "Krmení pekelného psa"
+    "punishment": "Krmení pekelného psa",
+    "highlight_index": 0
   },
   {
     "id": "561942",
     "name": "Hedvika Šplhalová",
     "sin": "Vylezla na kostelní věž a posunula hodiny o tři hodiny dopředu, aby byl dřív oběd.",
-    "punishment": "Rubat uhlí"
+    "punishment": "Rubat uhlí",
+    "highlight_index": 0
   },
   {
     "id": "19570",
     "name": "Augustin Brabec",
     "sin": "Celý rok chodil pozpátku, aby „neviděl, co ho čeká“.",
-    "punishment": "Rozmotávání kabelů v pekle"
+    "punishment": "Rozmotávání kabelů v pekle",
+    "highlight_index": 0
   },
   {
     "id": "3381",
     "name": "Teofil Škvor",
     "sin": "Napsal do obecní kroniky, že vesnice leží u moře, a dva roky pak vybíral pobytovou taxu.",
-    "punishment": "Mytí záchodů"
+    "punishment": "Mytí záchodů",
+    "highlight_index": 0
   },
   {
     "id": "648017",
     "name": "Gertruda Kobližná",
     "sin": "Uplatila hasičský sbor koblihami, aby nehasili její pálenici.",
-    "punishment": "Zatápět pod kotlem"
+    "punishment": "Zatápět pod kotlem",
+    "highlight_index": 0
   },
   {
     "id": "50213",
     "name": "Kryštof Bažant",
     "sin": "Na honu omylem zastřelil panský klobouk a pak ho tvrdošíjně vycpal.",
-    "punishment": "Počítání netopýrů"
+    "punishment": "Počítání netopýrů",
+    "highlight_index": 0
   },
   {
     "id": "8826",
     "name": "Melichar Hrachovec",
     "sin": "Při procesí rozsypal hrách po celé návsi a vsadil se, kdo spadne první.",
-    "punishment": "Čistič bot"
+    "punishment": "Čistič bot",
+    "highlight_index": 0
   },
   {
     "id": "402779",
     "name": "Valburga Knedlíková",
     "sin": "Uvařila knedlík tak velký, že se oběd musel stěhovat do stodoly.",
-    "punishment": "Ochutnávač síry"
+    "punishment": "Ochutnávač síry",
+    "highlight_index": 0
   },
   {
     "id": "1609",
     "name": "Čestmír Pytlík",
     "sin": "Do pytle s penězi na opravu kostela schoval jen kamínky a svého kocoura.",
-    "punishment": "Záloha pekelných dat"
+    "punishment": "Záloha pekelných dat",
+    "highlight_index": 0
   },
   {
     "id": "735066",
     "name": "Eliška Vochomůrková",
     "sin": "Namalovala krávě brýle, aby „lépe viděla na pastvu“.",
-    "punishment": "Pálit čertovici"
+    "punishment": "Pálit čertovici",
+    "highlight_index": 0
   },
   {
     "id": "26984",
     "name": "Ladislav Žížala",
     "sin": "Překopal sousedovi celou zahradu, protože hledal svůj ztracený zub z dětství.",
-    "punishment": "Rubat uhlí"
+    "punishment": "Rubat uhlí",
+    "highlight_index": 0
   },
   {
-    "id": "9472",
+    "id": "3105",
     "name": "Otýlie Plíhalová",
     "sin": "Pomlouvala i vlastní ozvěnu.",
-    "punishment": "Defragmentace hříšných duší"
+    "punishment": "Defragmentace hříšných duší",
+    "highlight_index": 0
   },
   {
     "id": "187305",
     "name": "Hynek Rybička",
     "sin": "Vypustil rybník, aby zjistil, kam ryby chodí na noc.",
-    "punishment": "Obsluha hořáků plynového kotle"
+    "punishment": "Obsluha hořáků plynového kotle",
+    "highlight_index": 0
   },
   {
     "id": "64128",
     "name": "Anežka Cibulková",
     "sin": "Na plese rozdávala cibuli místo voňavky, aby měla tanečníky jen pro sebe.",
-    "punishment": "Mytí záchodů"
+    "punishment": "Mytí záchodů",
+    "highlight_index": 0
   },
   {
     "id": "5517",
     "name": "Zikmund Tlučhuba",
     "sin": "Vyprávěl tak dlouhou historku, že posluchači mezitím zestárli o volební období.",
-    "punishment": "Čištění serverů"
+    "punishment": "Čištění serverů",
+    "highlight_index": 0
   },
   {
     "id": "893420",
     "name": "Bartoloměj Šnek",
     "sin": "Přišel na vlastní pohřeb pozdě.",
-    "punishment": "Hlídání věčné fronty na úřadě"
+    "punishment": "Hlídání věčné fronty na úřadě",
+    "highlight_index": 0
   },
   {
     "id": "31062",
     "name": "Věnceslava Pupíková",
     "sin": "Vyměnila svatý obrázek v kapličce za portrét své kozy Bertičky.",
-    "punishment": "Zatápět pod kotlem"
+    "punishment": "Zatápět pod kotlem",
+    "highlight_index": 0
   },
   {
     "id": "7745",
     "name": "Radegast Slanina",
     "sin": "Udil v komíně kromě uzeného i kominíka.",
-    "punishment": "Rubat uhlí"
+    "punishment": "Rubat uhlí",
+    "highlight_index": 0
   },
   {
     "id": "250881",
     "name": "Ctibor Kozelek",
     "sin": "Vycvičil kozla, aby trkal výběrčího daní – výhradně do zadnice.",
-    "punishment": "Krmení pekelného psa"
+    "punishment": "Krmení pekelného psa",
+    "highlight_index": 0
   },
   {
     "id": "48390",
     "name": "Bořivoj Dršťka",
     "sin": "Prodával na trhu drštkovou polévku, ve které nebyly dršťky, ale staré boty.",
-    "punishment": "Čistič bot"
+    "punishment": "Čistič bot",
+    "highlight_index": 0
   },
   {
     "id": "3127",
     "name": "Dobroslav Kmínek",
     "sin": "Do chleba dával místo kmínu mravence a tvrdil, že je to „křupavá novinka z Vídně“.",
-    "punishment": "Ochutnávač síry"
+    "punishment": "Ochutnávač síry",
+    "highlight_index": 0
   },
   {
     "id": "619754",
     "name": "Petronela Hubičková",
     "sin": "Políbila na pouti dvanáct ženáčů, aby zjistila, který má nejlepší knír.",
-    "punishment": "Pálit čertovici"
+    "punishment": "Pálit čertovici",
+    "highlight_index": 0
   },
   {
     "id": "82011",
     "name": "Sebestián Žvanda",
     "sin": "Ukecal v hospodě i hostinského, který usnul za pípou.",
-    "punishment": "Mytí záchodů"
+    "punishment": "Mytí záchodů",
+    "highlight_index": 0
   },
   {
     "id": "6283",
     "name": "Johana Klepáčová",
     "sin": "Rozhlásila po vsi, že vodník platí nájem, a pak ho od něj vybírala.",
-    "punishment": "Záloha pekelných dat"
+    "punishment": "Záloha pekelných dat",
+    "highlight_index": 0
   },
   {
     "id": "457196",
     "name": "Eufrozína Máslová",
     "sin": "Na hody namazala schody na faru máslem, „aby to šlo rychleji dolů“.",
-    "punishment": "Leštění čertovských rohů"
+    "punishment": "Leštění čertovských rohů",
+    "highlight_index": 0
   },
   {
     "id": "15839",
     "name": "Vincenc Okurka",
     "sin": "Naložil do sudu okurky, mrkev, sousedova koně i s postrojem.",
-    "punishment": "Obsluha hořáků plynového kotle"
+    "punishment": "Obsluha hořáků plynového kotle",
+    "highlight_index": 0
   },
   {
     "id": "9604",
     "name": "Alois Škubal",
     "sin": "Vytrhal rektorovi všechna husí brka a pak mu je prodal zpátky.",
-    "punishment": "Počítání netopýrů"
+    "punishment": "Počítání netopýrů",
+    "highlight_index": 0
   },
   {
     "id": "370442",
     "name": "Drahomíra Kvasnička",
     "sin": "Kvasila zelí tak dlouho, že sud vybuchl a sousedé nosili zelí v kloboucích tři týdny.",
-    "punishment": "Čištění serverů"
+    "punishment": "Čištění serverů",
+    "highlight_index": 0
   },
   {
     "id": "2716",
     "name": "Vojtěch Pecivál",
     "sin": "Usnul při čekání na Mikuláše a pak tvrdil, že mu andělé dluží nadílku i s úroky.",
-    "punishment": "Přepisování manuálu k pekelnému kotli"
+    "punishment": "Přepisování manuálu k pekelnému kotli",
+    "highlight_index": 0
   }
 ]

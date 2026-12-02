@@ -1,0 +1,64 @@
+[
+  {
+    "node_id": "riddle_1",
+    "name": "1 — Kámen hříšníků: Strážce brány Železných hor",
+    "photo": "20261116_141629.jpg",
+    "lat": 49.9147564,
+    "lon": 15.779532599722224,
+    "note": "Poloha fotografujícího při průzkumu; podle stejného záběru v osnově, ne terénní akceptace."
+  },
+  {
+    "node_id": "riddle_2",
+    "name": "2 — Palouček hříšníků",
+    "photo": "20261116_142138.jpg",
+    "lat": 49.9143757,
+    "lon": 15.778814799722223,
+    "note": "Poloha fotografujícího při průzkumu; podle stejného záběru v osnově, ne terénní akceptace."
+  },
+  {
+    "node_id": "riddle_3",
+    "name": "3 — Obřadní vrch",
+    "photo": "20261116_142427.jpg",
+    "lat": 49.9136181,
+    "lon": 15.7784569,
+    "note": "Poloha fotografujícího při průzkumu; podle stejného záběru v osnově, ne terénní akceptace."
+  },
+  {
+    "node_id": "riddle_4",
+    "name": "4 — Pekelná posilovna",
+    "photo": "20261116_143312.jpg",
+    "lat": 49.91263969972222,
+    "lon": 15.780946099722224,
+    "note": "Poloha fotografujícího při průzkumu; podle stejného záběru v osnově, ne terénní akceptace."
+  },
+  {
+    "node_id": "riddle_5",
+    "name": "5 — Rozcestí hříšníků",
+    "photo": "20261116_144706.jpg",
+    "lat": 49.9136272,
+    "lon": 15.785628599999999,
+    "note": "Poloha fotografujícího při průzkumu; podle stejného záběru v osnově, ne terénní akceptace."
+  },
+  {
+    "node_id": "riddle_6",
+    "name": "7 — Přístřešek: Luciferovy šachy",
+    "photo": "20261116_150120.jpg",
+    "lat": 49.91640399972222,
+    "lon": 15.7817606,
+    "note": "Poloha fotografujícího při průzkumu; podle stejného záběru v osnově, ne terénní akceptace."
+  },
+  {
+    "node_id": "start",
+    "photo": "20261116_140932.jpg",
+    "lat": 49.916313599999995,
+    "lon": 15.780464099722224,
+    "note": "Orientační poloha z fotografie; startovní lavička a přesný přístup ke skále vyžadují kontrolu."
+  },
+  {
+    "node_id": "final",
+    "photo": "20261116_140831.jpg",
+    "lat": 49.9164589,
+    "lon": 15.780944699722223,
+    "note": "Orientační poloha z fotografie; startovní lavička a přesný přístup ke skále vyžadují kontrolu."
+  }
+]

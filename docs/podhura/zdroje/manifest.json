@@ -1,0 +1,463 @@
+{
+  "source_archive": "_MENSA_BARA_.zip",
+  "files": [
+    {
+      "archive_path": "_MENSA_BARA_/bara.PNG",
+      "size": 444934,
+      "sha256": "cf07cfb20d19d722aedfdaa1bce80a3bff97d2db25fc5c55471f438ce6b34c63"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_140822.jpg",
+      "size": 5618069,
+      "sha256": "db65946720526b3219509b910e80e9d5099e35d3eac8a37056f9ff713f4a2b2f",
+      "gps": {
+        "lat": 49.9164589,
+        "lon": 15.780944699722223
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_140831.jpg",
+      "size": 5003554,
+      "sha256": "f6eea140202981da090446c2e734375448b596b2765827af3bf117b866dbfade",
+      "gps": {
+        "lat": 49.9164589,
+        "lon": 15.780944699722223
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_140930.jpg",
+      "size": 3529018,
+      "sha256": "75ee91b7c590910f085e486d93ea45bdf080514618277719c67f173a0336cb3c",
+      "gps": {
+        "lat": 49.916316699999996,
+        "lon": 15.780465499722222
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_140932.jpg",
+      "size": 3461101,
+      "sha256": "614480ab6014ec96405167072e040bcd089ab1dc91bbed8e5be866e567f38c34",
+      "gps": {
+        "lat": 49.916313599999995,
+        "lon": 15.780464099722224
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_140937.jpg",
+      "size": 2537457,
+      "sha256": "8aab47416495d1ebe571683a697b81c0ce52f5a5ca93a1dceeae03fe8e5006c9",
+      "gps": {
+        "lat": 49.916310699722224,
+        "lon": 15.7804479
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_140946.jpg",
+      "size": 1360724,
+      "sha256": "bce4c04048c52361801e1e71161970692565bd8a5e9676b1bd2b67509574e1ab",
+      "gps": {
+        "lat": 49.916278399999996,
+        "lon": 15.780436399722223
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_141021.jpg",
+      "size": 5027750,
+      "sha256": "b5fa38aa08b23a98a1f812f6a646905bc575713dac276b4fdfa371d81a863e93",
+      "gps": {
+        "lat": 49.91635709972222,
+        "lon": 15.780461
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_141100.jpg",
+      "size": 3950744,
+      "sha256": "282f6e771d4a0e86e60902b5f9332cffae6b6c43f9af5a8481227eb0787cee33",
+      "gps": {
+        "lat": 49.916389699999996,
+        "lon": 15.780592499722223
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_141123.jpg",
+      "size": 3645080,
+      "sha256": "9acfb10449ec3a17e721d1a9cd3fde1a81b9ba59e5a64ea0eea60a39cadf6fce",
+      "gps": {
+        "lat": 49.9162514,
+        "lon": 15.780298999722223
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_141247.jpg",
+      "size": 4159386,
+      "sha256": "66f378a7e20c72ffe6761072d7cace85ec98b8b0fe994b86adc3252fb32437f6",
+      "gps": {
+        "lat": 49.91613159972222,
+        "lon": 15.780625
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_141618.jpg",
+      "size": 5818454,
+      "sha256": "4721ea44ab54a85a4e272318c95e529cd4631c6e00eb55728c57a11c71db3a6a",
+      "gps": {
+        "lat": 49.9161444,
+        "lon": 15.7804757
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_141629.jpg",
+      "size": 5497364,
+      "sha256": "6dca53448eef150fd5cf2c4e7ab653533ce34e94050248b2a51cdccf9ca81a27",
+      "gps": {
+        "lat": 49.9147564,
+        "lon": 15.779532599722224
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_141631.jpg",
+      "size": 4887028,
+      "sha256": "12a4a4d5e888a775ea694402b40dd55d7416085e98e567f79ff8e5af754ed942",
+      "gps": {
+        "lat": 49.9147564,
+        "lon": 15.779532599722224
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_141636.jpg",
+      "size": 5264588,
+      "sha256": "12b839667ded51937fd5ea1226e5b8a9ce8c9f60be5ebcb08a528acf0d49053f",
+      "gps": {
+        "lat": 49.9147564,
+        "lon": 15.779532599722224
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_141730.jpg",
+      "size": 6074891,
+      "sha256": "157fea128a9644a52396214bf16c81f0bd4100023d5b3514c7843b96c85c9bea",
+      "gps": {
+        "lat": 49.9161311,
+        "lon": 15.780348299722222
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_142118.jpg",
+      "size": 5368455,
+      "sha256": "85c4c01fd9bba6b7b329460b139e97fce055ef0459fb20a6af603a3769b55340",
+      "gps": {
+        "lat": 49.9143757,
+        "lon": 15.778814799722223
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_142122.jpg",
+      "size": 5652020,
+      "sha256": "4a5fab50a5d5c61ad591357beb7104814b2a7407c469868973ff223e60a0094c",
+      "gps": {
+        "lat": 49.9143757,
+        "lon": 15.778814799722223
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_142138.jpg",
+      "size": 5785041,
+      "sha256": "5556cb73648a93615bf1a79468d92350eec2351a441414dc5458b7090d4d1fda",
+      "gps": {
+        "lat": 49.9143757,
+        "lon": 15.778814799722223
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_142248.jpg",
+      "size": 6934370,
+      "sha256": "8c4249e7abc9bb2b61997f08e2176d057e82964c7ac81068f5072cb959b15d10"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_142300.jpg",
+      "size": 5781594,
+      "sha256": "a82e1a0dd9ddd1bac82eda2efe1ce992bd78470730dc1059c3678625e416e45d",
+      "gps": {
+        "lat": 49.914093099999995,
+        "lon": 15.778784999722223
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_142427.jpg",
+      "size": 5990280,
+      "sha256": "4da0a1f7e6dc20019853b974d89a134b7380b9fa60a876427f61c80abc09a2dc",
+      "gps": {
+        "lat": 49.9136181,
+        "lon": 15.7784569
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_142522.jpg",
+      "size": 6482987,
+      "sha256": "d42476c9f68ec74f1a7784408bb2b02d31121dfac991149ce6e4d2a37ef2a93f",
+      "gps": {
+        "lat": 49.913611599999996,
+        "lon": 15.778236899722224
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_142530.jpg",
+      "size": 6472153,
+      "sha256": "375af8ee4896af04462589133a5efe423620e9f41dd29b20a6ab0707173d9a0e",
+      "gps": {
+        "lat": 49.91361179972222,
+        "lon": 15.7782274
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_142607.jpg",
+      "size": 6656884,
+      "sha256": "74a80a2f5be30599d8594f1a6d906425caa1018e3463ed79026b1da128f27cd5"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_142618.jpg",
+      "size": 3296233,
+      "sha256": "ba058b04f717e21582608a51d9b0595f600a9c7a75202c511ca4a200a1717bcf",
+      "gps": {
+        "lat": 49.91358199972222,
+        "lon": 15.777864599722223
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_142740.jpg",
+      "size": 5846721,
+      "sha256": "f1b2ceaaba6d465c0eaef884680b61a28a14d569a6d6f6143ea1be094aa47b9c",
+      "gps": {
+        "lat": 49.91363309972222,
+        "lon": 15.7779599
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_143001.jpg",
+      "size": 5415972,
+      "sha256": "50ae9557c15b66807eed1e87c24907bcd2600ffcfe372f7803d31aaf25777a1e",
+      "gps": {
+        "lat": 49.91305059972222,
+        "lon": 15.779022499722224
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_143003.jpg",
+      "size": 5471447,
+      "sha256": "f669bd21edf43012f8ce27fef3e415662e65e47769508d65f301ded10347aeed",
+      "gps": {
+        "lat": 49.91304999972222,
+        "lon": 15.7790633
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_143006.jpg",
+      "size": 5403979,
+      "sha256": "1a6cf0dac961e8b98ce1e2a5a1c283182710070458a372e0be612a1f7e4793ea",
+      "gps": {
+        "lat": 49.91304999972222,
+        "lon": 15.7790633
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_143253.jpg",
+      "size": 6152225,
+      "sha256": "acd9e4a4301a8b8ac77fe11ea4dea96d55cc87bdc5a925a46213e90d38846406"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_143312.jpg",
+      "size": 6090628,
+      "sha256": "8b5d72e8a1b329be8edd094bbc09540a7baf97294036ec593ea46ca58ea43717",
+      "gps": {
+        "lat": 49.91263969972222,
+        "lon": 15.780946099722224
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_143413.jpg",
+      "size": 4671239,
+      "sha256": "146e080a89b997fc79a1a86bc40e0955bd7f07d45e73e75df876ddc8e0b3fb72",
+      "gps": {
+        "lat": 49.912704499722224,
+        "lon": 15.780951099722223
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_143659.jpg",
+      "size": 5990481,
+      "sha256": "e0d24f775aa8c9a38a579aa7dff2458d1e4ef55e0d05c2d3f044f8699b8761c3"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_143711.jpg",
+      "size": 5157588,
+      "sha256": "350fe9b9daf66a278b279748424adbad5fb425cc9155d4389c460e4914df85e9",
+      "gps": {
+        "lat": 49.9125444,
+        "lon": 15.782189499722223
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_143714.jpg",
+      "size": 4781818,
+      "sha256": "0e864856a05fa67b34ab4f7b7f640cdf01d154d65f46e7a30787dc226509d875",
+      "gps": {
+        "lat": 49.9125444,
+        "lon": 15.782189499722223
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_144302.jpg",
+      "size": 6048074,
+      "sha256": "bf3ea2470c042c4e0fc8fe12c23b72f30b419a4f118d9d1fce723a7c64d3dea5",
+      "gps": {
+        "lat": 49.9132666,
+        "lon": 15.7838346
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_144317.jpg",
+      "size": 5411912,
+      "sha256": "bc11ff3e6a774383dbb0524824df94917a8535a89763f6020aae35a7503db2dd",
+      "gps": {
+        "lat": 49.91309619972222,
+        "lon": 15.7841742
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_144336.jpg",
+      "size": 3509214,
+      "sha256": "96149c40612ae3ee93ea6e901f62c411b4657a74f1bc93fed1c2f7e21fe5a02b",
+      "gps": {
+        "lat": 49.913121599722224,
+        "lon": 15.7841725
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_144704.jpg",
+      "size": 6524706,
+      "sha256": "3c592d0459fa41ff45df0686e5b16689d036470528c8375503ad2c0f10412e49"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_144706.jpg",
+      "size": 6181805,
+      "sha256": "aaa026692f416167fed25239ed1ba6522369a37505eb2b3d608779667a7693ee",
+      "gps": {
+        "lat": 49.9136272,
+        "lon": 15.785628599999999
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_144708.jpg",
+      "size": 6464035,
+      "sha256": "b8c091215dbfefc75d31a721b298597ea2db33e5396c9c065c14baa0751ddec1",
+      "gps": {
+        "lat": 49.9135896,
+        "lon": 15.785620099722221
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_144802.jpg",
+      "size": 5594124,
+      "sha256": "93dd13ca945ae0933b589d008ebc39ef1da491ca42df0f22a5189c4ad51d4447",
+      "gps": {
+        "lat": 49.913471699999995,
+        "lon": 15.785560199999999
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_145104.jpg",
+      "size": 6277790,
+      "sha256": "cca16d41eab8b4f111f08076d21b7580e9e6103b27d24f5908de359fcaf17180"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_145301.jpg",
+      "size": 5983525,
+      "sha256": "012259e8bc1afdc6cb42c672611e431699890c510ed066ef000e4a82d8821766",
+      "gps": {
+        "lat": 49.91416209972222,
+        "lon": 15.784445599722222
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_145332.jpg",
+      "size": 4113535,
+      "sha256": "f415a8aa8d5650f08fa1fd1892532221fcebe4f3cd3c5b8c6b61179ce10909ec",
+      "gps": {
+        "lat": 49.91544749972222,
+        "lon": 15.783834399722222
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_150120.jpg",
+      "size": 6116090,
+      "sha256": "505ac4a8b40a30fa3fdb1ffabb1be368edf623a8d6871bffa3ad59aefd00ea33",
+      "gps": {
+        "lat": 49.91640399972222,
+        "lon": 15.7817606
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_152353.jpg",
+      "size": 3123719,
+      "sha256": "9b5424fdb790817bd993215003a7d01af05a0ee96140ab981eb5437d2cb3dcc9"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_152359.jpg",
+      "size": 3629955,
+      "sha256": "5d745c8dea43a37a70d03bb41583ad171b230a8e4e1639145cecc21df88629bc",
+      "gps": {
+        "lat": 49.91887059972222,
+        "lon": 15.7815741
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/20261116_152406.jpg",
+      "size": 3747666,
+      "sha256": "23620dfec9fe70ac802626ff0c9a90af5c1b1ba8e63945d69bba4496c71e6949",
+      "gps": {
+        "lat": 49.91887059972222,
+        "lon": 15.7815741
+      }
+    },
+    {
+      "archive_path": "_MENSA_BARA_/foto/Sifra_kabely.pdf",
+      "size": 4721844,
+      "sha256": "9391420520e85833cc44acf89a5074954677863285e851ff7706b02d378adcf9"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/sifry/brana_do_pekla.png",
+      "size": 168765,
+      "sha256": "962ef50e40f2b9d273ee0bf0a8644d7ec1dcc0ae5acb58f584d80b6081a005b3"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/sifry/hex_bin_dec.png",
+      "size": 66576,
+      "sha256": "905f9488861be8ad60923ba6bbb764f72397d0eba97552aefc1b279271e1f406"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/sifry/pekelný kruh.png",
+      "size": 168467,
+      "sha256": "4b3a082aa09b6b5ea8db74a43431e972cc1dd4b25ab151cce852c59848efeeb5"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/kniha_hrisniku.csv",
+      "size": 6099,
+      "sha256": "91984343c9981e96b0081a2038301100888c85c2423b9bda6a893b64184595b9"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/OSNOVA HRY.docx",
+      "size": 38798797,
+      "sha256": "47670ff3fbfe9763faf118414b5a32d2bebc31afb5a2fbb2260633a14d9faa1a"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/Sifra_kabely.pdf",
+      "size": 4721844,
+      "sha256": "9391420520e85833cc44acf89a5074954677863285e851ff7706b02d378adcf9"
+    },
+    {
+      "archive_path": "_MENSA_BARA_/Šifry Barbojka.xlsx",
+      "size": 827224,
+      "sha256": "bd4c694bfdaff44b5f94751b3e736b52159f5740d43f47913a939e343c7792ea"
+    }
+  ]
+}

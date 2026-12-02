@@ -50,7 +50,8 @@ it('replays delayed offline events using original time and guards their sequence
 
 it('starts the real Podhura preview and keeps unfinished answers pending on server and phone', async () => {
   const game = await (await env.ASSETS.fetch('https://example.test/scenarios/podhura.json')).json<ScenarioDocument>();
-  expect(game.publication_status).toBe('preview');
+  game.publication_status='preview';
+  game.puzzles.riddle_1.content_pending=true;
   let at = Date.parse('2026-12-02T10:00:00Z');
   let server = startScenario(game, 0, new Date(at).toISOString()).state;
   let phone = newCheckpointState(game, at);
@@ -74,4 +75,32 @@ it('starts the real Podhura preview and keeps unfinished answers pending on serv
   command('puzzle.submit', {puzzle_id:'riddle_5', answer:'3105'});
   expect(server.checkpoint_states.riddle_5.status).toBe('solved');
   expect(server.flags.game_completed).not.toBe(true);
+});
+
+it('completes real Podhura on server and phone using the six results and the final book', async () => {
+  const game = await (await env.ASSETS.fetch('https://example.test/scenarios/podhura.json')).json<ScenarioDocument>();
+  let at=Date.parse('2026-12-02T10:00:00Z');
+  let server=startScenario(game,0,new Date(at).toISOString()).state;
+  let phone=newCheckpointState(game,at);
+  const command=(type:string,payload:Record<string,unknown>)=>{
+    at+=5000;
+    server=applyScenarioCommand(game,server,type,payload,new Date(at).toISOString()).state;
+    phone=checkpointCommand(game,phone,type,payload,at).state;
+    expect(server.checkpoint_states).toEqual(phone.checkpoint_states);
+    expect(server.flags).toEqual(phone.flags);
+  };
+  for(const point of [...game.world.checkpoints].reverse()){
+    command('geo.position',{lat:point.lat,lon:point.lon,accuracy:5});
+    command('geo.position',{lat:point.lat,lon:point.lon,accuracy:5});
+    command('puzzle.submit',{puzzle_id:point.node_id,answer:game.puzzles[point.node_id].answers[0]});
+    expect(server.checkpoint_states[point.node_id].status).toBe('solved');
+  }
+  const book=server.puzzles.find((p:any)=>p.id==='final').reference_book;
+  expect(book).toHaveLength(50);
+  const password=game.checkpoints.final.requires.map((id:string)=>{
+    const row=book.find((r:any)=>r.id===game.puzzles[id].fragment);
+    return row.name[row.highlight_index];
+  }).join('');
+  command('puzzle.submit',{puzzle_id:'final',answer:password});
+  expect(server.flags.game_completed).toBe(true);
 });

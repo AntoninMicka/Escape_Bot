@@ -2,7 +2,7 @@
 
 Všech 20 obrázků je převzato beze změny z `OSNOVA HRY.odt`. Přiřazení vychází z jejich umístění v dokumentu.
 
-Fotografie a pracovní podklady jsou určené pořadatelům. Do aplikace jsou připojeny pouze obrázky zadání stanovišť 1, 2 a 7.
+Fotografie a pracovní podklady jsou určené pořadatelům. Aktuální herní podklady byly doplněny a částečně nahrazeny soubory z úplného ZIP; viz [přehled scénáře](../README.md).
 
 ## Trasa — image1.png
 

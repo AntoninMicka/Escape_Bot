@@ -4679,6 +4679,7 @@
                     return `<article class="puzzle-card"><h3>${escapeHtml(puzzle.title)}</h3><div class="terminal-handoff"><strong>${escapeHtml(puzzle.terminal.label || 'HERNÍ TERMINÁL')}</strong>${escapeHtml(state)}</div></article>`;
                 }
                 const artifact = puzzle.image ? `<img class="puzzle-artifact" src="${escapeHtml(puzzle.image)}" alt="Nalezený obrazový artefakt">` : '';
+                const referenceBook = renderPuzzleReferenceBook(puzzle.reference_book);
                 const copyCiphertext = puzzle.ciphertext
                     ? `<div class="puzzle-actions"><button class="icon-action" type="button" onclick="copyPuzzleCiphertext('${escapeHtml(puzzle.id)}')" title="Kopírovat čistý text šifry" aria-label="Kopírovat čistý text šifry">📋</button><span>ČISTÝ TEXT ŠIFRY</span></div>`
                     : '';
@@ -4693,6 +4694,7 @@
                 return `<article class="puzzle-card">
                     <h3>${escapeHtml(puzzle.title)}</h3>
                     <p>${escapeHtml(puzzle.instructions)}</p>
+                    ${referenceBook}
                     ${puzzle.fragment ? `<p><strong>DÍL ŘEŠENÍ:</strong> ${escapeHtml(puzzle.fragment)}</p>` : ''}
                     ${artifact}
                     ${copyCiphertext}
@@ -4705,6 +4707,19 @@
                 </article>`;
             }).join('');
             updateTeamSokobanIntercomControls();
+        }
+
+        function renderPuzzleReferenceBook(entries) {
+            if (!Array.isArray(entries) || !entries.length) return '';
+            const records = entries.map(entry => {
+                const name = String(entry.name || '');
+                const index = Number(entry.highlight_index);
+                const highlighted = Number.isInteger(index) && index >= 0 && index < name.length
+                    ? `${escapeHtml(name.slice(0, index))}<mark>${escapeHtml(name[index])}</mark>${escapeHtml(name.slice(index + 1))}`
+                    : escapeHtml(name);
+                return `<details><summary><strong>${escapeHtml(entry.id)}</strong> · ${highlighted}</summary><p>${escapeHtml(entry.sin || '')}</p><p><strong>Přidělený trest:</strong> ${escapeHtml(entry.punishment || '')}</p></details>`;
+            }).join('');
+            return `<section class="puzzle-reference-book" aria-label="Kniha hříšníků"><h4>Kniha hříšníků</h4>${records}</section>`;
         }
 
         function renderFinale(puzzle, solved) {

@@ -171,8 +171,8 @@ Hra může nastavit `execution.offline_engine` na `disabled` (výchozí), `optio
 nebo `required`. Pravidla a obsah zůstávají ve scénáři. První podporovaná sada
 `checkpoints-v1` dovoluje nezávislá GEO stanoviště a společné finále. Šablona
 `geo_riddles` a realizace `podhura` obsahují šest úloh s volným pořadím.
-Podhůra — DevilAI je rozpracovaný scénář s dodaným příběhem; nehotové šifry,
-finální heslo a skutečné polohy čekají na doplnění (viz [podklady Podhůry](podhura/README.md)). Nastavení `checkpoint_order: any` mění validaci lineární
+Podhůra — DevilAI obsahuje šest šifer, GPS checkpointy podle fotografií a finále
+s knihou hříšníků (viz [podklady Podhůry](podhura/README.md)). Nastavení `checkpoint_order: any` mění validaci lineární
 trasy na validaci grafu závislostí. Podrobnosti jsou v [lokálním enginu](local-engine.md).
 
 ## Komponenty a adresáti interkomu jsou data hry
@@ -233,3 +233,7 @@ Pouze úlohy výslovně označené `content_pending: true` mohou mít chybějíc
 řešení či fragment; odpovědi na ně engine odmítá bez započítání pokusu.
 Zadání, vazby uzlů, GPS souřadnice i mapové pokrytí se stále ověřují.
 `draft` zůstává skrytý a nespustitelný, `published` vyžaduje kompletní obsah.
+
+U odemčených úloh lze předat `reference_book`: seznam záznamů s `id`, `name`,
+`sin`, `punishment` a od nuly počítaným `highlight_index` označujícím zvýrazněné písmeno
+ve jméně. Záznamy se zobrazují jako rozbalovací kniha, také v offline enginu.

@@ -65,7 +65,7 @@ export function checkpointView(scenario, state) {
         })),
         puzzles: Object.entries(scenario.puzzles).map(([id, puzzle]) => {
             const status = state.checkpoint_states[puzzle.checkpoint_id]?.status || 'locked';
-            return { id, title: puzzle.title, type: puzzle.type, adapter: scenario.puzzle_components?.[puzzle.type]?.adapter || puzzle.type, status, ...(status !== 'locked' ? { instructions: puzzle.instructions, image: puzzle.image || null } : {}), ...(status === 'solved' ? { fragment: puzzle.fragment || '' } : {}) };
+            return { id, title: puzzle.title, type: puzzle.type, adapter: scenario.puzzle_components?.[puzzle.type]?.adapter || puzzle.type, status, ...(status !== 'locked' ? { instructions: puzzle.instructions, image: puzzle.image || null, reference_book: clone(puzzle.reference_book || []) } : {}), ...(status === 'solved' ? { fragment: puzzle.fragment || '' } : {}) };
         }),
     };
 }

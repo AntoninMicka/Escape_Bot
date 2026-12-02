@@ -1,6 +1,6 @@
 [
   {
-    "session_id": "7cc79e910b434271829f4bf9457f2412",
+    "session_id": "30f3a149644e484a921e356cb411a308",
     "mode": "solo",
     "creator_id": "46c4b312-8a98-4aea-abca-527300ba58e5",
     "team_name": "Pokus4",
@@ -10,7 +10,7 @@
       "46c4b312-8a98-4aea-abca-527300ba58e5": {
         "id": "46c4b312-8a98-4aea-abca-527300ba58e5",
         "name": "PC",
-        "joined_at": "2026-12-02T17:55:23.330240+00:00"
+        "joined_at": "2026-12-02T18:22:45.247815+00:00"
       }
     },
     "max_players": 1,

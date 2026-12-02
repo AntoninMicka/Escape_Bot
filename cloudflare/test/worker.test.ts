@@ -1376,7 +1376,7 @@ describe("Cloudflare spike router", () => {
     await closeSocket(socket, "done");
   });
 
-  it("starts Podhura preview through the ordinary GEO lobby and downloads offline data", async () => {
+  it("starts Podhura through the ordinary GEO lobby and downloads offline data", async () => {
     const bootstrap = await openSocket("https://example.test/ws?client_id=podhura-preview-phone");
     const routePromise = nextMessageOf(bootstrap, ["lobby.route", "lobby.error"]);
     send(bootstrap, "lobby.solo", {
@@ -1395,7 +1395,7 @@ describe("Cloudflare spike router", () => {
       const response = await SELF.fetch("https://example.test/scenarios/podhura.json");
       expect(response.status).toBe(200);
       const scenario = await response.json<{publication_status:string; components:{map:{package:{url:string}}}}>();
-      expect(scenario.publication_status).toBe("preview");
+      expect(scenario.publication_status).toBe("published");
       expect((await SELF.fetch(`https://example.test/${scenario.components.map.package.url}`)).status).toBe(200);
     } finally {
       await Promise.all([closeSocket(bootstrap, "routed"), closeSocket(session, "done")]);
