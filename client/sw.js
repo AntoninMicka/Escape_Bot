@@ -1,4 +1,4 @@
-const CACHE_NAME = 'escape-bot-v135';
+const CACHE_NAME = 'escape-bot-v136';
 const ASSETS_TO_CACHE = [
     "./",
     "./index.html",
@@ -44,6 +44,21 @@ self.addEventListener('message', (event) => {
 
 self.addEventListener('fetch', (event) => {
     const requestUrl = new URL(event.request.url);
+    // Explicit online refreshes must bypass every cached copy, including old game packages.
+    if(event.request.cache==='no-store'){
+        event.respondWith(fetch(event.request));
+        return;
+    }
+    // Scenario JSON is mutable game content. Fall back only when the network is unavailable.
+    if(event.request.method==='GET'&&(requestUrl.pathname.startsWith('/scenarios/')||requestUrl.pathname==='/runtime-catalog.json')){
+        event.respondWith(fetch(event.request).catch(async()=>{
+            const saved=await caches.match(event.request);
+            if(saved)return saved;
+            throw Error('Herní data nejsou dostupná offline.');
+        }));
+        return;
+    }
+
     // Dynamický backendový stav a mapová geometrie nesmí uvíznout ve statické
     // cache aplikace. Pro API vždy preferujeme přímo síťovou odpověď.
     if (requestUrl.pathname.startsWith('/api/')) {

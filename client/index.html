@@ -3293,7 +3293,9 @@
             localPreparing=payload.session_id;
             try {
                 const runtime=await localModule;
+                const previousScenario=runtime.record?.scenario;
                 await runtime.prepare(payload);
+                if(runtime.record.scenario!==previousScenario){localMap?.dispose();localMap=null;localMapSession='';}
                 if (latestServerState) runtime.receive({type:'game.state',payload:latestServerState});
                 runtime.publish();
                 document.getElementById('local-game-loading').hidden=true;
@@ -3552,7 +3554,7 @@
             renderDeviceRole();
             updateTeamSokobanIntercomControls();
             if (payload.started) {
-                if (!spectatorView && wantsLocalEngine(gameDefinition) && (!localGame?.ready || localGame.record.session.session_id!==payload.session_id)) void startLocalSession(payload);
+                if (!spectatorView && wantsLocalEngine(gameDefinition) && (!localGame?.ready || localGame.record.session.session_id!==payload.session_id || (serverSessionReady && localGame.validatedSession!==payload.session_id))) void startLocalSession(payload);
                 stopReversePlayerScanner();
                 document.getElementById('lobby-overlay').classList.add('hidden');
                 if (!spectatorView) replayPendingGameOperations();

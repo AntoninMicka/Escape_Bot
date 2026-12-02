@@ -35,3 +35,86 @@ test('server progress refreshes GPS simulation availability in an already prepar
  game.receive({type:'scenario.progress',payload:{scenario_id:'another-game',testing:{allow_position_simulation:false}}});
  assert.equal(game.record.scenario.testing.allow_position_simulation,true);
 });
+
+function mockPreparationBrowser(t,fresh){
+ const stores=new Map(),requests=[];
+ const cacheFor=name=>{
+  if(!stores.has(name))stores.set(name,new Map());
+  const data=stores.get(name),key=url=>String(url.url||url);
+  return {match:async url=>data.get(key(url))?.clone(),put:async(url,response)=>{data.set(key(url),response.clone());},addAll:async()=>{}};
+ };
+ const replacements={
+  location:{origin:'https://game.test'},document:{scripts:[]},
+  caches:{open:async name=>cacheFor(name)},
+  fetch:async(url,options)=>{
+   requests.push({url:String(url),options});
+   if(String(url).includes('/scenarios/'))return new Response(JSON.stringify(fresh));
+   const path=new URL(String(url),'https://game.test').pathname.slice(1);
+   return new Response(await readFile(new URL(`../${path}`,import.meta.url)));
+  },
+ };
+ for(const [name,value] of Object.entries(replacements)){
+  const descriptor=Object.getOwnPropertyDescriptor(globalThis,name);
+  Object.defineProperty(globalThis,name,{value,writable:true,configurable:true});
+  t.after(()=>{if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];});
+ }
+ return {requests,cacheFor};
+}
+
+test('online prepare refreshes placeholder content in an already ready session without losing pending results',async t=>{
+ const {game,storage}=runtime();game.record.scenario=structuredClone(scenario);
+ game.record.scenario.puzzles.riddle_1.instructions='[K DOPLNĚNÍ: zadání]';
+ game.record.state.checkpoint_states.riddle_5={status:'found'};
+ game.handle('puzzle.submit',{puzzle_id:'riddle_5',answer:'5'});
+ const fresh=structuredClone(scenario);fresh.puzzles.riddle_1.instructions='Aktuální kompletní zadání.';
+ const before=structuredClone(game.record);
+ const {requests}=mockPreparationBrowser(t,fresh);
+ await game.prepare(game.record.session);
+ assert.equal(game.record.scenario.puzzles.riddle_1.instructions,'Aktuální kompletní zadání.');
+ assert.deepEqual(game.record.state,before.state);
+ assert.deepEqual(game.record.pending,before.pending);
+ assert.equal(game.record.nextSequence,before.nextSequence);
+ assert.equal(game.validatedSession,'local-test');
+ assert.equal(JSON.parse(storage.getItem(game.key('local-test'))).scenario.puzzles.riddle_1.instructions,'Aktuální kompletní zadání.');
+ assert.equal(requests[0].options.cache,'no-store');
+});
+
+test('a restored offline session refreshes current content when the server reconnects',async t=>{
+ const {game,storage}=runtime();game.record.scenario=structuredClone(scenario);
+ game.record.scenario.puzzles.riddle_2.instructions='Starý placeholder';game.persist();
+ const fresh=structuredClone(scenario);fresh.puzzles.riddle_2.instructions='Obnovená Brána do pekla.';
+ const {cacheFor}=mockPreparationBrowser(t,fresh);
+ const cache=cacheFor(`escape-game-data-${scenario.id}-${scenario.version}`);
+ await cache.put(new URL(scenario.components.map.package.url,'https://game.test/'),new Response(await readFile(new URL(`../${scenario.components.map.package.url}`,import.meta.url))));
+ game.record=null;
+ assert.equal(await game.resume('local-test'),true);
+ assert.equal(game.validatedSession,null);
+ await game.prepare({session_id:'local-test',scenario_id:scenario.id});
+ assert.equal(game.record.scenario.puzzles.riddle_2.instructions,'Obnovená Brána do pekla.');
+ assert.equal(JSON.parse(storage.getItem(game.key('local-test'))).scenario.puzzles.riddle_2.instructions,'Obnovená Brána do pekla.');
+});
+
+test('version upgrade preserves unlocks and unchanged solutions, but changed solutions must be solved again',async t=>{
+ const {game,storage}=runtime();game.record.scenario=structuredClone(scenario);
+ game.record.scenario.version='0.5.3';game.record.state.scenario_version='0.5.3';
+ game.record.state.checkpoint_states={riddle_1:{status:'solved'},riddle_5:{status:'solved'}};
+ game.record.nextSequence=7;game.persist();
+ const fresh=structuredClone(scenario);fresh.puzzles.riddle_1.answers=['7318'];fresh.puzzles.riddle_1.fragment='7318';
+ mockPreparationBrowser(t,fresh);
+ await game.prepare(game.record.session);
+ assert.equal(game.record.state.checkpoint_states.riddle_1.status,'found');
+ assert.equal(game.record.state.checkpoint_states.riddle_5.status,'solved');
+ assert.deepEqual(game.record.state.inventory,['riddle_5']);
+ assert.equal(game.record.state.scenario_version,scenario.version);
+ assert.equal(game.record.nextSequence,7);
+ assert.equal(JSON.parse(storage.getItem(game.key('local-test')+':backup:0.5.3')).scenario.version,'0.5.3');
+});
+
+test('content refresh never rewrites or removes queued events of another game version',async t=>{
+ const {game}=runtime();game.record.scenario=structuredClone(scenario);game.record.scenario.version='0.5.3';
+ game.handle('geo.position',{lat:50,lon:15,accuracy:5});
+ const before=structuredClone(game.record);
+ mockPreparationBrowser(t,scenario);
+ await assert.rejects(game.prepare(game.record.session),/neodeslané výsledky jiné verze/);
+ assert.deepEqual(game.record,before);
+});

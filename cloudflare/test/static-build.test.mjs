@@ -218,3 +218,24 @@ test("browser inline scripts parse completely and PWA installer is included once
     assert.equal((html.match(/<script\b[^>]*src=["'][^"']*pwa-install[^"']*["'][^>]*>/g) || []).length, 1);
   }
 });
+
+test('service worker fetches scenario updates from network and only falls back when offline',async()=>{
+ const source=await readFile(resolve(cloudflareDir,'../client/sw.js'),'utf8');
+ const handlers={};let networkCalls=0,cacheCalls=0,offline=false,status=200;
+ const scope={
+  self:{addEventListener:(type,handler)=>{handlers[type]=handler;}},URL,
+  fetch:async()=>{networkCalls++;if(offline)throw Error('offline');return new Response('current',{status});},
+  caches:{match:async()=>{cacheCalls++;return new Response('placeholder');}},
+ };
+ new Script(source).runInNewContext(scope);
+ const request=async(cache='default')=>{
+  let response;
+  handlers.fetch({request:{url:'https://game.test/scenarios/podhura.json',method:'GET',cache,mode:'cors'},respondWith:promise=>{response=promise;}});
+  return await response;
+ };
+ assert.equal(await(await request()).text(),'current');assert.equal(cacheCalls,0);
+ status=404;assert.equal((await request()).status,404);assert.equal(cacheCalls,0);
+ offline=true;assert.equal(await(await request()).text(),'placeholder');assert.equal(cacheCalls,1);
+ await assert.rejects(request('no-store'),/offline/);assert.equal(cacheCalls,1);
+ assert.equal(networkCalls,4);
+});

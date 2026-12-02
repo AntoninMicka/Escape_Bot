@@ -103,3 +103,17 @@ povinné pokrytí a mapový balík. Izolovaný browser test prochází běžný 
 stažení mapy, odpojení sítě, dokončení šesti úloh i finále, reload bez sítě a
 následnou synchronizaci na server. Skutečný Android/iPhone a GPS na místě zůstávají
 samostatnou provozní kontrolou.
+
+## Obnovení aktuálního obsahu
+
+Při návratu online se i už připravená relace znovu ověří proti serveru.
+Scénáře a katalog se načítají ze sítě; explicitní `no-store` požadavky service
+worker nikdy nenahrazuje starou cache. Ve stejné verzi se obnoví zadání a obrázky,
+zatímco postup a neodeslané události zůstanou zachované.
+
+Přechod na jinou verzi nejprve uloží zálohu původního lokálního záznamu.
+Odemčená existující stanoviště zůstanou odemčená; vyřešení se převezme jen tehdy,
+pokud se nezměnilo řešení ani získávaný fragment. Závislá stanoviště se přepočítají.
+Události čekající na odeslání z jiné verze se nepřepisují ani nemažou a přechod
+blokují, dokud není jejich stav vyřešený. Při úplném výpadku sítě nadále funguje
+obnova již připravené uložené relace.
