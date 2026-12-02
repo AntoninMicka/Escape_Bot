@@ -1,6 +1,6 @@
 # Podhůra — DevilAI
 
-Verze 0.5.2 přenáší dodaný příběh a šest nezávislých stanovišť do aplikace.
+Verze 0.5.3 přenáší dodaný příběh a šest nezávislých stanovišť do aplikace.
 Krmelec (č. 6) je vyřazen. Interní `riddle_6` představuje Přístřešek (č. 7),
 aby zůstala zachována šablona šesti úloh. Finále je Čertova skála (č. 8).
 
@@ -15,12 +15,12 @@ Odkaz se při zpracování nepodařilo načíst; skutečné polohy nebyly ověř
 
 | Stanoviště | Výsledek z podkladu | Zbývá doplnit |
 | --- | --- | --- |
-| 1 Kámen hříšníků | 7318 | Grafika zašifrovaného zadání pekelné brány; tabulka je v aplikaci |
-| 2 Palouček hříšníků | 45938 | Zadání šifry u stromu; LED duše na pařezech |
+| 1 Kámen hříšníků | 7318 | Původní obrázek obnoven; zbývá pekelný vzhled a ověření varianty kříže |
+| 2 Palouček hříšníků | 45938 | Zadání Brána do pekla obnoveno; v terénu připravit LED duše |
 | 3 Obřadní vrch | neuveden | Zadání a výsledek; řetězy mezi čtyřmi stromy |
 | 4 Pekelná posilovna | neuveden | Excel HODINY, výsledek a přesná skrýš/nápověda |
 | 5 Rozcestí hříšníků | 3105 | Ověřit značení 3A5 v terénu |
-| 7 Přístřešek | B5 | Excel ŠACHY: pravidla, šachovnice, tahy a cíl |
+| 7 Přístřešek | B5 | Šachovnice a cíl obnoveny; zbývají pravidla/tahy z Excelu |
 | 8 Čertova skála | neuveden | Kniha hříšníků, zvýraznění písmen a finální heslo |
 
 Rozcestí obsahuje textové počítadlo žhnoucích/vyhaslých uhlíků s vahami 8, 4, 2, 1;
@@ -28,7 +28,8 @@ zadání nepoužívá zkratky HEX, BIN ani DEC. Ostatní nehotová zadání jsou
 `content_pending`; známé výsledky jsou uložené v datech pro budoucí dokončení.
 
 Tabulka polského kříže je dostupná od začátku zdarma v **ŠIFROVACÍ POMŮCKY → Polský kříž**, také offline.
-Stanoviště 1 stále čeká na vlastní zašifrované zadání; referenční tabulku není potřeba doplňovat.
+Stanoviště 1 má obnovený původní obrázek. Používá znaky s jednou až třemi tečkami;
+zbývá ověřit variantu kříže proti pomůckám a upravit pekelný vzhled. Do té doby zůstává k doplnění.
 
 ## Kniha hříšníků
 
@@ -44,3 +45,11 @@ pravidlo pro pomoc týmům s chybným dílčím výsledkem zbývá upřesnit po�
 Před publikováním doplňte také polohu startu a cíle, skutečný OSM balík s pokrytím,
 kontrolní součet a vypněte simulaci. Současné finále se odemkne automaticky po
 šesti úlohách; fyzický příchod ke skále zatím aplikace nekontroluje.
+
+## Obnovené obrázky
+
+[Galerie všech 20 obrázků z ODT](obrazky/README.md) obsahuje mapu, fotografie míst
+a zadání. Originální soubory zůstaly beze změny a mají kontrolní součty v manifestu.
+Do hry a offline balíku jsou připojené obrázky šifer 1, 2 a 7.
+Šifra 2 je dokončená: lakota 4, hněv 5, zrada 9, obžerství 3, podvod 8 → 45938.
+Zadání HODINY ani pravidla ŠACHY v ODT nejsou, dokument odkazuje na Excel.

@@ -1,0 +1,165 @@
+{
+  "source": "OSNOVA HRY.odt",
+  "images": [
+    {
+      "file": "image1.png",
+      "document_path": "media/image1.png",
+      "section": "Trasa",
+      "width": 1143,
+      "height": 912,
+      "sha256": "718854718cbb365b60b9752916c1c1cad6a5f5621123823a7e0276667bfd5be7"
+    },
+    {
+      "file": "image2.png",
+      "document_path": "media/image2.png",
+      "section": "č.1 -Strážce brány Železných horKámen hříšníků",
+      "width": 483,
+      "height": 483,
+      "sha256": "d4ed2726978ffbe079ab47bf7c623739dbbaf3dcbb53663961e38ecf08673e04"
+    },
+    {
+      "file": "image3.jpeg",
+      "document_path": "media/image3.jpeg",
+      "section": "č.1 -Strážce brány Železných horKámen hříšníků",
+      "width": 189,
+      "height": 252,
+      "sha256": "0d3d63332e6c04c2088ed1f757a67df8aed48413eaa41b061a87d8a8a2831bb6"
+    },
+    {
+      "file": "image4.jpeg",
+      "document_path": "media/image4.jpeg",
+      "section": "č.1 -Strážce brány Železných horKámen hříšníků",
+      "width": 189,
+      "height": 252,
+      "sha256": "796d7f6931224325b8419fddaad95b400a555be45c2239f7d01c07865ce9687f"
+    },
+    {
+      "file": "image5.jpeg",
+      "document_path": "media/image5.jpeg",
+      "section": "č.1 -Strážce brány Železných horKámen hříšníků",
+      "width": 189,
+      "height": 252,
+      "sha256": "d297bc016feaf55f48eabed35518ecbc68af2c7ab1e959a0c8ea1d22a496b209"
+    },
+    {
+      "file": "image6.png",
+      "document_path": "media/image6.png",
+      "section": "č.2 -Palouček hříšníků",
+      "width": 541,
+      "height": 764,
+      "sha256": "7cfc423d6b8175bdc2c9e47300788bffec91e03613ca51a9973e0276d88d762e"
+    },
+    {
+      "file": "image7.jpeg",
+      "document_path": "media/image7.jpeg",
+      "section": "č.2 -Palouček hříšníků",
+      "width": 228,
+      "height": 304,
+      "sha256": "4128f2eed59122737dfb50ba53c583e1e81c92199ba89c813dab5efb7e393174"
+    },
+    {
+      "file": "image8.jpeg",
+      "document_path": "media/image8.jpeg",
+      "section": "č.3 -Obřadní vrch",
+      "width": 338,
+      "height": 253,
+      "sha256": "72807593bdfbc1940ca4da0ccd90df3e5aa0471789bed073a09fc7df8fb10ac1"
+    },
+    {
+      "file": "image9.jpeg",
+      "document_path": "media/image9.jpeg",
+      "section": "č.3 -Obřadní vrch",
+      "width": 191,
+      "height": 255,
+      "sha256": "e1e8abdc545ed750094022b11297be6d0321a51e2d926b201884b7192ac21bbe"
+    },
+    {
+      "file": "image10.jpeg",
+      "document_path": "media/image10.jpeg",
+      "section": "č.3 -Obřadní vrch",
+      "width": 252,
+      "height": 189,
+      "sha256": "9b991fe0480774fa9a59b2f8afa7a2e827cf0ac64f1f7d35c8786d8ce9a36c86"
+    },
+    {
+      "file": "image11.jpeg",
+      "document_path": "media/image11.jpeg",
+      "section": "č.4 -Pekelná posilovna",
+      "width": 142,
+      "height": 189,
+      "sha256": "79851852d5d59e9db193d1fb70496d81d692bc7364d067ffee3e4ed806653ed1"
+    },
+    {
+      "file": "image12.jpeg",
+      "document_path": "media/image12.jpeg",
+      "section": "č.4 -Pekelná posilovna",
+      "width": 142,
+      "height": 189,
+      "sha256": "69227e9d0fa35220a05d414bb243ebe2e5b3155a8230f9294c933ca0109aec5e"
+    },
+    {
+      "file": "image13.jpeg",
+      "document_path": "media/image13.jpeg",
+      "section": "č.4 -Pekelná posilovna",
+      "width": 252,
+      "height": 189,
+      "sha256": "36ea520902cce5d081d883487f47e019863954448307af250c54cccad8effad3"
+    },
+    {
+      "file": "image14.png",
+      "document_path": "media/image14.png",
+      "section": "č.5 -Rozcestí hříšníků",
+      "width": 480,
+      "height": 600,
+      "sha256": "1996baf815164e1cf210a1ed2908dd7b0b1fd8aa966b8e41048ab573c50fd441"
+    },
+    {
+      "file": "image15.jpeg",
+      "document_path": "media/image15.jpeg",
+      "section": "č.5 -Rozcestí hříšníků",
+      "width": 189,
+      "height": 252,
+      "sha256": "2c6849bd623b86276d94d252878aa8c36ee08079cce798b68598b398f73a9a58"
+    },
+    {
+      "file": "image16.jpeg",
+      "document_path": "media/image16.jpeg",
+      "section": "č.5 -Rozcestí hříšníků",
+      "width": 326,
+      "height": 244,
+      "sha256": "dfc0b6df2ecbf8cb899c43de1f2ad55c5e00eedcad2ef8fb705bbac9a0025d77"
+    },
+    {
+      "file": "image17.png",
+      "document_path": "media/image17.png",
+      "section": "č.6–Krmelecasi vyřadit…",
+      "width": 3000,
+      "height": 4000,
+      "sha256": "11cfdde88b8b794c52aafe375833f561ffc8da262621cc5dacb689c034aba0fb"
+    },
+    {
+      "file": "image18.png",
+      "document_path": "media/image18.png",
+      "section": "č.6–Krmelecasi vyřadit…",
+      "width": 3000,
+      "height": 4000,
+      "sha256": "f87589d1b38fcdf35223c9b5b8eb16b9c4006f07a9894fc010fefccf5f7ef640"
+    },
+    {
+      "file": "image19.png",
+      "document_path": "media/image19.png",
+      "section": "č.7 -Přístřešek",
+      "width": 368,
+      "height": 383,
+      "sha256": "d9db76e21c60767446dd36ceab749cefe55c4a6425523286cd7f3139347770cb"
+    },
+    {
+      "file": "image20.jpeg",
+      "document_path": "media/image20.jpeg",
+      "section": "č.7 -Přístřešek",
+      "width": 170,
+      "height": 226,
+      "sha256": "c309345e18e10f968c8f9d96b291de92b534b05981e4e9faa40f65ef2cf73c67"
+    }
+  ]
+}

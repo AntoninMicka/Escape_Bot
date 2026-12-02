@@ -134,3 +134,20 @@ test('Podhura offers its pigpen reference from the start and after offline resto
     assert.deepEqual(checkpointView(draft, restoreCheckpointState(draft, initial)).cipher_tools, expected);
     assert.equal(draft.puzzles.riddle_1.content_pending, true);
 });
+
+test('recovered Podhura puzzle images are revealed after unlocking and cached as game assets', async () => {
+    const {checkpointView} = await import('../checkpoint-engine.mjs');
+    let state = newCheckpointState(draft, now);
+    assert.ok(!checkpointView(draft, state).puzzles.find(p => p.id === 'riddle_2').image);
+    for (const id of ['riddle_1','riddle_2','riddle_6']) {
+        state = visit(draft, state, id).state;
+        const puzzle = checkpointView(draft, state).puzzles.find(p => p.id === id);
+        assert.equal(puzzle.image, draft.puzzles[id].image);
+        assert.ok(draft.assets.includes(puzzle.image));
+        const compiled = await readFile(new URL(`../../cloudflare/dist/${puzzle.image}`, import.meta.url));
+        const original = await readFile(new URL(`../${puzzle.image}`, import.meta.url));
+        assert.deepEqual(compiled, original);
+    }
+    state = run(draft, state, 'puzzle.submit', {puzzle_id:'riddle_2', answer:'45938'}).state;
+    assert.equal(state.checkpoint_states.riddle_2.status, 'solved');
+});

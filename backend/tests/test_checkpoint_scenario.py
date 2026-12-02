@@ -48,6 +48,17 @@ class CheckpointRuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(machine.state.checkpoint_states['riddle_5']['status'], 'solved')
         self.assertFalse(machine.state.flags.get('game_completed', False))
 
+    async def test_recovered_image_is_presented_and_paloucek_accepts_its_answer(self):
+        game = scenario()
+        machine = EscapeBotStateMachine(game, clock=lambda: datetime(2026, 12, 2, 10, tzinfo=UTC))
+        hidden = next(p for p in machine._state_message().payload['puzzles'] if p['id'] == 'riddle_2')
+        self.assertNotIn('image', hidden)
+        machine.state.checkpoint_states['riddle_2'] = {'status':'found'}
+        visible = next(p for p in machine._state_message().payload['puzzles'] if p['id'] == 'riddle_2')
+        self.assertEqual(visible['image'], 'assets/puzzles/podhura/brana-do-pekla.png')
+        result = await machine.handle(Message('puzzle.submit', {'puzzle_id':'riddle_2', 'answer':'45938'}))
+        self.assertTrue(result[0].payload['correct'])
+
     async def test_online_python_runtime_uses_the_same_data_contract(self):
         game = scenario(); game.data['publication_status'] = 'published'; game.data['execution']['offline_engine'] = 'optional'; game.data['components']['map']['coverage']={'south':49.99,'north':50.07,'west':14.99,'east':15.01}
         for i, point in enumerate(game.data['world']['checkpoints']): point.update(lat=50+i/100, lon=15)
