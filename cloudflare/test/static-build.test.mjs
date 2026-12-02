@@ -239,3 +239,22 @@ test('service worker fetches scenario updates from network and only falls back w
  await assert.rejects(request('no-store'),/offline/);assert.equal(cacheCalls,1);
  assert.equal(networkCalls,4);
 });
+
+test("Final reference book lists only collected fragments in scenario order", async () => {
+  const html = await readFile(join(outputDir, "index.html"), "utf8");
+  const render = html.match(/        function renderCollectedFragments\(puzzles\) \{[\s\S]*?\n        \}/)?.[0];
+  assert.ok(render);
+  const context = { escapeHtml: value => String(value).replaceAll("<", "&lt;") };
+  const { runInNewContext } = await import("node:vm");
+  const renderFragments = runInNewContext(`${render}; renderCollectedFragments`, context);
+  const result = renderFragments([
+    {title:"1 — <brána>", status:"solved", fragment:"7318"},
+    {title:"2 — Palouček", status:"found", fragment:"45938"},
+    {title:"3 — Vrch", status:"solved", fragment:"3617"},
+  ]);
+  assert.ok(result.includes("&lt;brána>"));
+  assert.ok(result.indexOf("7318") < result.indexOf("3617"));
+  assert.ok(!result.includes("45938"));
+  assert.equal(renderFragments([]), "");
+  assert.match(html, /\$\{collectedFragments\}\s*\$\{referenceBook\}/);
+});

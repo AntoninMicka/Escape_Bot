@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "realization",
   "id": "podhura",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "title": "Podhůra — DevilAI",
   "template": {
     "id": "geo_riddles",
@@ -15,7 +15,7 @@
     "game": {
       "id": "podhura",
       "title": "Podhůra — DevilAI",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "introduction": "AI se nevyhnulo ani peklu. Lucifer zjistil, že čerti jsou líní a efektivita pekla klesá. Proto se rozhodl, že zvýší produktivitu digitalizací a zavede v pekle AI. Najít programátory mezi čerty nebylo lehké. Ani pekelně rychlé servery nejsou zadarmo. Ale podařilo se a leta páně 2025 peklo zavedlo první AI model s názvem DevilAI… Vše fungovalo hezky až do chvíle, kdy AI bylo tak efektivní, že do pekla stahovalo i čisté duše. Jasně, produktivita stoupla o 300 %, ale nebe zelo prázdnotou. \n\nTak první reakce čertů byla: „Tak to vypneme, ne?“ \n\nJenže Lucifer to měl vymyšlené tak, aby nikdo nemohl jeho plán zastavit. Proto HellServer zabezpečil tajným heslem. Získat heslo ale není jednoduché. Heslo se skládá z šesti částí, a každou část chránil jiný pekelník. Přístup k serveru tak měli jen společně. \n\nTo se zdálo být bezpečné až do chvíle, než AI začala tyto vyvolené čerty pronásledovat, aby získala všechny části hesla a nemohl ji tak nikdo vypnout. \n\nČerti nejsou blbí – každou část hesla zašifrovali a uložili na jiné místo… \n\n…podaří se vám heslo k serveru získat a HellServer se zlou DevilAI vypnout?\n\nSTART: U trojúhelníkové lavičky vedle rozhledny si prohlédněte mapu. Šest stanovišť můžete řešit v libovolném pořadí. Výsledky si uschovejte; využijete je v cíli u Čertovy skály v Knize hříšníků."
     },
     "settings": {
@@ -26,7 +26,7 @@
     "tasks": {
       "riddle_1": {
         "title": "1 — Kámen hříšníků: Strážce brány Železných hor",
-        "instructions": "Legenda říká, že pokud položíte najednou na všechny otisky dlaní své dlaně, otevře se brána pekla. Zkoušet to ale nemusíte – dnes se brána otevírá online pomocí kódu.\n\nRozluštěte zprávu na pekelné bráně malým polským křížem. Čtěte zleva doprava, řádek po řádku. Získaná česká slova převeďte na číslice a napište je za sebe.\n\nTabulku najdete pod tlačítkem ŠIFROVACÍ POMŮCKY → Polský kříž.",
+        "instructions": "Legenda říká, že pokud položíte najednou na všechny otisky dlaní své dlaně, otevře se brána pekla. Zkoušet to ale nemusíte – dnes se brána otevírá online pomocí kódu.\n\nRozluštěte zprávu na pekelné bráně. K dispozici máte šifrovací pomůcky. Čtěte zleva doprava, řádek po řádku. Získaná česká slova převeďte na číslice a napište je za sebe.\n\nPomůcky najdete pod tlačítkem ŠIFROVACÍ POMŮCKY.",
         "answers": [
           "7318"
         ],
@@ -36,7 +36,7 @@
       },
       "riddle_2": {
         "title": "2 — Palouček hříšníků",
-        "instructions": "Některým duším se povedlo z pekla uniknout – když utíkali, AI je zastavila proměnou ve stromy. Zakořenila je na věky do země. Některé z těch stromů však již pokáceli neznalí dřevorubci. Každý pařez je jedním z hříšníků… Ale jeden strom (hříšník) pokácen zatím nebyl, a právě tento sebou nesl při útěku část kódu, který byl zašifrovaný. Je možné, že kód přežil i přes sílu toho kouzla…\n\nProhlédněte si přiloženou Bránu do pekla. Každému z pěti hříšníků přiřaďte číslo jeho hříchu z horního seznamu. Číslice čtěte v pořadí příběhů shora dolů.",
+        "instructions": "Některým duším se povedlo z pekla uniknout – když utíkaly, AI je zastavila proměnou ve stromy. Zakořenila je na věky do země. Některé z těch stromů však již pokáceli neznalí dřevorubci. Každý pařez je jedním z hříšníků… Ale jeden strom (hříšník) pokácen zatím nebyl, a právě tento sebou nesl při útěku část kódu, který byl zašifrovaný. Je možné, že kód přežil i přes sílu toho kouzla…\n\nProhlédněte si přiloženou Bránu do pekla. Každému z pěti hříšníků přiřaďte číslo jeho hříchu z horního seznamu. Číslice čtěte v pořadí příběhů shora dolů.",
         "answers": [
           "45938"
         ],
@@ -56,7 +56,7 @@
       },
       "riddle_4": {
         "title": "4 — Pekelná posilovna",
-        "instructions": "Každý čert musel být silný, aby stáhl duši do pekla. Po automatizaci tělocvična osiřela a její hodiny se zastavily.\n\nZastavené hodiny\nOsm hodin se zastavilo. Každé ukazují jinou celou hodinu od 1:00 do 8:00.\nKaždý z časů 1:00–8:00 je použit právě jednou.\nZjisti, v kolik se zastavily hodiny A–H.\nVíme, že:\n1. Hodiny C se zastavily o 3 hodiny později než hodiny F.\n2. Hodiny A se zastavily o 2 hodiny později než hodiny D.\n3. Hodiny E ukazují hodinu těsně před C.\n4. Hodiny B se zastavily dříve než D.\n5. Hodiny F ukazují čas někde mezi D a A.\n6. Hodiny G ukazují čas přesně mezi C a H.\nDokážeš zjistit, jaký čas ukazují všechny hodiny?\nA + F = ?\nC − B = ?\nG − D = ?\nH − E = ?\nKÓD: ☐ ☐ ☐ ☐\n\nVýsledky čtyř výpočtů napište za sebe v uvedeném pořadí.",
+        "instructions": "Každý čert musel být silný, aby stáhl duši do pekla. Po automatizaci tělocvična osiřela a její hodiny se zastavily.\n\nOsm hodin se zastavilo. Každé ukazují jinou celou hodinu od 1:00 do 8:00.\nKaždý z časů 1:00–8:00 je použit právě jednou.\nZjisti, v kolik se zastavily hodiny A–H.\nVíme, že:\n1. Hodiny C se zastavily o 3 hodiny později než hodiny F.\n2. Hodiny A se zastavily o 2 hodiny později než hodiny D.\n3. Hodiny E ukazují hodinu těsně před C.\n4. Hodiny B se zastavily dříve než D.\n5. Hodiny F ukazují čas někde mezi D a A.\n6. Hodiny G ukazují čas přesně mezi C a H.\nDokážeš zjistit, jaký čas ukazují všechny hodiny?\nA + F = ?\nC − B = ?\nG − D = ?\nH − E = ?\nKÓD: ☐ ☐ ☐ ☐\n\nVýsledky čtyř výpočtů napište za sebe v uvedeném pořadí.",
         "answers": [
           "7553"
         ],
@@ -66,7 +66,7 @@
       },
       "riddle_5": {
         "title": "5 — Rozcestí hříšníků",
-        "instructions": "Jeden z čertů, který uchovával svůj kód byl hrozně zapomětlivý, tak si ho raději psal kudy chodil. To by ale bylo dost nezodpovědné, proto kód zašifroval.\n\nNa stromech najděte zápis zapomnětlivého čerta.\n\nPekelná počítadla mají čtyři uhlíky s hodnotami 8, 4, 2, 1. ● žhne, ○ vyhasl.\n3: ○○●●\nA: ●○●○\n5: ○●○●\n\nU každého řádku sečtěte hodnoty žhnoucích uhlíků. Výsledky zapište za sebe v pořadí znaků nalezeného zápisu.",
+        "instructions": "Jeden z čertů, který uchovával svůj kód byl hrozně zapomětlivý, tak si ho raději psal kudy chodil. To by ale bylo dost nezodpovědné, proto kód zašifroval.\n\nNa stromech najděte zápis zapomnětlivého čerta.\n\nPekelná počítadla mají čtyři uhlíky s hodnotami 8, 4, 2, 1. ● žhne, ○ vyhasl.\n0: ○○○○\n1: ○○○●\n2: ○○●○\n3: ○○●●\n4: ○●○○\n5: ○●○●\n6: ○●●○\n7: ○●●●\n8: ●○○○\n9: ●○○●\nA: ●○●○\nB: ●○●●\nC: ●●○○\nD: ●●○●\nE: ●●●○\nF: ●●●●\n\nU každého řádku sečtěte hodnoty žhnoucích uhlíků. Výsledky zapište za sebe v pořadí znaků nalezeného zápisu.",
         "answers": [
           "3105"
         ],
@@ -160,7 +160,7 @@
     },
     "final": {
       "title": "8 — Čertova skála: vypnutí HellServeru",
-      "instructions": "Skála pukla, vyvalil se pekelný dým a v puklině se rozsvítil HellServer. Podaří se vám vypnout DevilAI?\n\nV Knize hříšníků níže vyhledejte evidenční čísla získaná na stanovištích. Z každého odpovídajícího jména opište zvýrazněné písmeno. Čtěte je v pořadí stanovišť 1, 2, 3, 4, 5, 7, nikoli podle pořadí návštěv.\n\nVýsledné šestipísmenné heslo zadejte do HellServeru.",
+      "instructions": "Skála pukla, vyvalil se pekelný dým a v puklině se rozsvítil HellServer. Podaří se vám vypnout DevilAI?\n\nZískaná evidenční čísla máte vypsaná pod tímto zadáním. Vyhledejte je v Knize hříšníků níže. Z každého odpovídajícího jména opište zvýrazněné písmeno. Čtěte je v pořadí stanovišť 1, 2, 3, 4, 5, 7, nikoli podle pořadí návštěv.\n\nVýsledné šestipísmenné heslo zadejte do HellServeru.",
       "answers": [
         "BRANOU"
       ],

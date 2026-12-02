@@ -4682,6 +4682,7 @@
                 }
                 const artifact = puzzle.image ? `<img class="puzzle-artifact" src="${escapeHtml(puzzle.image)}" alt="Nalezený obrazový artefakt">` : '';
                 const referenceBook = renderPuzzleReferenceBook(puzzle.reference_book);
+                const collectedFragments = referenceBook ? renderCollectedFragments(puzzlesState) : '';
                 const copyCiphertext = puzzle.ciphertext
                     ? `<div class="puzzle-actions"><button class="icon-action" type="button" onclick="copyPuzzleCiphertext('${escapeHtml(puzzle.id)}')" title="Kopírovat čistý text šifry" aria-label="Kopírovat čistý text šifry">📋</button><span>ČISTÝ TEXT ŠIFRY</span></div>`
                     : '';
@@ -4696,6 +4697,7 @@
                 return `<article class="puzzle-card">
                     <h3>${escapeHtml(puzzle.title)}</h3>
                     <p>${escapeHtml(puzzle.instructions)}</p>
+                    ${collectedFragments}
                     ${referenceBook}
                     ${puzzle.fragment ? `<p><strong>DÍL ŘEŠENÍ:</strong> ${escapeHtml(puzzle.fragment)}</p>` : ''}
                     ${artifact}
@@ -4709,6 +4711,12 @@
                 </article>`;
             }).join('');
             updateTeamSokobanIntercomControls();
+        }
+
+        function renderCollectedFragments(puzzles) {
+            const collected = puzzles.filter(puzzle => puzzle.status === 'solved' && puzzle.fragment);
+            if (!collected.length) return '';
+            return `<section aria-label="Získaná evidenční čísla"><h4>Získaná evidenční čísla</h4><ol>${collected.map(puzzle => `<li>${escapeHtml(puzzle.title)}: <strong>${escapeHtml(puzzle.fragment)}</strong></li>`).join('')}</ol></section>`;
         }
 
         function renderPuzzleReferenceBook(entries) {
