@@ -218,3 +218,27 @@ test('one GPS test click unlocks a real checkpoint after dwell and switching tar
     context.simulateGeoPosition(4);
     assert.equal(timers.size, 0);
 });
+
+test('cipher unlock charges once, rejects unknown and unaffordable tools, and survives restore', async () => {
+    const {checkpointView} = await import('../checkpoint-engine.mjs');
+    const game = fixture();
+    game.cipher_tools = {pigpen: {label:'Polský kříž', unlock_cost:20}};
+    let state = newCheckpointState(game, now);
+    const rejected = run(game, state, 'cipher_tool.unlock', {tool_id:'unknown'});
+    assert.equal(rejected.messages[0].payload.success, false);
+    const unlocked = run(game, state, 'cipher_tool.unlock', {tool_id:'pigpen'});
+    assert.equal(unlocked.messages[0].payload.charged, 20);
+    assert.equal(state.score, 1000);
+    state = unlocked.state;
+    assert.equal(state.score, 980);
+    const repeated = run(game, state, 'cipher_tool.unlock', {tool_id:'pigpen'});
+    assert.equal(repeated.messages[0].payload.charged, 0);
+    assert.equal(repeated.state.score, 980);
+    const restored = restoreCheckpointState(game, state);
+    assert.equal(checkpointView(game, restored).cipher_tools[0].status, 'unlocked');
+    assert.equal(restored.score, 980);
+    const poor = run(game, {...newCheckpointState(game, now), score:0}, 'cipher_tool.unlock', {tool_id:'pigpen'});
+    assert.equal(poor.messages[0].payload.success, false);
+    game.cipher_tools.pigpen.default_unlocked = true;
+    assert.equal(run(game, newCheckpointState(game, now), 'cipher_tool.unlock', {tool_id:'pigpen'}).messages[0].payload.charged, 0);
+});

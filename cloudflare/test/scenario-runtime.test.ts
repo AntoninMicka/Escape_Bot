@@ -1153,3 +1153,23 @@ describe("deterministic Cloudflare scenario runtime", () => {
     expect(transferred.game_results.line).toEqual({ new: { score_delta: 12 } });
   });
 });
+
+it('unlocks cipher tools through both Cloudflare rulesets without charging twice', async () => {
+  for (const id of ['podhura', 'chronos_online']) {
+    const response = await env.ASSETS.fetch(`https://example.test/scenarios/${id}.json`);
+    const scenario = await response.json<ScenarioDocument>();
+    scenario.cipher_tools_access = 'points';
+    scenario.cipher_tools = {pigpen: {label:'Polský kříž', unlock_cost:20}};
+    const now = new Date().toISOString();
+    const initial = startScenario(scenario, 0, now).state;
+    initial.unlocked_cipher_tools = [];
+    const score = Number(initial.score);
+    const unlocked = applyScenarioCommand(scenario, initial, 'cipher_tool.unlock', {tool_id:'pigpen'}, now);
+    expect(unlocked.messages[0]).toMatchObject({type:'cipher_tool.result', payload:{success:true, charged:20}});
+    expect(unlocked.state.score).toBe(score - 20);
+    expect((unlocked.state.cipher_tools as any[])[0].status).toBe('unlocked');
+    const repeated = applyScenarioCommand(scenario, unlocked.state, 'cipher_tool.unlock', {tool_id:'pigpen'}, now);
+    expect(repeated.messages[0].payload.charged).toBe(0);
+    expect(repeated.state.score).toBe(score - 20);
+  }
+});

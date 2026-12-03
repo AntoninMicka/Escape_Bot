@@ -1,5 +1,5 @@
 import {validateOfflineEvent} from "../../client/offline-contract.mjs";
-import { newCheckpointState, checkpointCommand, checkpointView } from "../../client/checkpoint-engine.mjs";
+import { newCheckpointState, checkpointCommand, checkpointView, unlockCipherTool } from "../../client/checkpoint-engine.mjs";
 import {
   newLineGame,
   publicLineGame,
@@ -328,6 +328,7 @@ export function applyScenarioCommand(
   if (!new Set([
     "player.message",
     "phase.hint",
+    "cipher_tool.unlock",
     "qr.detected",
     "puzzle.submit",
     "puzzle.hint",
@@ -377,6 +378,7 @@ export function applyScenarioCommand(
   if (type === "player.message") result = applyPlayerMessage(scenario, state, payload, now, actor);
   else if (type === "phase.hint") result = applyPhaseHint(scenario, state, payload);
   else if (type === "qr.detected") result = applyQrDetected(scenario, state, payload, now, actor);
+  else if (type === "cipher_tool.unlock") result = unlockCipherTool(scenario, state, payload);
   else if (type === "puzzle.submit") result = applyPuzzleSubmit(scenario, state, payload, now);
   else if (type === "puzzle.hint") result = applyPuzzleHint(scenario, state, payload);
   else if (type === "room.unlock") result = applyRoomUnlock(scenario, state, payload);
@@ -2335,7 +2337,7 @@ export function presentGameState(
   state.cipher_tools = Object.entries(record(scenario.cipher_tools)).map(([toolId, definition]) => ({
     id: toolId,
     label: String(record(definition).label || toolId),
-    status: allToolsAvailable || unlockedTools.has(toolId) ? "unlocked" : "available_for_points",
+    status: allToolsAvailable || record(definition).default_unlocked || unlockedTools.has(toolId) ? "unlocked" : "available_for_points",
     unlock_cost: Number(record(definition).unlock_cost || 0),
   }));
   state.puzzles = Object.entries(record(scenario.puzzles)).map(([puzzleId, definition]) => {

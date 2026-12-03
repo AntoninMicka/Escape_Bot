@@ -95,7 +95,7 @@ export class LocalGame {
             this.record.scenario.testing={...this.record.scenario.testing,allow_position_simulation:message.payload.testing.allow_position_simulation};
             this.persist();
         }
-        if(message.type==='game.state'&&!this.pending.length){const state=message.payload;this.record.nextSequence=Math.max(this.record.nextSequence,(state.flags?.offline_sequences?.[this.clientId]?.sequence||0)+1);this.record.state={...this.record.state,checkpoint_states:state.checkpoint_states||{},inventory:state.inventory||[],puzzle_attempts:state.puzzle_attempts||{},score:state.score,phase:state.phase,flags:{...this.record.state.flags,...state.flags}};this.persist()}return this.pending.length>0&&['game.state','scenario.progress'].includes(message.type)}
+        if(message.type==='game.state'&&!this.pending.length){const state=message.payload;this.record.nextSequence=Math.max(this.record.nextSequence,(state.flags?.offline_sequences?.[this.clientId]?.sequence||0)+1);this.record.state={...this.record.state,checkpoint_states:state.checkpoint_states||{},inventory:state.inventory||[],puzzle_attempts:state.puzzle_attempts||{},unlocked_cipher_tools:state.unlocked_cipher_tools||[],paid_cipher_tools:state.paid_cipher_tools||[],score:state.score,phase:state.phase,flags:{...this.record.state.flags,...state.flags}};this.persist()}return this.pending.length>0&&['game.state','scenario.progress'].includes(message.type)}
     flush(){if(!this.ready)return;const entry=this.pending[0];if(entry&&!entry.failed&&!this.sent.has(entry.message.operation_id)&&this.send(entry.message))this.sent.add(entry.message.operation_id)}
     disconnected(){this.sent.clear();this.validatedSession=null}
 }

@@ -69,6 +69,23 @@ export function checkpointView(scenario, state) {
         }),
     };
 }
+export function unlockCipherTool(scenario, state, payload) {
+    const id = String(payload.tool_id || '').trim();
+    const tool = Object.hasOwn(scenario.cipher_tools || {}, id) ? scenario.cipher_tools[id] : null;
+    const result = payload => ({type: 'cipher_tool.result', payload});
+    if (!tool) return {state, messages: [result({success: false, reason: 'Neznámá pomůcka.'})]};
+    const unlocked = new Set(state.unlocked_cipher_tools || []);
+    if (scenario.cipher_tools_access === 'all' || tool.default_unlocked || unlocked.has(id)) {
+        return {state, messages: [result({success: true, tool_id: id, charged: 0})]};
+    }
+    const cost = Math.max(0, Math.trunc(Number(tool.unlock_cost) || 0));
+    if (!Number.isFinite(cost) || state.score < cost) return {state, messages: [result({success: false, reason: 'Nedostatek bodů.'})]};
+    state.score -= cost;
+    unlocked.add(id);
+    state.unlocked_cipher_tools = [...unlocked];
+    state.paid_cipher_tools = [...new Set([...(state.paid_cipher_tools || []), id])];
+    return {state, messages: [result({success: true, tool_id: id, charged: cost}), {type: 'score.update', payload: {score: state.score, penalty: cost, reason: 'cipher_tool'}}]};
+}
 export function checkpointCommand(scenario, previous, type, payload = {}, now = Date.now()) {
     validateCheckpointScenario(scenario, { playable: true });
     const state = clone(previous);
@@ -78,6 +95,7 @@ export function checkpointCommand(scenario, previous, type, payload = {}, now = 
     const result = (type, payload) => messages.push({ type, payload });
     if (state.flags.game_completed) return { state, messages };
     if (state.flags.administratively_ended) return { state, messages: [{ type: 'command.rejected', payload: { reason: 'Hra je ukončena správcem.' } }] };
+    if (type === 'cipher_tool.unlock') return unlockCipherTool(scenario, state, payload);
     if (type === 'player.message') {
         const component = scenario.components?.intercom;
         const channel = component?.enabled && component.channels.find(channel => channel.id === (payload.channel || 'general'));
@@ -147,6 +165,9 @@ export function restoreCheckpointState(scenario, saved) {
         if (!(scenario.checkpoints[id].requires || []).every(required => saved.checkpoint_states[required]?.status === 'solved')) throw Error('Záloha porušuje závislosti úloh.');
     }
     fresh.checkpoint_states = clone(saved.checkpoint_states);
+    fresh.unlocked_cipher_tools = (saved.unlocked_cipher_tools || []).filter(id => Object.hasOwn(scenario.cipher_tools || {}, id));
+    fresh.paid_cipher_tools = (saved.paid_cipher_tools || []).filter(id => fresh.unlocked_cipher_tools.includes(id));
+    fresh.score = Number.isFinite(saved.score) ? saved.score : fresh.score;
     fresh.puzzle_attempts = Object.fromEntries(Object.keys(scenario.puzzles).map(id => [id, Math.max(0, Number(saved.puzzle_attempts?.[id]) || 0)]));
     fresh.inventory = Object.values(scenario.puzzles).filter(puzzle => fresh.checkpoint_states[puzzle.checkpoint_id]?.status === 'solved' && puzzle.fragment).map(puzzle => puzzle.fragment);
     fresh.flags.game_completed = Object.values(scenario.puzzles).some(puzzle => puzzle.completes_game && fresh.checkpoint_states[puzzle.checkpoint_id]?.status === 'solved');
