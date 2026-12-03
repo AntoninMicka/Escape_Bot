@@ -83,3 +83,11 @@ Velký ZIP a všech 49 plnorozměrových fotografií se neduplikují do herního
 původní archiv zůstává u uživatele v Downloads. Herní obrázky, mapový balík a kniha
 se připravují offline běžným startem hry. Nebyl proveden vzdálený deploy ani test
 na telefonu v terénu. LED světla, řetězy a skrýše popsané v osnově jsou fyzická příprava pořadatele.
+
+## Příprava přes hotspot
+
+Každý telefon musí přes HTTPS otevřít aplikaci, připojit se ke své hře a spustit ji ještě online. Vyčkejte na dokončení přípravy herních dat a mapy. Před odchodem od hotspotu vypněte Wi-Fi i mobilní data a ověřte mapu, obrázky, pomůcky a obnovení stránky. Povolení polohy ponechte zapnuté.
+
+Po přípravě fungují stanoviště, ověřování odpovědí, notes i kniha offline. Výsledky čekají v telefonu a odešlou se po návratu připojení. Živá komunikace s pořadatelem a serverový žebříček potřebují síť. Nemažte data prohlížeče a nepoužívejte anonymní režim. Test skutečných telefonů v terénu zůstává nutný.
+
+Nově nalezené úkoly se zobrazují nahoře. U vyřešeného úkolu lze zaznamenat kód do notesu; finále navíc automaticky vypisuje všechny získané kódy v pořadí stanovišť. Tučné písmeno se nachází v rozbaleném popisu hříchu, nikoli ve jménu.

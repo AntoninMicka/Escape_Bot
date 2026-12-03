@@ -312,6 +312,7 @@ class EscapeBotStateMachine:
                 }
             if status in {"found", "solved"}:
                 item.update({
+                    "found_at": checkpoint_state.get("found_at"),
                     "instructions": puzzle.get("instructions", ""),
                     "presentation": puzzle.get("presentation", {}),
                     "fragment": puzzle.get("fragment", "") if checkpoint_state.get("status") == "solved" else "",

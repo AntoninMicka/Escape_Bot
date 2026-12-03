@@ -258,3 +258,24 @@ test("Final reference book lists only collected fragments in scenario order", as
   assert.equal(renderFragments([]), "");
   assert.match(html, /\$\{collectedFragments\}\s*\$\{referenceBook\}/);
 });
+
+test("Newest active puzzles precede solved tasks and reference letters stay inside descriptions", async () => {
+  const html = await readFile(join(outputDir, "index.html"), "utf8");
+  const {runInNewContext} = await import('node:vm');
+  const extract = name => html.match(new RegExp(`        function ${name}\\([^]*?\\n        \\}`))?.[0];
+  const sort = runInNewContext(`${extract('newestPuzzlesFirst')}; newestPuzzlesFirst`);
+  const input = [{id:'old',status:'found',found_at:10},{id:'solved',status:'solved',found_at:30},{id:'new',status:'found',found_at:20}];
+  assert.equal(sort(input).map(p=>p.id).join(','), 'new,old,solved');
+  assert.equal(input[0].id, 'old');
+  const render = runInNewContext(`${extract('renderPuzzleReferenceBook')}; renderPuzzleReferenceBook`, {escapeHtml: x=>String(x).replaceAll('<','&lt;')});
+  const book = render([{id:'7318',name:'Bonifác',sin:'Během pouti',sin_highlight_index:0,punishment:'Brána'}]);
+  assert.match(book, /<summary>7318 · Bonifác<\/summary><p><b>B<\/b>ěhem pouti/);
+  assert.ok(!book.includes('<mark>'));
+  const saved = new Map();
+  const puzzle = {id:'one',title:'Brána',fragment:'7318',status:'solved'};
+  const context = {sessionId:'session',puzzlesState:[puzzle],localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},renderPuzzles(){},showNotification(){},escapeHtml:String};
+  const note = runInNewContext(`${extract('resultNoteKey')}\n${extract('recordPuzzleResult')}\n${extract('renderResultNote')}; ({recordPuzzleResult,renderResultNote})`,context);
+  note.recordPuzzleResult('one');
+  assert.match(note.renderResultNote(puzzle), /ZAZNAMENÁNO V NOTESU/);
+  assert.equal(JSON.parse(saved.get('escapeBotResultNote:session:one')).fragment,'7318');
+});

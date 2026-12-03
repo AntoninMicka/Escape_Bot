@@ -4654,10 +4654,35 @@
             return `<div class="room-puzzle"><p style="white-space:pre-wrap;text-align:center">${escapeHtml(puzzle.instructions)}</p><div class="numpad-container"><div id="numpad-display" class="numpad-display">_</div><div class="numpad-grid">${['1','2','3','4','5','6','7','8','9'].map(number => `<button class="numpad-btn" onclick="pressPin('${number}')">${number}</button>`).join('')}<button class="numpad-btn action clear" onclick="clearPin()">CLR</button><button class="numpad-btn" onclick="pressPin('0')">0</button><button class="numpad-btn action enter" onclick="submitPin()">ENT</button></div></div>${renderHintButtons(puzzle)}</div>`;
         }
 
+        function newestPuzzlesFirst(puzzles) {
+            return puzzles.map((puzzle, index) => ({puzzle, index})).sort((a, b) => {
+                const active = Number(b.puzzle.status === 'found') - Number(a.puzzle.status === 'found');
+                const time = puzzle => Number(puzzle.found_at) || Date.parse(puzzle.found_at || '') || 0;
+                return active || time(b.puzzle) - time(a.puzzle) || b.index - a.index;
+            }).map(item => item.puzzle);
+        }
+
+        function resultNoteKey(id) { return `escapeBotResultNote:${sessionId}:${id}`; }
+        function recordPuzzleResult(id) {
+            const puzzle = puzzlesState.find(item => item.id === id && item.status === 'solved' && item.fragment);
+            if (!puzzle) return;
+            try {
+                localStorage.setItem(resultNoteKey(id), JSON.stringify({title:puzzle.title, fragment:puzzle.fragment}));
+                renderPuzzles();
+                showNotification('Výsledek je zaznamenaný v notesu. Najdete ho i u Knihy hříšníků.', 'success');
+            } catch (error) { showNotification('Notes se nepodařilo uložit. Kód zůstává u vyřešeného úkolu.', 'error'); }
+        }
+        function renderResultNote(puzzle) {
+            if (puzzle.status !== 'solved' || !puzzle.fragment) return '';
+            let recorded = false;
+            try { recorded = !!localStorage.getItem(resultNoteKey(puzzle.id)); } catch (error) {}
+            return `<div class="puzzle-actions"><button onclick="recordPuzzleResult('${escapeHtml(puzzle.id)}')" ${recorded ? 'disabled' : ''}>${recorded ? '✓ ZAZNAMENÁNO V NOTESU' : 'ZAZNAMENAT VÝSLEDEK DO NOTESU'}</button></div>`;
+        }
+
         function renderPuzzles() {
             const container = document.getElementById('puzzle-container');
             const tabButton = document.getElementById('puzzles-tab-button');
-            const visible = puzzlesState.filter(puzzle => puzzle.status === 'found' || (activeGamePresentation.show_solved && puzzle.status === 'solved'));
+            const visible = newestPuzzlesFirst(puzzlesState.filter(puzzle => puzzle.status === 'found' || (activeGamePresentation.show_solved && puzzle.status === 'solved')));
             tabButton.disabled = visible.length === 0;
             tabButton.textContent = `HÁDANKY [${visible.length}]`;
             const gadgetButton = document.getElementById('chronos-puzzles-gadget');
@@ -4700,6 +4725,7 @@
                     ${collectedFragments}
                     ${referenceBook}
                     ${puzzle.fragment ? `<p><strong>DÍL ŘEŠENÍ:</strong> ${escapeHtml(puzzle.fragment)}</p>` : ''}
+                    ${renderResultNote(puzzle)}
                     ${artifact}
                     ${copyCiphertext}
                     <div class="puzzle-categories">${categories}</div>
@@ -4723,11 +4749,12 @@
             if (!Array.isArray(entries) || !entries.length) return '';
             const records = entries.map(entry => {
                 const name = String(entry.name || '');
-                const index = Number(entry.highlight_index);
-                const highlighted = Number.isInteger(index) && index >= 0 && index < name.length
-                    ? `${escapeHtml(name.slice(0, index))}<mark>${escapeHtml(name[index])}</mark>${escapeHtml(name.slice(index + 1))}`
-                    : escapeHtml(name);
-                return `<details><summary><strong>${escapeHtml(entry.id)}</strong> · ${highlighted}</summary><p>${escapeHtml(entry.sin || '')}</p><p><strong>Přidělený trest:</strong> ${escapeHtml(entry.punishment || '')}</p></details>`;
+                const sin = String(entry.sin || '');
+                const index = Number(entry.sin_highlight_index);
+                const highlighted = Number.isInteger(index) && index >= 0 && index < sin.length
+                    ? `${escapeHtml(sin.slice(0, index))}<b>${escapeHtml(sin[index])}</b>${escapeHtml(sin.slice(index + 1))}`
+                    : escapeHtml(sin);
+                return `<details><summary>${escapeHtml(entry.id)} · ${escapeHtml(name)}</summary><p>${highlighted}</p><p>Přidělený trest: ${escapeHtml(entry.punishment || '')}</p></details>`;
             }).join('');
             return `<section class="puzzle-reference-book" aria-label="Kniha hříšníků"><h4>Kniha hříšníků</h4>${records}</section>`;
         }

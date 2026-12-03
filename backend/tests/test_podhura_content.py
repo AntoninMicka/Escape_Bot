@@ -86,7 +86,7 @@ class PodhuraContentTests(unittest.TestCase):
             matches = [row for row in book if row['id'] == puzzle['fragment']]
             self.assertEqual(len(matches), 1)
             row = matches[0]
-            letters.append(row['name'][row['highlight_index']].upper())
+            letters.append(row['sin'][row['sin_highlight_index']].upper())
         self.assertEqual(final['answers'], [''.join(letters)])
 
     def test_checkpoints_match_photograph_provenance_and_real_map(self):

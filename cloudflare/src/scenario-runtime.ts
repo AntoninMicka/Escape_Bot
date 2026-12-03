@@ -2346,6 +2346,7 @@ export function presentGameState(
     const puzzleHints = Array.isArray(puzzle.hints) ? puzzle.hints : [];
     const presented: Record<string, unknown> = {
       id: puzzleId,
+      found_at: checkpointState.found_at || null,
       title: String(puzzle.title || puzzleId),
       type: String(puzzle.type || "text"),
       adapter: puzzleAdapter(scenario, puzzle),

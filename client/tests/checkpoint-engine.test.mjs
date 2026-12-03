@@ -172,7 +172,7 @@ test('complete Podhura solves its six real ciphers and derives the final passwor
     const password = draft.checkpoints.final.requires.map(id => {
         const entry = book.find(row => row.id === draft.puzzles[id].fragment);
         assert.ok(entry);
-        return entry.name[entry.highlight_index];
+        return entry.sin[entry.sin_highlight_index];
     }).join('');
     state = run(draft, state, 'puzzle.submit', {puzzle_id:'final', answer:password}).state;
     assert.equal(state.flags.game_completed, true);
