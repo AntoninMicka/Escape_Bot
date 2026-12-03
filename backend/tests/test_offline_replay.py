@@ -23,10 +23,12 @@ class OfflineReplayTests(unittest.IsolatedAsyncioTestCase):
             duplicate=await engine.apply(snapshot,command,actor,base+timedelta(hours=3))
             self.assertTrue(duplicate.replayed);self.assertEqual(duplicate.snapshot,snapshot)
             return result
-        for point in reversed(scenario.data['world']['checkpoints']):
+        for count, point in enumerate(reversed(scenario.data['world']['checkpoints']), 1):
             payload={key:point[key] for key in ('lat','lon')};payload['accuracy']=5
             await submit('geo.position',payload);await submit('geo.position',payload)
-            await submit('puzzle.submit',{'puzzle_id':point['node_id'],'answer':point['node_id'].split('_')[1]})
+            solved = await submit('puzzle.submit',{'puzzle_id':point['node_id'],'answer':point['node_id'].split('_')[1]})
+            messages = [message.payload for message in solved.broadcast_messages if message.type == 'bot.message' and message.payload.get('sender') == 'DevilAI']
+            self.assertEqual(messages, [scenario.data['checkpoint_messages'][str(count)]])
         final=await submit('puzzle.submit',{'puzzle_id':'final','answer':'123456'})
         self.assertTrue(final.snapshot['state']['flags']['game_completed'])
         self.assertEqual(final.snapshot['state']['flags']['completed_at'],at.isoformat())

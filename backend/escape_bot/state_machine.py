@@ -716,6 +716,14 @@ class EscapeBotStateMachine:
         if self.scenario.data.get("execution", {}).get("ruleset") == "checkpoints-v1":
             if puzzle.get("fragment"):
                 self.state.inventory.append(puzzle["fragment"])
+            if not puzzle.get("completes_game"):
+                count = sum(
+                    1 for item in self.scenario.data.get("puzzles", {}).values()
+                    if not item.get("completes_game") and self.state.checkpoint_states.get(item.get("checkpoint_id"), {}).get("status") == "solved"
+                )
+                milestone = self.scenario.data.get("checkpoint_messages", {}).get(str(count))
+                if milestone:
+                    responses.append(reply("bot.message", milestone, message))
             self._activate_automatic_checkpoints()
             if puzzle.get("completes_game"):
                 self.state.phase = self.scenario.data.get("phase_engine", {}).get("completion_phase", "complete")

@@ -139,6 +139,11 @@ export function checkpointCommand(scenario, previous, type, payload = {}, now = 
                 checkpoint.status = 'solved'; checkpoint.solved_at = now;
                 if (puzzle.fragment) state.inventory.push(puzzle.fragment);
                 if (puzzle.success_message) result('bot.message', puzzle.success_message);
+                if (!puzzle.completes_game) {
+                    const count = Object.values(scenario.puzzles).filter(item => !item.completes_game && state.checkpoint_states[item.checkpoint_id]?.status === 'solved').length;
+                    const message = scenario.checkpoint_messages?.[count];
+                    if (message) result('bot.message', clone(message));
+                }
                 activateAutomatic(scenario, state);
                 if (puzzle.completes_game) {
                     state.flags.game_completed = true; state.flags.completed_at = new Date(now).toISOString();

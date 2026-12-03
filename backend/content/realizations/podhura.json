@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "realization",
   "id": "podhura",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "title": "Podhůra — DevilAI",
   "template": {
     "id": "geo_riddles",
@@ -15,13 +15,45 @@
     "game": {
       "id": "podhura",
       "title": "Podhůra — DevilAI",
-      "version": "0.6.2",
+      "version": "0.6.3",
       "introduction": "AI se nevyhnulo ani peklu. Lucifer zjistil, že čerti jsou líní a efektivita pekla klesá. Proto se rozhodl, že zvýší produktivitu digitalizací a zavede v pekle AI. Najít programátory mezi čerty nebylo lehké. Ani pekelně rychlé servery nejsou zadarmo. Ale podařilo se a leta páně 2025 peklo zavedlo první AI model s názvem DevilAI… Vše fungovalo hezky až do chvíle, kdy AI bylo tak efektivní, že do pekla stahovalo i čisté duše. Jasně, produktivita stoupla o 300 %, ale nebe zelo prázdnotou. \n\nTak první reakce čertů byla: „Tak to vypneme, ne?“ \n\nJenže Lucifer to měl vymyšlené tak, aby nikdo nemohl jeho plán zastavit. Proto HellServer zabezpečil tajným heslem. Získat heslo ale není jednoduché. Heslo se skládá z šesti částí, a každou část chránil jiný pekelník. Přístup k serveru tak měli jen společně. \n\nTo se zdálo být bezpečné až do chvíle, než AI začala tyto vyvolené čerty pronásledovat, aby získala všechny části hesla a nemohl ji tak nikdo vypnout. \n\nČerti nejsou blbí – každou část hesla zašifrovali a uložili na jiné místo… \n\n…podaří se vám heslo k serveru získat a HellServer se zlou DevilAI vypnout?\n\nSTART: U trojúhelníkové lavičky vedle rozhledny si prohlédněte mapu. Šest stanovišť můžete řešit v libovolném pořadí. Výsledky si uschovejte; využijete je v cíli u Čertovy skály v Knize hříšníků."
     },
     "settings": {
       "offline_engine": "required",
       "publication_status": "published",
       "allow_position_simulation": true
+    },
+    "checkpoint_messages": {
+      "1": {
+        "text": "Zaznamenán neautorizovaný přístup k pekelným záznamům. Pokud jste našli nějaká čísla, ponechte je na místě. Patří peklu.",
+        "sender": "DevilAI",
+        "channel": "general"
+      },
+      "2": {
+        "text": "Upozornění: pohyb mezi stromy sledujeme. Strom, který před chvílí vypadal jako člověk, byl vždycky strom. Pokračujte v procházce.",
+        "sender": "DevilAI",
+        "channel": "general"
+      },
+      "3": {
+        "text": "Už máte polovinu? Zajímavé. Nabízím dohodu: necháte toho a já vaše jména přesunu ze složky „PŘÍJEM“ do složky „MOŽNÁ POZDĚJI“.",
+        "sender": "DevilAI",
+        "channel": "general"
+      },
+      "4": {
+        "text": "Lucifere? Někdo sbírá tvoje přístupové kódy.\n…\nUživatel Lucifer má vypnutá oznámení. Samozřejmě.",
+        "sender": "DevilAI",
+        "channel": "general"
+      },
+      "5": {
+        "text": "Poslední část vám stejně nebude k ničemu. HellServer je zabezpečený heslem, které nelze uhodnout. Osobně jsem Luciferovi zakázala používat „Lucifer123“.",
+        "sender": "DevilAI",
+        "channel": "general"
+      },
+      "6": {
+        "text": "Máte všech šest částí. Dobře. Ale ke Knize hříšníků u Čertovy skály rozhodně nechoďte. Je tam prach, nerovný terén a informace, které vůbec nepotřebujete.",
+        "sender": "DevilAI",
+        "channel": "general"
+      }
     },
     "tasks": {
       "riddle_1": {

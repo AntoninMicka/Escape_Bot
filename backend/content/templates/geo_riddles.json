@@ -126,6 +126,11 @@
       "type": "object",
       "required": false
     },
+    "checkpoint_messages": {
+      "type": "object",
+      "required": false,
+      "default": {}
+    },
     "cipher_tools": {
       "type": "object"
     }
@@ -142,6 +147,7 @@
       "offline_engine": "${settings.offline_engine}"
     },
     "checkpoint_order": "any",
+    "checkpoint_messages": {"$var": "checkpoint_messages"},
     "phase_engine": {
       "initial_phase": "exploring",
       "completion_phase": "complete",

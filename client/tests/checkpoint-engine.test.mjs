@@ -242,3 +242,25 @@ test('cipher unlock charges once, rejects unknown and unaffordable tools, and su
     game.cipher_tools.pigpen.default_unlocked = true;
     assert.equal(run(game, newCheckpointState(game, now), 'cipher_tool.unlock', {tool_id:'pigpen'}).messages[0].payload.charged, 0);
 });
+
+test('DevilAI milestones follow solved count in any order, survive reload and do not repeat', () => {
+    let state = newCheckpointState(draft, now);
+    const ids = ['riddle_6','riddle_2','riddle_5','riddle_1','riddle_4','riddle_3'];
+    const texts = [];
+    for (const [index, id] of ids.entries()) {
+        state = visit(draft, state, id).state;
+        const wrong = run(draft, state, 'puzzle.submit', {puzzle_id:id, answer:'wrong'});
+        assert.ok(!wrong.messages.some(message => message.payload.sender === 'DevilAI'));
+        const result = run(draft, wrong.state, 'puzzle.submit', {puzzle_id:id, answer:draft.puzzles[id].answers[0]});
+        const messages = result.messages.filter(message => message.payload.sender === 'DevilAI');
+        assert.deepEqual(messages.map(message => message.payload), [draft.checkpoint_messages[index + 1]]);
+        texts.push(messages[0].payload.text);
+        state = restoreCheckpointState(draft, result.state);
+        const repeated = run(draft, state, 'puzzle.submit', {puzzle_id:id, answer:draft.puzzles[id].answers[0]});
+        assert.ok(!repeated.messages.some(message => message.payload.sender === 'DevilAI'));
+    }
+    assert.equal(new Set(texts).size, 6);
+    const final = run(draft, state, 'puzzle.submit', {puzzle_id:'final', answer:draft.puzzles.final.answers[0]});
+    assert.ok(final.state.flags.game_completed);
+    assert.ok(!final.messages.some(message => message.payload.sender === 'DevilAI'));
+});
